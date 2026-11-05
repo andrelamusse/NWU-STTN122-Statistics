@@ -241,6 +241,31 @@
     return Math.pow(num / den, 3);
   }
 
+  function renderScalableSVGPanel(svgTypeOrMarkup) {
+    const svgHTML = renderChapterSVG(svgTypeOrMarkup);
+    if (!svgHTML) return "";
+    return `
+      <div class="svg-showcase-panel">
+        <div class="svg-toolbar">
+          <span class="svg-toolbar-label">
+            <span>📐 Mathematical Vector Graph</span>
+            <span class="text-muted">• Click graph or use controls to scale</span>
+          </span>
+          <div class="svg-toolbar-actions">
+            <button type="button" class="svg-zoom-btn active" data-svg-scale="100">100%</button>
+            <button type="button" class="svg-zoom-btn" data-svg-scale="130">130%</button>
+            <button type="button" class="svg-zoom-btn" data-svg-scale="165">165%</button>
+            <button type="button" class="svg-zoom-btn" data-svg-scale="200">200%</button>
+            <button type="button" class="svg-expand-btn" title="Open Fullscreen Vector Graph Inspector">🔍 Fullscreen</button>
+          </div>
+        </div>
+        <div class="svg-viewport">
+          <div class="svg-stage">${svgHTML}</div>
+        </div>
+      </div>
+    `;
+  }
+
   function renderChapterSVG(svgType) {
     if (typeof svgType === "string" && svgType.trim().startsWith("<svg")) {
       return svgType;
@@ -248,77 +273,77 @@
     switch (svgType) {
       case "sampling-methods":
         return `
-          <svg viewBox="0 0 760 220" role="img" aria-label="Stratified vs Cluster vs Systematic Sampling Diagram">
+          <svg class="scalable-graph-svg" width="100%" viewBox="0 0 760 220" role="img" aria-label="Stratified vs Cluster vs Systematic Sampling Diagram">
             <rect width="760" height="220" rx="10" fill="#0f172a"/>
             <!-- Panel 1: Stratified -->
             <g transform="translate(20, 20)">
               <rect width="225" height="180" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5"/>
-              <text x="112" y="24" text-anchor="middle" fill="#60a5fa" font-size="13" font-weight="700">Stratified Random Sampling</text>
-              <text x="112" y="42" text-anchor="middle" fill="#94a3b8" font-size="10">Homogeneous Strata • Sample from ALL</text>
+              <text x="112" y="24" text-anchor="middle" fill="#60a5fa" font-size="13.5" font-weight="700">Stratified Random Sampling</text>
+              <text x="112" y="42" text-anchor="middle" fill="#cbd5e1" font-size="11">Homogeneous Strata • Sample from ALL</text>
               <rect x="18" y="54" width="58" height="95" rx="5" fill="#0f172a" stroke="#38bdf8"/>
-              <text x="47" y="70" text-anchor="middle" fill="#38bdf8" font-size="10">Stratum 1</text>
+              <text x="47" y="70" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="700">Stratum 1</text>
               <circle cx="34" cy="90" r="6" fill="#38bdf8"/><circle cx="58" cy="95" r="5" fill="#475569"/>
               <circle cx="42" cy="118" r="6" fill="#38bdf8"/><circle cx="58" cy="128" r="5" fill="#475569"/>
               <rect x="84" y="54" width="58" height="95" rx="5" fill="#0f172a" stroke="#a855f7"/>
-              <text x="113" y="70" text-anchor="middle" fill="#a855f7" font-size="10">Stratum 2</text>
+              <text x="113" y="70" text-anchor="middle" fill="#a855f7" font-size="11" font-weight="700">Stratum 2</text>
               <circle cx="102" cy="92" r="6" fill="#a855f7"/><circle cx="124" cy="90" r="5" fill="#475569"/>
               <circle cx="114" cy="122" r="6" fill="#a855f7"/>
               <rect x="150" y="54" width="58" height="95" rx="5" fill="#0f172a" stroke="#10b981"/>
-              <text x="179" y="70" text-anchor="middle" fill="#10b981" font-size="10">Stratum 3</text>
+              <text x="179" y="70" text-anchor="middle" fill="#10b981" font-size="11" font-weight="700">Stratum 3</text>
               <circle cx="168" cy="95" r="6" fill="#10b981"/><circle cx="188" cy="120" r="5" fill="#475569"/>
-              <text x="112" y="168" text-anchor="middle" fill="#e2e8f0" font-size="11">n_i = (N_i / N) · n</text>
+              <text x="112" y="168" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">n_i = (N_i / N) · n</text>
             </g>
             <!-- Panel 2: Cluster -->
             <g transform="translate(267, 20)">
               <rect width="225" height="180" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
-              <text x="112" y="24" text-anchor="middle" fill="#34d399" font-size="13" font-weight="700">Cluster Sampling</text>
-              <text x="112" y="42" text-anchor="middle" fill="#94a3b8" font-size="10">Heterogeneous Clusters • Select Whole Clusters</text>
+              <text x="112" y="24" text-anchor="middle" fill="#34d399" font-size="13.5" font-weight="700">Cluster Sampling</text>
+              <text x="112" y="42" text-anchor="middle" fill="#cbd5e1" font-size="11">Heterogeneous Clusters • Select Whole</text>
               <rect x="18" y="54" width="58" height="95" rx="5" fill="#064e3b" stroke="#10b981" stroke-width="2"/>
-              <text x="47" y="70" text-anchor="middle" fill="#6ee7b7" font-size="10">Cluster 1 ✓</text>
+              <text x="47" y="70" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="700">Cluster 1 ✓</text>
               <circle cx="34" cy="92" r="5" fill="#34d399"/><circle cx="56" cy="95" r="5" fill="#34d399"/>
               <circle cx="45" cy="122" r="5" fill="#34d399"/>
               <rect x="84" y="54" width="58" height="95" rx="5" fill="#0f172a" stroke="#475569" stroke-dasharray="3 3"/>
-              <text x="113" y="70" text-anchor="middle" fill="#64748b" font-size="10">Cluster 2</text>
+              <text x="113" y="70" text-anchor="middle" fill="#94a3b8" font-size="11">Cluster 2</text>
               <circle cx="102" cy="95" r="5" fill="#475569"/><circle cx="122" cy="118" r="5" fill="#475569"/>
               <rect x="150" y="54" width="58" height="95" rx="5" fill="#064e3b" stroke="#10b981" stroke-width="2"/>
-              <text x="179" y="70" text-anchor="middle" fill="#6ee7b7" font-size="10">Cluster 3 ✓</text>
+              <text x="179" y="70" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="700">Cluster 3 ✓</text>
               <circle cx="166" cy="92" r="5" fill="#34d399"/><circle cx="188" cy="118" r="5" fill="#34d399"/>
-              <text x="112" y="168" text-anchor="middle" fill="#e2e8f0" font-size="11">Randomly pick clusters</text>
+              <text x="112" y="168" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">Randomly pick clusters</text>
             </g>
             <!-- Panel 3: Systematic -->
             <g transform="translate(515, 20)">
               <rect width="225" height="180" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
-              <text x="112" y="24" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="700">Systematic Sampling</text>
-              <text x="112" y="42" text-anchor="middle" fill="#94a3b8" font-size="10">Every k-th Element from Random Start r</text>
+              <text x="112" y="24" text-anchor="middle" fill="#fbbf24" font-size="13.5" font-weight="700">Systematic Sampling</text>
+              <text x="112" y="42" text-anchor="middle" fill="#cbd5e1" font-size="11">Every k-th Element from Random Start r</text>
               <g transform="translate(18, 82)">
-                <circle cx="12" cy="15" r="8" fill="#334155"/><text x="12" y="19" text-anchor="middle" fill="#94a3b8" font-size="9">1</text>
-                <circle cx="40" cy="15" r="9" fill="#f59e0b"/><text x="40" y="19" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="9">2</text>
-                <circle cx="68" cy="15" r="8" fill="#334155"/><text x="68" y="19" text-anchor="middle" fill="#94a3b8" font-size="9">3</text>
-                <circle cx="96" cy="15" r="8" fill="#334155"/><text x="96" y="19" text-anchor="middle" fill="#94a3b8" font-size="9">4</text>
-                <circle cx="124" cy="15" r="9" fill="#f59e0b"/><text x="124" y="19" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="9">5</text>
-                <circle cx="152" cy="15" r="8" fill="#334155"/><text x="152" y="19" text-anchor="middle" fill="#94a3b8" font-size="9">6</text>
-                <circle cx="180" cy="15" r="9" fill="#f59e0b"/><text x="180" y="19" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="9">8</text>
-                <path d="M40 2 C65 -14, 98 -14, 124 2" fill="none" stroke="#fbbf24" stroke-width="1.5"/>
-                <text x="82" y="-10" text-anchor="middle" fill="#fbbf24" font-size="10">+k = 3</text>
+                <circle cx="12" cy="15" r="9" fill="#334155"/><text x="12" y="19" text-anchor="middle" fill="#e2e8f0" font-size="10.5" font-weight="700">1</text>
+                <circle cx="40" cy="15" r="10" fill="#f59e0b"/><text x="40" y="19" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="10.5">2</text>
+                <circle cx="68" cy="15" r="9" fill="#334155"/><text x="68" y="19" text-anchor="middle" fill="#e2e8f0" font-size="10.5" font-weight="700">3</text>
+                <circle cx="96" cy="15" r="9" fill="#334155"/><text x="96" y="19" text-anchor="middle" fill="#e2e8f0" font-size="10.5" font-weight="700">4</text>
+                <circle cx="124" cy="15" r="10" fill="#f59e0b"/><text x="124" y="19" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="10.5">5</text>
+                <circle cx="152" cy="15" r="9" fill="#334155"/><text x="152" y="19" text-anchor="middle" fill="#e2e8f0" font-size="10.5" font-weight="700">6</text>
+                <circle cx="180" cy="15" r="10" fill="#f59e0b"/><text x="180" y="19" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="10.5">8</text>
+                <path d="M40 2 C65 -14, 98 -14, 124 2" fill="none" stroke="#fbbf24" stroke-width="1.8"/>
+                <text x="82" y="-10" text-anchor="middle" fill="#fbbf24" font-size="11.5" font-weight="700">+k = 3</text>
               </g>
-              <text x="112" y="168" text-anchor="middle" fill="#e2e8f0" font-size="11">k = N / n  (Indices: r, r+k, r+2k…)</text>
+              <text x="112" y="168" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">k = N / n  (Indices: r, r+k, r+2k…)</text>
             </g>
           </svg>`;
 
       case "ogive-histogram":
         return `
-          <svg viewBox="0 0 760 235" role="img" aria-label="Histogram, Frequency Polygon, and Less-Than Ogive for Unified Dataset (n = 40)">
+          <svg class="scalable-graph-svg" width="100%" viewBox="0 0 760 235" role="img" aria-label="Histogram, Frequency Polygon, and Less-Than Ogive for Unified Dataset (n = 40)">
             <rect width="760" height="235" rx="10" fill="#0f172a"/>
             <!-- Left: Histogram & Frequency Polygon (n = 40, f = [4, 8, 14, 10, 4], scale: 8px per unit of f) -->
             <g transform="translate(45, 25)">
-              <text x="145" y="0" text-anchor="middle" fill="#60a5fa" font-size="12.5" font-weight="700">Histogram &amp; Frequency Polygon (f = 4, 8, 14, 10, 4)</text>
-              <line x1="0" y1="165" x2="295" y2="165" stroke="#94a3b8" stroke-width="1.5"/>
-              <line x1="0" y1="25" x2="0" y2="165" stroke="#94a3b8" stroke-width="1.5"/>
-              <g font-size="9" fill="#94a3b8" text-anchor="end">
-                <text x="-5" y="168">0</text>
-                <text x="-5" y="128">5</text>
-                <text x="-5" y="88">10</text>
-                <text x="-5" y="48">15</text>
+              <text x="145" y="0" text-anchor="middle" fill="#60a5fa" font-size="13" font-weight="700">Histogram &amp; Frequency Polygon (f = 4, 8, 14, 10, 4)</text>
+              <line x1="0" y1="165" x2="295" y2="165" stroke="#94a3b8" stroke-width="1.8"/>
+              <line x1="0" y1="25" x2="0" y2="165" stroke="#94a3b8" stroke-width="1.8"/>
+              <g font-size="11" font-weight="700" fill="#cbd5e1" text-anchor="end">
+                <text x="-6" y="169">0</text>
+                <text x="-6" y="129">5</text>
+                <text x="-6" y="89">10</text>
+                <text x="-6" y="49">15</text>
               </g>
               <rect x="35" y="133" width="42" height="32" fill="rgba(59,130,246,0.35)" stroke="#3b82f6"/>
               <rect x="77" y="101" width="42" height="64" fill="rgba(59,130,246,0.45)" stroke="#3b82f6"/>
@@ -326,294 +351,274 @@
               <rect x="161" y="85" width="42" height="80" fill="rgba(59,130,246,0.45)" stroke="#3b82f6"/>
               <rect x="203" y="133" width="42" height="32" fill="rgba(59,130,246,0.35)" stroke="#3b82f6"/>
               <polyline points="14,165 56,133 98,101 140,53 182,85 224,133 266,165" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
-              <circle cx="56" cy="133" r="3.5" fill="#fbbf24"/><circle cx="98" cy="101" r="3.5" fill="#fbbf24"/>
-              <circle cx="140" cy="53" r="3.5" fill="#fbbf24"/><circle cx="182" cy="85" r="3.5" fill="#fbbf24"/>
-              <circle cx="224" cy="133" r="3.5" fill="#fbbf24"/>
-              <g font-size="9.5" fill="#cbd5e1" text-anchor="middle">
-                <text x="35" y="178">10</text><text x="77" y="178">20</text><text x="119" y="178">30</text>
-                <text x="161" y="178">40</text><text x="203" y="178">50</text><text x="245" y="178">60</text>
+              <circle cx="56" cy="133" r="4" fill="#fbbf24"/><circle cx="98" cy="101" r="4" fill="#fbbf24"/>
+              <circle cx="140" cy="53" r="4" fill="#fbbf24"/><circle cx="182" cy="85" r="4" fill="#fbbf24"/>
+              <circle cx="224" cy="133" r="4" fill="#fbbf24"/>
+              <g font-size="11" font-weight="700" fill="#f8fafc" text-anchor="middle">
+                <text x="35" y="180">10</text><text x="77" y="180">20</text><text x="119" y="180">30</text>
+                <text x="161" y="180">40</text><text x="203" y="180">50</text><text x="245" y="180">60</text>
               </g>
-              <text x="145" y="194" text-anchor="middle" fill="#cbd5e1" font-size="10.5">Class Boundaries &amp; Midpoints (m_i)</text>
+              <text x="145" y="198" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-weight="700">Class Boundaries &amp; Midpoints (m_i)</text>
             </g>
             <!-- Right: Exact Cumulative Less-Than Ogive (F = [0, 4, 12, 26, 36, 40], scale: 3.5px per unit of F) -->
             <g transform="translate(415, 25)">
-              <text x="150" y="0" text-anchor="middle" fill="#34d399" font-size="12.5" font-weight="700">Less-Than Ogive (F = 0, 4, 12, 26, 36, 40)</text>
-              <line x1="0" y1="165" x2="300" y2="165" stroke="#94a3b8" stroke-width="1.5"/>
-              <line x1="0" y1="25" x2="0" y2="165" stroke="#94a3b8" stroke-width="1.5"/>
-              <g font-size="9" fill="#94a3b8" text-anchor="end">
-                <text x="-5" y="168">0</text>
-                <text x="-5" y="133">10</text>
-                <text x="-5" y="98">20</text>
-                <text x="-5" y="63">30</text>
-                <text x="-5" y="28">40</text>
+              <text x="150" y="0" text-anchor="middle" fill="#34d399" font-size="13" font-weight="700">Less-Than Ogive (F = 0, 4, 12, 26, 36, 40)</text>
+              <line x1="0" y1="165" x2="300" y2="165" stroke="#94a3b8" stroke-width="1.8"/>
+              <line x1="0" y1="25" x2="0" y2="165" stroke="#94a3b8" stroke-width="1.8"/>
+              <g font-size="11" font-weight="700" fill="#cbd5e1" text-anchor="end">
+                <text x="-6" y="169">0</text>
+                <text x="-6" y="134">10</text>
+                <text x="-6" y="99">20</text>
+                <text x="-6" y="64">30</text>
+                <text x="-6" y="29">40</text>
               </g>
-              <polyline points="25,165 70,151 115,123 160,74 205,39 250,25" fill="none" stroke="#10b981" stroke-width="2.8"/>
-              <circle cx="25" cy="165" r="3.5" fill="#10b981"/><circle cx="70" cy="151" r="3.5" fill="#10b981"/>
-              <circle cx="115" cy="123" r="3.5" fill="#10b981"/><circle cx="160" cy="74" r="3.5" fill="#10b981"/>
-              <circle cx="205" cy="39" r="3.5" fill="#10b981"/><circle cx="250" cy="25" r="3.5" fill="#10b981"/>
-              <!-- Exact Median interpolation at F = n/2 = 20 (y = 165 - 20*3.5 = 95, x = 115 + (8/14)*45 = 140.7) -->
-              <line x1="0" y1="95" x2="140.7" y2="95" stroke="#f43f5e" stroke-dasharray="4 3" stroke-width="1.5"/>
-              <line x1="140.7" y1="95" x2="140.7" y2="165" stroke="#f43f5e" stroke-dasharray="4 3" stroke-width="1.5"/>
-              <g font-size="9.5" fill="#cbd5e1" text-anchor="middle">
-                <text x="25" y="178">10</text><text x="70" y="178">20</text><text x="115" y="178">30</text>
-                <text x="160" y="178">40</text><text x="205" y="178">50</text><text x="250" y="178">60</text>
+              <polyline points="25,165 70,151 115,123 160,74 205,39 250,25" fill="none" stroke="#10b981" stroke-width="3"/>
+              <circle cx="25" cy="165" r="4" fill="#10b981"/><circle cx="70" cy="151" r="4" fill="#10b981"/>
+              <circle cx="115" cy="123" r="4" fill="#10b981"/><circle cx="160" cy="74" r="4" fill="#10b981"/>
+              <circle cx="205" cy="39" r="4" fill="#10b981"/><circle cx="250" cy="25" r="4" fill="#10b981"/>
+              <line x1="0" y1="95" x2="140.7" y2="95" stroke="#f43f5e" stroke-dasharray="4 3" stroke-width="1.8"/>
+              <line x1="140.7" y1="95" x2="140.7" y2="165" stroke="#f43f5e" stroke-dasharray="4 3" stroke-width="1.8"/>
+              <g font-size="11" font-weight="700" fill="#f8fafc" text-anchor="middle">
+                <text x="25" y="180">10</text><text x="70" y="180">20</text><text x="115" y="180">30</text>
+                <text x="160" y="180">40</text><text x="205" y="180">50</text><text x="250" y="180">60</text>
               </g>
-              <text x="140.7" y="194" text-anchor="middle" fill="#f43f5e" font-weight="700" font-size="10.5">M_e = 35.71 (at F = n/2 = 20)</text>
+              <text x="140.7" y="198" text-anchor="middle" fill="#f43f5e" font-weight="800" font-size="11.5">M_e = 35.71 (at F = n/2 = 20)</text>
             </g>
           </svg>`;
 
       case "skewness-location":
         return `
-          <svg viewBox="0 0 760 205" role="img" aria-label="Skewness Relationships between Mean, Median, and Mode">
+          <svg class="scalable-graph-svg" width="100%" viewBox="0 0 760 205" role="img" aria-label="Skewness Relationships between Mean, Median, and Mode">
             <rect width="760" height="205" rx="10" fill="#0f172a"/>
             <!-- Negative Skew -->
             <g transform="translate(25, 25)">
-              <text x="105" y="0" text-anchor="middle" fill="#f43f5e" font-size="12" font-weight="700">Negatively Skewed (Left Tail)</text>
-              <path d="M10 140 C60 138, 120 110, 155 25 C175 25, 195 135, 210 140" fill="rgba(244,63,94,0.18)" stroke="#f43f5e" stroke-width="2.2"/>
-              <line x1="155" y1="25" x2="155" y2="140" stroke="#10b981" stroke-width="1.6"/>
-              <line x1="130" y1="62" x2="130" y2="140" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="3 2"/>
-              <line x1="102" y1="98" x2="102" y2="140" stroke="#38bdf8" stroke-width="1.6"/>
-              <text x="102" y="153" text-anchor="middle" fill="#38bdf8" font-size="9.5" font-weight="700">x̄</text>
-              <text x="130" y="153" text-anchor="middle" fill="#fbbf24" font-size="9.5" font-weight="700">M_e</text>
-              <text x="155" y="153" text-anchor="middle" fill="#10b981" font-size="9.5" font-weight="700">M_o</text>
-              <text x="105" y="170" text-anchor="middle" fill="#e2e8f0" font-size="11">Mean &lt; Median &lt; Mode</text>
+              <text x="105" y="0" text-anchor="middle" fill="#f43f5e" font-size="13" font-weight="700">Negatively Skewed (Left Tail)</text>
+              <path d="M10 140 C60 138, 120 110, 155 25 C175 25, 195 135, 210 140" fill="rgba(244,63,94,0.18)" stroke="#f43f5e" stroke-width="2.4"/>
+              <line x1="155" y1="25" x2="155" y2="140" stroke="#10b981" stroke-width="1.8"/>
+              <line x1="130" y1="62" x2="130" y2="140" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="3 2"/>
+              <line x1="102" y1="98" x2="102" y2="140" stroke="#38bdf8" stroke-width="1.8"/>
+              <text x="102" y="154" text-anchor="middle" fill="#38bdf8" font-size="11.5" font-weight="800">x̄</text>
+              <text x="130" y="154" text-anchor="middle" fill="#fbbf24" font-size="11.5" font-weight="800">M_e</text>
+              <text x="155" y="154" text-anchor="middle" fill="#10b981" font-size="11.5" font-weight="800">M_o</text>
+              <text x="105" y="172" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">Mean &lt; Median &lt; Mode</text>
             </g>
             <!-- Symmetric -->
             <g transform="translate(275, 25)">
-              <text x="105" y="0" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700">Symmetric Distribution</text>
-              <path d="M10 140 C55 138, 80 25, 105 25 C130 25, 155 138, 200 140" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="2.2"/>
-              <line x1="105" y1="25" x2="105" y2="140" stroke="#38bdf8" stroke-width="2"/>
-              <text x="105" y="153" text-anchor="middle" fill="#38bdf8" font-size="9.5" font-weight="700">x̄ = M_e = M_o</text>
-              <text x="105" y="170" text-anchor="middle" fill="#e2e8f0" font-size="11">Mean = Median = Mode</text>
+              <text x="105" y="0" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="700">Symmetric Distribution</text>
+              <path d="M10 140 C55 138, 80 25, 105 25 C130 25, 155 138, 200 140" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="2.4"/>
+              <line x1="105" y1="25" x2="105" y2="140" stroke="#38bdf8" stroke-width="2.2"/>
+              <text x="105" y="154" text-anchor="middle" fill="#38bdf8" font-size="11.5" font-weight="800">x̄ = M_e = M_o</text>
+              <text x="105" y="172" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">Mean = Median = Mode</text>
             </g>
             <!-- Positive Skew -->
             <g transform="translate(525, 25)">
-              <text x="105" y="0" text-anchor="middle" fill="#10b981" font-size="12" font-weight="700">Positively Skewed (Right Tail)</text>
-              <path d="M10 140 C25 135, 45 25, 65 25 C100 110, 160 138, 210 140" fill="rgba(16,185,129,0.18)" stroke="#10b981" stroke-width="2.2"/>
-              <line x1="65" y1="25" x2="65" y2="140" stroke="#10b981" stroke-width="1.6"/>
-              <line x1="90" y1="62" x2="90" y2="140" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="3 2"/>
-              <line x1="118" y1="98" x2="118" y2="140" stroke="#38bdf8" stroke-width="1.6"/>
-              <text x="65" y="153" text-anchor="middle" fill="#10b981" font-size="9.5" font-weight="700">M_o</text>
-              <text x="90" y="153" text-anchor="middle" fill="#fbbf24" font-size="9.5" font-weight="700">M_e</text>
-              <text x="118" y="153" text-anchor="middle" fill="#38bdf8" font-size="9.5" font-weight="700">x̄</text>
-              <text x="105" y="170" text-anchor="middle" fill="#e2e8f0" font-size="11">Mode &lt; Median &lt; Mean</text>
+              <text x="105" y="0" text-anchor="middle" fill="#10b981" font-size="13" font-weight="700">Positively Skewed (Right Tail)</text>
+              <path d="M10 140 C25 135, 45 25, 65 25 C100 110, 160 138, 210 140" fill="rgba(16,185,129,0.18)" stroke="#10b981" stroke-width="2.4"/>
+              <line x1="65" y1="25" x2="65" y2="140" stroke="#10b981" stroke-width="1.8"/>
+              <line x1="90" y1="62" x2="90" y2="140" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="3 2"/>
+              <line x1="118" y1="98" x2="118" y2="140" stroke="#38bdf8" stroke-width="1.8"/>
+              <text x="65" y="154" text-anchor="middle" fill="#10b981" font-size="11.5" font-weight="800">M_o</text>
+              <text x="90" y="154" text-anchor="middle" fill="#fbbf24" font-size="11.5" font-weight="800">M_e</text>
+              <text x="118" y="154" text-anchor="middle" fill="#38bdf8" font-size="11.5" font-weight="800">x̄</text>
+              <text x="105" y="172" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">Mode &lt; Median &lt; Mean</text>
             </g>
           </svg>`;
 
       case "boxplot-spread":
         return `
-          <svg viewBox="0 0 760 190" role="img" aria-label="Box-and-Whisker Plot Five-Number Summary and Outlier Fences">
+          <svg class="scalable-graph-svg" width="100%" viewBox="0 0 760 190" role="img" aria-label="Box-and-Whisker Plot Five-Number Summary and Outlier Fences">
             <rect width="760" height="190" rx="10" fill="#0f172a"/>
-            <text x="380" y="26" text-anchor="middle" fill="#60a5fa" font-size="13" font-weight="700">Box-and-Whisker Plot • Five-Number Summary &amp; Tukey Inner Outlier Fences</text>
-            <!-- Linear Axis: 1 unit = 5px, Q1=260, Q2=350, Q3=440 -> IQR = 180px (36 units), 1.5*IQR = 270px -->
-            <!--Wait: let's make Q1=280, Q3=420 (IQR=140px), so Q1-1.5*IQR = 70, Q3+1.5*IQR = 630! -->
-            <line x1="50" y1="150" x2="710" y2="150" stroke="#64748b" stroke-width="1.5"/>
-            <!-- Exact Tukey Fences at 70 and 630 -->
-            <line x1="70" y1="55" x2="70" y2="140" stroke="#f43f5e" stroke-dasharray="4 3" stroke-width="1.5"/>
-            <text x="70" y="48" text-anchor="middle" fill="#f43f5e" font-size="10">Q₁ − 1.5·IQR</text>
-            <line x1="630" y1="55" x2="630" y2="140" stroke="#f43f5e" stroke-dasharray="4 3" stroke-width="1.5"/>
-            <text x="630" y="48" text-anchor="middle" fill="#f43f5e" font-size="10">Q₃ + 1.5·IQR</text>
-            <!-- Whiskers & Box (Q1=280, Me=340, Q3=420, IQR=140px) -->
-            <line x1="150" y1="95" x2="280" y2="95" stroke="#38bdf8" stroke-width="2.5"/>
-            <line x1="150" y1="75" x2="150" y2="115" stroke="#38bdf8" stroke-width="2.5"/>
-            <rect x="280" y="65" width="140" height="60" rx="4" fill="rgba(59,130,246,0.28)" stroke="#3b82f6" stroke-width="2.5"/>
-            <line x1="340" y1="65" x2="340" y2="125" stroke="#fbbf24" stroke-width="3"/>
-            <line x1="420" y1="95" x2="565" y2="95" stroke="#38bdf8" stroke-width="2.5"/>
-            <line x1="565" y1="75" x2="565" y2="115" stroke="#38bdf8" stroke-width="2.5"/>
-            <!-- Outlier point beyond 630 -->
-            <circle cx="675" cy="95" r="5" fill="#f43f5e"/>
-            <text x="675" y="120" text-anchor="middle" fill="#f43f5e" font-size="10">Outlier *</text>
-            <!-- Labels -->
-            <text x="150" y="168" text-anchor="middle" fill="#e2e8f0" font-size="11">Min</text>
-            <text x="280" y="168" text-anchor="middle" fill="#60a5fa" font-weight="700" font-size="11">Q₁ (25%)</text>
-            <text x="340" y="168" text-anchor="middle" fill="#fbbf24" font-weight="700" font-size="11">M_e = Q₂</text>
-            <text x="420" y="168" text-anchor="middle" fill="#60a5fa" font-weight="700" font-size="11">Q₃ (75%)</text>
-            <text x="565" y="168" text-anchor="middle" fill="#e2e8f0" font-size="11">Max (non-outlier)</text>
+            <text x="380" y="26" text-anchor="middle" fill="#60a5fa" font-size="13.5" font-weight="700">Box-and-Whisker Plot • Five-Number Summary &amp; Tukey Inner Outlier Fences</text>
+            <line x1="50" y1="150" x2="710" y2="150" stroke="#64748b" stroke-width="1.8"/>
+            <line x1="70" y1="55" x2="70" y2="140" stroke="#f43f5e" stroke-dasharray="4 3" stroke-width="1.8"/>
+            <text x="70" y="48" text-anchor="middle" fill="#f43f5e" font-size="11.5" font-weight="700">Q₁ − 1.5·IQR</text>
+            <line x1="630" y1="55" x2="630" y2="140" stroke="#f43f5e" stroke-dasharray="4 3" stroke-width="1.8"/>
+            <text x="630" y="48" text-anchor="middle" fill="#f43f5e" font-size="11.5" font-weight="700">Q₃ + 1.5·IQR</text>
+            <line x1="150" y1="95" x2="280" y2="95" stroke="#38bdf8" stroke-width="2.8"/>
+            <line x1="150" y1="75" x2="150" y2="115" stroke="#38bdf8" stroke-width="2.8"/>
+            <rect x="280" y="65" width="140" height="60" rx="4" fill="rgba(59,130,246,0.28)" stroke="#3b82f6" stroke-width="2.6"/>
+            <line x1="340" y1="65" x2="340" y2="125" stroke="#fbbf24" stroke-width="3.2"/>
+            <line x1="420" y1="95" x2="565" y2="95" stroke="#38bdf8" stroke-width="2.8"/>
+            <line x1="565" y1="75" x2="565" y2="115" stroke="#38bdf8" stroke-width="2.8"/>
+            <circle cx="675" cy="95" r="5.5" fill="#f43f5e"/>
+            <text x="675" y="122" text-anchor="middle" fill="#f43f5e" font-size="11.5" font-weight="700">Outlier *</text>
+            <text x="150" y="170" text-anchor="middle" fill="#f8fafc" font-weight="700" font-size="12">Min</text>
+            <text x="280" y="170" text-anchor="middle" fill="#60a5fa" font-weight="800" font-size="12">Q₁ (25%)</text>
+            <text x="340" y="170" text-anchor="middle" fill="#fbbf24" font-weight="800" font-size="12">M_e = Q₂</text>
+            <text x="420" y="170" text-anchor="middle" fill="#60a5fa" font-weight="800" font-size="12">Q₃ (75%)</text>
+            <text x="565" y="170" text-anchor="middle" fill="#f8fafc" font-weight="700" font-size="12">Max (non-outlier)</text>
           </svg>`;
 
       case "regression-scatter":
         return `
-          <svg viewBox="0 0 760 210" role="img" aria-label="Least Squares Regression Line and Residuals">
+          <svg class="scalable-graph-svg" width="100%" viewBox="0 0 760 210" role="img" aria-label="Least Squares Regression Line and Residuals">
             <rect width="760" height="210" rx="10" fill="#0f172a"/>
-            <text x="380" y="24" text-anchor="middle" fill="#60a5fa" font-size="13" font-weight="700">Simple Linear Regression (ŷ = b₀ + b₁x), Centroid (x̄, ȳ) &amp; Zero-Sum Residuals (∑e_i = 0)</text>
-            <line x1="70" y1="175" x2="680" y2="175" stroke="#94a3b8" stroke-width="1.5"/>
-            <line x1="70" y1="35" x2="70" y2="175" stroke="#94a3b8" stroke-width="1.5"/>
-            <!-- Exact OLS Regression Line: y_svg(x) = 160 - 0.2*(x - 100), passing through (100,160), centroid (380,104), (650,50) -->
-            <line x1="100" y1="160" x2="650" y2="50" stroke="#3b82f6" stroke-width="2.8"/>
-            <!-- 5 Data points with exact zero-sum residuals (+20, -28, 0, +24, -16 -> sum = 0) -->
-            <line x1="160" y1="148" x2="160" y2="128" stroke="#f43f5e" stroke-dasharray="3 2" stroke-width="1.6"/>
-            <circle cx="160" cy="128" r="5" fill="#10b981"/>
-            <line x1="270" y1="126" x2="270" y2="154" stroke="#f43f5e" stroke-dasharray="3 2" stroke-width="1.6"/>
-            <circle cx="270" cy="154" r="5" fill="#10b981"/>
-            <!-- Exact Centroid (x_bar = 380, y_bar = 104) -->
-            <circle cx="380" cy="104" r="6.5" fill="#fbbf24" stroke="#0f172a" stroke-width="1.5"/>
-            <text x="380" y="88" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700">(x̄, ȳ) on OLS line</text>
-            <line x1="490" y1="82" x2="490" y2="58" stroke="#f43f5e" stroke-dasharray="3 2" stroke-width="1.6"/>
-            <circle cx="490" cy="58" r="5" fill="#10b981"/>
-            <text x="538" y="69" fill="#f43f5e" font-size="11">e_i = y_i − ŷ_i</text>
-            <line x1="600" y1="60" x2="600" y2="76" stroke="#f43f5e" stroke-dasharray="3 2" stroke-width="1.6"/>
-            <circle cx="600" cy="76" r="5" fill="#10b981"/>
+            <text x="380" y="24" text-anchor="middle" fill="#60a5fa" font-size="13.5" font-weight="700">Simple Linear Regression (ŷ = b₀ + b₁x), Centroid (x̄, ȳ) &amp; Zero-Sum Residuals (∑e_i = 0)</text>
+            <line x1="70" y1="175" x2="680" y2="175" stroke="#94a3b8" stroke-width="1.8"/>
+            <line x1="70" y1="35" x2="70" y2="175" stroke="#94a3b8" stroke-width="1.8"/>
+            <line x1="100" y1="160" x2="650" y2="50" stroke="#3b82f6" stroke-width="3"/>
+            <line x1="160" y1="148" x2="160" y2="128" stroke="#f43f5e" stroke-dasharray="3 2" stroke-width="1.8"/>
+            <circle cx="160" cy="128" r="5.5" fill="#10b981"/>
+            <line x1="270" y1="126" x2="270" y2="154" stroke="#f43f5e" stroke-dasharray="3 2" stroke-width="1.8"/>
+            <circle cx="270" cy="154" r="5.5" fill="#10b981"/>
+            <circle cx="380" cy="104" r="7" fill="#fbbf24" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="380" y="88" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="800">(x̄, ȳ) on OLS line</text>
+            <line x1="490" y1="82" x2="490" y2="58" stroke="#f43f5e" stroke-dasharray="3 2" stroke-width="1.8"/>
+            <circle cx="490" cy="58" r="5.5" fill="#10b981"/>
+            <text x="548" y="69" fill="#f43f5e" font-size="12" font-weight="800">e_i = y_i − ŷ_i</text>
+            <line x1="600" y1="60" x2="600" y2="76" stroke="#f43f5e" stroke-dasharray="3 2" stroke-width="1.8"/>
+            <circle cx="600" cy="76" r="5.5" fill="#10b981"/>
           </svg>`;
 
       case "timeseries-decomposition":
         return `
-          <svg viewBox="0 0 760 205" role="img" aria-label="Time Series Trend and Seasonal Fluctuations">
+          <svg class="scalable-graph-svg" width="100%" viewBox="0 0 760 205" role="img" aria-label="Time Series Trend and Seasonal Fluctuations">
             <rect width="760" height="205" rx="10" fill="#0f172a"/>
-            <text x="380" y="24" text-anchor="middle" fill="#60a5fa" font-size="13" font-weight="700">Time-Series Decomposition: Observed Y_t, Least-Squares Trend T̂_t = a + bt, and Seasonal Cycle S_t</text>
-            <line x1="60" y1="175" x2="700" y2="175" stroke="#94a3b8" stroke-width="1.5"/>
-            <line x1="60" y1="35" x2="60" y2="175" stroke="#94a3b8" stroke-width="1.5"/>
-            <!-- Linear Trend Line: y_svg(x) = 152 - 0.16*(x - 80) -->
-            <line x1="80" y1="152" x2="665" y2="58.4" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="6 4"/>
-            <!-- Seasonal Wave oscillating symmetrically around the exact trend line -->
-            <polyline points="80,162 125,116 170,154 215,132 260,94 305,134 350,110 395,72 440,112 485,88 530,50 575,90 620,66 665,32" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
-            <text x="615" y="92" fill="#fbbf24" font-size="11" font-weight="700">Trend T̂_t = a + bt</text>
-            <text x="260" y="82" text-anchor="middle" fill="#38bdf8" font-size="11">Seasonal Peak (SI &gt; 100)</text>
+            <text x="380" y="24" text-anchor="middle" fill="#60a5fa" font-size="13.5" font-weight="700">Time-Series Decomposition: Observed Y_t, Least-Squares Trend T̂_t = a + bt, and Seasonal Cycle S_t</text>
+            <line x1="60" y1="175" x2="700" y2="175" stroke="#94a3b8" stroke-width="1.8"/>
+            <line x1="60" y1="35" x2="60" y2="175" stroke="#94a3b8" stroke-width="1.8"/>
+            <line x1="80" y1="152" x2="665" y2="58.4" stroke="#fbbf24" stroke-width="2.8" stroke-dasharray="6 4"/>
+            <polyline points="80,162 125,116 170,154 215,132 260,94 305,134 350,110 395,72 440,112 485,88 530,50 575,90 620,66 665,32" fill="none" stroke="#38bdf8" stroke-width="2.8"/>
+            <text x="615" y="92" fill="#fbbf24" font-size="12" font-weight="800">Trend T̂_t = a + bt</text>
+            <text x="260" y="82" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="800">Seasonal Peak (SI &gt; 100)</text>
           </svg>`;
 
       case "normal-clt":
         return `
-          <svg viewBox="0 0 760 215" role="img" aria-label="Central Limit Theorem Population vs Sampling Distribution of the Mean">
+          <svg class="scalable-graph-svg" width="100%" viewBox="0 0 760 215" role="img" aria-label="Central Limit Theorem Population vs Sampling Distribution of the Mean">
             <rect width="760" height="215" rx="10" fill="#0f172a"/>
-            <text x="380" y="24" text-anchor="middle" fill="#60a5fa" font-size="13" font-weight="700">Central Limit Theorem: Population X ~ (μ, σ²) vs. Sampling Distribution X̄ ~ N(μ, σ²/n)</text>
-            <line x1="60" y1="175" x2="700" y2="175" stroke="#94a3b8" stroke-width="1.5"/>
-            <!-- Wide Population Curve X (sigma) -->
-            <path d="M70 174 C150 172, 230 150, 300 108 C345 80, 415 80, 460 108 C530 150, 610 172, 690 174" fill="rgba(148,163,184,0.14)" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 3"/>
-            <!-- Narrow Sampling Distribution Curve X_bar (sigma / sqrt(n)) -->
-            <path d="M190 174 C260 173, 305 155, 345 78 C365 34, 395 34, 415 78 C455 155, 500 173, 570 174" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="2.8"/>
-            <line x1="380" y1="35" x2="380" y2="175" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="4 3"/>
-            <text x="380" y="193" text-anchor="middle" fill="#fbbf24" font-size="11.5" font-weight="700">μ_{x̄} = μ</text>
-            <text x="530" y="64" fill="#38bdf8" font-size="11.5" font-weight="700">X̄ ~ N(μ, σ²/n) • SE = σ/√n</text>
-            <text x="175" y="122" fill="#cbd5e1" font-size="11">Population X (Spread = σ)</text>
+            <text x="380" y="24" text-anchor="middle" fill="#60a5fa" font-size="13.5" font-weight="700">Central Limit Theorem: Population X ~ (μ, σ²) vs. Sampling Distribution X̄ ~ N(μ, σ²/n)</text>
+            <line x1="60" y1="175" x2="700" y2="175" stroke="#94a3b8" stroke-width="1.8"/>
+            <path d="M70 174 C150 172, 230 150, 300 108 C345 80, 415 80, 460 108 C530 150, 610 172, 690 174" fill="rgba(148,163,184,0.14)" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="5 3"/>
+            <path d="M190 174 C260 173, 305 155, 345 78 C365 34, 395 34, 415 78 C455 155, 500 173, 570 174" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="3"/>
+            <line x1="380" y1="35" x2="380" y2="175" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4 3"/>
+            <text x="380" y="195" text-anchor="middle" fill="#fbbf24" font-size="12.5" font-weight="800">μ_{x̄} = μ</text>
+            <text x="535" y="64" fill="#38bdf8" font-size="12.5" font-weight="800">X̄ ~ N(μ, σ²/n) • SE = σ/√n</text>
+            <text x="175" y="122" fill="#e2e8f0" font-size="12" font-weight="700">Population X (Spread = σ)</text>
           </svg>`;
 
       case "confidence-intervals":
         return `
-          <svg viewBox="0 0 760 215" role="img" aria-label="Confidence Intervals Repeated Sampling Interpretation">
+          <svg class="scalable-graph-svg" width="100%" viewBox="0 0 760 215" role="img" aria-label="Confidence Intervals Repeated Sampling Interpretation">
             <rect width="760" height="215" rx="10" fill="#0f172a"/>
-            <text x="380" y="24" text-anchor="middle" fill="#60a5fa" font-size="13" font-weight="700">(1 − α)100% Confidence Intervals: Repeated Random Samples Around True Parameter μ</text>
-            <!-- True Parameter Vertical Line mu -->
-            <line x1="380" y1="38" x2="380" y2="185" stroke="#fbbf24" stroke-width="2.2" stroke-dasharray="5 3"/>
-            <text x="380" y="202" text-anchor="middle" fill="#fbbf24" font-size="11.5" font-weight="700">True Population Mean μ</text>
-            <!-- Sample CIs -->
-            <g stroke-width="2.4">
-              <line x1="290" y1="55" x2="430" y2="55" stroke="#10b981"/><circle cx="360" cy="55" r="4" fill="#10b981"/>
-              <line x1="330" y1="78" x2="470" y2="78" stroke="#10b981"/><circle cx="400" cy="78" r="4" fill="#10b981"/>
-              <line x1="270" y1="101" x2="410" y2="101" stroke="#10b981"/><circle cx="340" cy="101" r="4" fill="#10b981"/>
-              <line x1="415" y1="124" x2="555" y2="124" stroke="#f43f5e"/><circle cx="485" cy="124" r="4" fill="#f43f5e"/>
-              <line x1="310" y1="147" x2="450" y2="147" stroke="#10b981"/><circle cx="380" cy="147" r="4" fill="#10b981"/>
-              <line x1="295" y1="170" x2="435" y2="170" stroke="#10b981"/><circle cx="365" cy="170" r="4" fill="#10b981"/>
+            <text x="380" y="24" text-anchor="middle" fill="#60a5fa" font-size="13.5" font-weight="700">(1 − α)100% Confidence Intervals: Repeated Random Samples Around True Parameter μ</text>
+            <line x1="380" y1="38" x2="380" y2="185" stroke="#fbbf24" stroke-width="2.4" stroke-dasharray="5 3"/>
+            <text x="380" y="203" text-anchor="middle" fill="#fbbf24" font-size="12.5" font-weight="800">True Population Mean μ</text>
+            <g stroke-width="2.6">
+              <line x1="290" y1="55" x2="430" y2="55" stroke="#10b981"/><circle cx="360" cy="55" r="4.5" fill="#10b981"/>
+              <line x1="330" y1="78" x2="470" y2="78" stroke="#10b981"/><circle cx="400" cy="78" r="4.5" fill="#10b981"/>
+              <line x1="270" y1="101" x2="410" y2="101" stroke="#10b981"/><circle cx="340" cy="101" r="4.5" fill="#10b981"/>
+              <line x1="415" y1="124" x2="555" y2="124" stroke="#f43f5e"/><circle cx="485" cy="124" r="4.5" fill="#f43f5e"/>
+              <line x1="310" y1="147" x2="450" y2="147" stroke="#10b981"/><circle cx="380" cy="147" r="4.5" fill="#10b981"/>
+              <line x1="295" y1="170" x2="435" y2="170" stroke="#10b981"/><circle cx="365" cy="170" r="4.5" fill="#10b981"/>
             </g>
-            <text x="615" y="82" text-anchor="middle" fill="#10b981" font-size="11" font-weight="700">Captures μ (1 − α)</text>
-            <text x="635" y="128" text-anchor="middle" fill="#f43f5e" font-size="11" font-weight="700">Misses μ (Error rate α)</text>
-            <text x="155" y="112" text-anchor="middle" fill="#cbd5e1" font-size="11">x̄ ± t_{α/2, n−1} · (s / √n)</text>
+            <text x="615" y="82" text-anchor="middle" fill="#10b981" font-size="12" font-weight="800">Captures μ (1 − α)</text>
+            <text x="635" y="128" text-anchor="middle" fill="#f43f5e" font-size="12" font-weight="800">Misses μ (Error rate α)</text>
+            <text x="155" y="112" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">x̄ ± t_{α/2, n−1} · (s / √n)</text>
           </svg>`;
 
       case "one-sample-z-t":
         return `
-          <svg viewBox="0 0 760 205" role="img" aria-label="One-Tailed and Two-Tailed Hypothesis Test Rejection Regions">
+          <svg class="scalable-graph-svg" width="100%" viewBox="0 0 760 205" role="img" aria-label="One-Tailed and Two-Tailed Hypothesis Test Rejection Regions">
             <rect width="760" height="205" rx="10" fill="#0f172a"/>
             <!-- Left-Tailed -->
             <g transform="translate(20, 25)">
-              <text x="110" y="0" text-anchor="middle" fill="#f43f5e" font-size="12" font-weight="700">Left-Tailed (H₁: μ &lt; μ₀)</text>
-              <line x1="10" y1="140" x2="210" y2="140" stroke="#94a3b8" stroke-width="1.5"/>
+              <text x="110" y="0" text-anchor="middle" fill="#f43f5e" font-size="12.5" font-weight="700">Left-Tailed (H₁: μ &lt; μ₀)</text>
+              <line x1="10" y1="140" x2="210" y2="140" stroke="#94a3b8" stroke-width="1.8"/>
               <path d="M15 140 L15 135 C30 132, 45 120, 62 92 L62 140 Z" fill="rgba(244,63,94,0.48)"/>
-              <path d="M15 139 C55 136, 85 25, 110 25 C135 25, 165 136, 205 139" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
-              <line x1="62" y1="92" x2="62" y2="140" stroke="#f43f5e" stroke-width="1.8"/>
-              <text x="62" y="156" text-anchor="middle" fill="#f43f5e" font-size="10.5" font-weight="700">−z_α</text>
-              <text x="110" y="156" text-anchor="middle" fill="#cbd5e1" font-size="10.5">0</text>
+              <path d="M15 139 C55 136, 85 25, 110 25 C135 25, 165 136, 205 139" fill="none" stroke="#38bdf8" stroke-width="2.4"/>
+              <line x1="62" y1="92" x2="62" y2="140" stroke="#f43f5e" stroke-width="2"/>
+              <text x="62" y="158" text-anchor="middle" fill="#f43f5e" font-size="11.5" font-weight="800">−z_α</text>
+              <text x="110" y="158" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700">0</text>
             </g>
             <!-- Two-Tailed -->
             <g transform="translate(270, 25)">
-              <text x="110" y="0" text-anchor="middle" fill="#60a5fa" font-size="12" font-weight="700">Two-Tailed (H₁: μ ≠ μ₀)</text>
-              <line x1="10" y1="140" x2="210" y2="140" stroke="#94a3b8" stroke-width="1.5"/>
+              <text x="110" y="0" text-anchor="middle" fill="#60a5fa" font-size="12.5" font-weight="700">Two-Tailed (H₁: μ ≠ μ₀)</text>
+              <line x1="10" y1="140" x2="210" y2="140" stroke="#94a3b8" stroke-width="1.8"/>
               <path d="M15 140 L15 136 C28 133, 42 124, 54 102 L54 140 Z" fill="rgba(244,63,94,0.48)"/>
               <path d="M166 140 L166 102 C178 124, 192 133, 205 136 L205 140 Z" fill="rgba(244,63,94,0.48)"/>
-              <path d="M15 139 C55 136, 85 25, 110 25 C135 25, 165 136, 205 139" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
-              <line x1="54" y1="102" x2="54" y2="140" stroke="#f43f5e" stroke-width="1.8"/>
-              <line x1="166" y1="102" x2="166" y2="140" stroke="#f43f5e" stroke-width="1.8"/>
-              <text x="54" y="156" text-anchor="middle" fill="#f43f5e" font-size="10.5" font-weight="700">−z_{α/2}</text>
-              <text x="110" y="156" text-anchor="middle" fill="#cbd5e1" font-size="10.5">0</text>
-              <text x="166" y="156" text-anchor="middle" fill="#f43f5e" font-size="10.5" font-weight="700">+z_{α/2}</text>
+              <path d="M15 139 C55 136, 85 25, 110 25 C135 25, 165 136, 205 139" fill="none" stroke="#38bdf8" stroke-width="2.4"/>
+              <line x1="54" y1="102" x2="54" y2="140" stroke="#f43f5e" stroke-width="2"/>
+              <line x1="166" y1="102" x2="166" y2="140" stroke="#f43f5e" stroke-width="2"/>
+              <text x="54" y="158" text-anchor="middle" fill="#f43f5e" font-size="11.5" font-weight="800">−z_{α/2}</text>
+              <text x="110" y="158" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700">0</text>
+              <text x="166" y="158" text-anchor="middle" fill="#f43f5e" font-size="11.5" font-weight="800">+z_{α/2}</text>
             </g>
             <!-- Right-Tailed -->
             <g transform="translate(520, 25)">
-              <text x="110" y="0" text-anchor="middle" fill="#10b981" font-size="12" font-weight="700">Right-Tailed (H₁: μ &gt; μ₀)</text>
-              <line x1="10" y1="140" x2="210" y2="140" stroke="#94a3b8" stroke-width="1.5"/>
+              <text x="110" y="0" text-anchor="middle" fill="#10b981" font-size="12.5" font-weight="700">Right-Tailed (H₁: μ &gt; μ₀)</text>
+              <line x1="10" y1="140" x2="210" y2="140" stroke="#94a3b8" stroke-width="1.8"/>
               <path d="M158 140 L158 92 C175 120, 190 132, 205 135 L205 140 Z" fill="rgba(244,63,94,0.48)"/>
-              <path d="M15 139 C55 136, 85 25, 110 25 C135 25, 165 136, 205 139" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
-              <line x1="158" y1="92" x2="158" y2="140" stroke="#f43f5e" stroke-width="1.8"/>
-              <text x="110" y="156" text-anchor="middle" fill="#cbd5e1" font-size="10.5">0</text>
-              <text x="158" y="156" text-anchor="middle" fill="#f43f5e" font-size="10.5" font-weight="700">+z_α</text>
+              <path d="M15 139 C55 136, 85 25, 110 25 C135 25, 165 136, 205 139" fill="none" stroke="#38bdf8" stroke-width="2.4"/>
+              <line x1="158" y1="92" x2="158" y2="140" stroke="#f43f5e" stroke-width="2"/>
+              <text x="110" y="158" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700">0</text>
+              <text x="158" y="158" text-anchor="middle" fill="#f43f5e" font-size="11.5" font-weight="800">+z_α</text>
             </g>
           </svg>`;
 
       case "two-sample-comparison":
         return `
-          <svg viewBox="0 0 760 205" role="img" aria-label="Two-Population Hypothesis Testing Comparison">
+          <svg class="scalable-graph-svg" width="100%" viewBox="0 0 760 205" role="img" aria-label="Two-Population Hypothesis Testing Comparison">
             <rect width="760" height="205" rx="10" fill="#0f172a"/>
-            <text x="380" y="24" text-anchor="middle" fill="#60a5fa" font-size="13" font-weight="700">Two-Sample Inference: Comparing Population 1 (μ₁, π₁) vs. Population 2 (μ₂, π₂)</text>
-            <line x1="60" y1="168" x2="700" y2="168" stroke="#94a3b8" stroke-width="1.5"/>
-            <!-- Population 1 Curve -->
-            <path d="M110 167 C175 165, 225 42, 275 42 C325 42, 375 165, 440 167" fill="rgba(59,130,246,0.2)" stroke="#3b82f6" stroke-width="2.5"/>
-            <line x1="275" y1="42" x2="275" y2="168" stroke="#3b82f6" stroke-dasharray="4 3" stroke-width="1.6"/>
-            <text x="275" y="185" text-anchor="middle" fill="#60a5fa" font-size="11.5" font-weight="700">x̄₁ (Pop 1)</text>
-            <!-- Population 2 Curve -->
-            <path d="M320 167 C385 165, 435 42, 485 42 C535 42, 585 165, 650 167" fill="rgba(16,185,129,0.2)" stroke="#10b981" stroke-width="2.5"/>
-            <line x1="485" y1="42" x2="485" y2="168" stroke="#10b981" stroke-dasharray="4 3" stroke-width="1.6"/>
-            <text x="485" y="185" text-anchor="middle" fill="#34d399" font-size="11.5" font-weight="700">x̄₂ (Pop 2)</text>
-            <!-- Difference Arrow -->
-            <line x1="275" y1="95" x2="485" y2="95" stroke="#fbbf24" stroke-width="2.2"/>
-            <text x="380" y="86" text-anchor="middle" fill="#fbbf24" font-size="11.5" font-weight="700">Δ = x̄₁ − x̄₂ vs. SE(x̄₁ − x̄₂)</text>
+            <text x="380" y="24" text-anchor="middle" fill="#60a5fa" font-size="13.5" font-weight="700">Two-Sample Inference: Comparing Population 1 (μ₁, π₁) vs. Population 2 (μ₂, π₂)</text>
+            <line x1="60" y1="168" x2="700" y2="168" stroke="#94a3b8" stroke-width="1.8"/>
+            <path d="M110 167 C175 165, 225 42, 275 42 C325 42, 375 165, 440 167" fill="rgba(59,130,246,0.2)" stroke="#3b82f6" stroke-width="2.8"/>
+            <line x1="275" y1="42" x2="275" y2="168" stroke="#3b82f6" stroke-dasharray="4 3" stroke-width="1.8"/>
+            <text x="275" y="186" text-anchor="middle" fill="#60a5fa" font-size="12" font-weight="800">x̄₁ (Pop 1)</text>
+            <path d="M320 167 C385 165, 435 42, 485 42 C535 42, 585 165, 650 167" fill="rgba(16,185,129,0.2)" stroke="#10b981" stroke-width="2.8"/>
+            <line x1="485" y1="42" x2="485" y2="168" stroke="#10b981" stroke-dasharray="4 3" stroke-width="1.8"/>
+            <text x="485" y="186" text-anchor="middle" fill="#34d399" font-size="12" font-weight="800">x̄₂ (Pop 2)</text>
+            <line x1="275" y1="95" x2="485" y2="95" stroke="#fbbf24" stroke-width="2.4"/>
+            <text x="380" y="86" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="800">Δ = x̄₁ − x̄₂ vs. SE(x̄₁ − x̄₂)</text>
           </svg>`;
 
       case "sample-size-curve":
         return `
-          <svg viewBox="0 0 760 210" role="img" aria-label="Sample Size Determination vs Margin of Error and Proportion">
+          <svg class="scalable-graph-svg" width="100%" viewBox="0 0 760 210" role="img" aria-label="Sample Size Determination vs Margin of Error and Proportion">
             <rect width="760" height="210" rx="10" fill="#0f172a"/>
             <!-- Left: Inverse Square Curve n vs Margin of Error E -->
             <g transform="translate(55, 25)">
-              <text x="145" y="0" text-anchor="middle" fill="#60a5fa" font-size="12.5" font-weight="700">Sample Size n = (z_{α/2}·σ / E)² vs. Margin E</text>
-              <line x1="0" y1="150" x2="290" y2="150" stroke="#94a3b8" stroke-width="1.5"/>
-              <line x1="0" y1="15" x2="0" y2="150" stroke="#94a3b8" stroke-width="1.5"/>
-              <path d="M28 22 C45 95, 95 132, 270 144" fill="none" stroke="#38bdf8" stroke-width="2.8"/>
-              <circle cx="45" cy="54" r="4" fill="#f43f5e"/><text x="95" y="54" fill="#f43f5e" font-size="10.5" font-weight="700">E/2 ⇒ 4n (Quadruples!)</text>
-              <circle cx="90" cy="126" r="4" fill="#10b981"/><text x="135" y="122" fill="#10b981" font-size="10.5" font-weight="700">(E, n)</text>
-              <text x="145" y="168" text-anchor="middle" fill="#cbd5e1" font-size="10.5">Maximum Sampling Error (E)</text>
+              <text x="145" y="0" text-anchor="middle" fill="#60a5fa" font-size="13" font-weight="700">Sample Size n = (z_{α/2}·σ / E)² vs. Margin E</text>
+              <line x1="0" y1="150" x2="290" y2="150" stroke="#94a3b8" stroke-width="1.8"/>
+              <line x1="0" y1="15" x2="0" y2="150" stroke="#94a3b8" stroke-width="1.8"/>
+              <path d="M28 22 C45 95, 95 132, 270 144" fill="none" stroke="#38bdf8" stroke-width="3"/>
+              <circle cx="45" cy="54" r="4.5" fill="#f43f5e"/><text x="102" y="54" fill="#f43f5e" font-size="11.5" font-weight="800">E/2 ⇒ 4n (Quadruples!)</text>
+              <circle cx="90" cy="126" r="4.5" fill="#10b981"/><text x="135" y="122" fill="#10b981" font-size="11.5" font-weight="800">(E, n)</text>
+              <text x="145" y="170" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700">Maximum Sampling Error (E)</text>
             </g>
             <!-- Right: Parabola p(1-p) peaking at p = 0.5 -->
             <g transform="translate(425, 25)">
-              <text x="145" y="0" text-anchor="middle" fill="#34d399" font-size="12.5" font-weight="700">Conservative Proportion Factor p(1 − p)</text>
-              <line x1="0" y1="150" x2="280" y2="150" stroke="#94a3b8" stroke-width="1.5"/>
-              <line x1="0" y1="15" x2="0" y2="150" stroke="#94a3b8" stroke-width="1.5"/>
-              <!-- Exact Parabola: y = 150 - 480*p*(1-p) for x = 20 + 240*p -->
-              <path d="M20 150 Q140 -90 260 150" fill="rgba(16,185,129,0.18)" stroke="#10b981" stroke-width="2.6"/>
-              <line x1="140" y1="30" x2="140" y2="150" stroke="#fbbf24" stroke-dasharray="4 3" stroke-width="1.6"/>
-              <circle cx="140" cy="30" r="4.5" fill="#fbbf24"/>
-              <text x="140" y="22" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-weight="700">Max at p = 0.5 ⇒ p(1−p) = 0.25</text>
-              <text x="20" y="166" text-anchor="middle" fill="#cbd5e1" font-size="10">0</text>
-              <text x="140" y="166" text-anchor="middle" fill="#fbbf24" font-weight="700" font-size="10">0.5</text>
-              <text x="260" y="166" text-anchor="middle" fill="#cbd5e1" font-size="10">1.0</text>
+              <text x="145" y="0" text-anchor="middle" fill="#34d399" font-size="13" font-weight="700">Conservative Proportion Factor p(1 − p)</text>
+              <line x1="0" y1="150" x2="280" y2="150" stroke="#94a3b8" stroke-width="1.8"/>
+              <line x1="0" y1="15" x2="0" y2="150" stroke="#94a3b8" stroke-width="1.8"/>
+              <path d="M20 150 Q140 -90 260 150" fill="rgba(16,185,129,0.18)" stroke="#10b981" stroke-width="2.8"/>
+              <line x1="140" y1="30" x2="140" y2="150" stroke="#fbbf24" stroke-dasharray="4 3" stroke-width="1.8"/>
+              <circle cx="140" cy="30" r="5" fill="#fbbf24"/>
+              <text x="140" y="21" text-anchor="middle" fill="#fbbf24" font-size="11.5" font-weight="800">Max at p = 0.5 ⇒ p(1−p) = 0.25</text>
+              <text x="20" y="168" text-anchor="middle" fill="#f8fafc" font-weight="700" font-size="11.5">0</text>
+              <text x="140" y="168" text-anchor="middle" fill="#fbbf24" font-weight="800" font-size="11.5">0.5</text>
+              <text x="260" y="168" text-anchor="middle" fill="#f8fafc" font-weight="700" font-size="11.5">1.0</text>
             </g>
           </svg>`;
 
       default:
         return `
-          <svg viewBox="0 0 760 205" role="img" aria-label="Standard Normal Sampling Distribution and Rejection Regions">
+          <svg class="scalable-graph-svg" width="100%" viewBox="0 0 760 205" role="img" aria-label="Standard Normal Sampling Distribution and Rejection Regions">
             <rect width="760" height="205" rx="10" fill="#0f172a"/>
-            <text x="380" y="24" text-anchor="middle" fill="#60a5fa" font-size="13" font-weight="700">Sampling Distribution of X̄ ~ N(μ, σ²/n) &amp; Two-Tailed Rejection Regions (α/2)</text>
-            <line x1="60" y1="168" x2="700" y2="168" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="380" y="24" text-anchor="middle" fill="#60a5fa" font-size="13.5" font-weight="700">Sampling Distribution of X̄ ~ N(μ, σ²/n) &amp; Two-Tailed Rejection Regions (α/2)</text>
+            <line x1="60" y1="168" x2="700" y2="168" stroke="#94a3b8" stroke-width="1.8"/>
             <path d="M90 168 L90 156 C125 150, 155 135, 185 110 L185 168 Z" fill="rgba(244,63,94,0.45)"/>
             <path d="M575 168 L575 110 C605 135, 635 150, 670 156 L670 168 Z" fill="rgba(244,63,94,0.45)"/>
-            <path d="M70 167 C160 165, 220 140, 290 70 C330 30, 430 30, 470 70 C540 140, 600 165, 690 167" fill="rgba(59,130,246,0.15)" stroke="#3b82f6" stroke-width="2.8"/>
+            <path d="M70 167 C160 165, 220 140, 290 70 C330 30, 430 30, 470 70 C540 140, 600 165, 690 167" fill="rgba(59,130,246,0.15)" stroke="#3b82f6" stroke-width="3"/>
             <line x1="380" y1="38" x2="380" y2="168" stroke="#60a5fa" stroke-dasharray="4 3"/>
-            <line x1="185" y1="110" x2="185" y2="168" stroke="#f43f5e" stroke-width="2"/>
-            <line x1="575" y1="110" x2="575" y2="168" stroke="#f43f5e" stroke-width="2"/>
-            <text x="185" y="186" text-anchor="middle" fill="#f43f5e" font-size="11" font-weight="700">−z_{α/2}</text>
-            <text x="380" y="186" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="700">0 (μ₀)</text>
-            <text x="575" y="186" text-anchor="middle" fill="#f43f5e" font-size="11" font-weight="700">+z_{α/2}</text>
-            <text x="380" y="115" text-anchor="middle" fill="#10b981" font-size="12" font-weight="700">Non-Rejection Region (1 − α)</text>
-            <text x="130" y="142" text-anchor="middle" fill="#f43f5e" font-size="11" font-weight="700">Reject H₀ (α/2)</text>
-            <text x="630" y="142" text-anchor="middle" fill="#f43f5e" font-size="11" font-weight="700">Reject H₀ (α/2)</text>
+            <line x1="185" y1="110" x2="185" y2="168" stroke="#f43f5e" stroke-width="2.2"/>
+            <line x1="575" y1="110" x2="575" y2="168" stroke="#f43f5e" stroke-width="2.2"/>
+            <text x="185" y="186" text-anchor="middle" fill="#f43f5e" font-size="12" font-weight="800">−z_{α/2}</text>
+            <text x="380" y="186" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="800">0 (μ₀)</text>
+            <text x="575" y="186" text-anchor="middle" fill="#f43f5e" font-size="12" font-weight="800">+z_{α/2}</text>
+            <text x="380" y="115" text-anchor="middle" fill="#10b981" font-size="12.5" font-weight="800">Non-Rejection Region (1 − α)</text>
+            <text x="130" y="142" text-anchor="middle" fill="#f43f5e" font-size="11.5" font-weight="800">Reject H₀ (α/2)</text>
+            <text x="630" y="142" text-anchor="middle" fill="#f43f5e" font-size="11.5" font-weight="800">Reject H₀ (α/2)</text>
           </svg>`;
     }
   }
@@ -802,7 +807,7 @@
 
       <div class="q-stem">${renderMathText(q.stem)}</div>
 
-      ${q.svgDiagram ? `<div class="svg-showcase-panel">${renderChapterSVG(q.svgDiagram)}</div>` : ""}
+      ${q.svgDiagram ? renderScalableSVGPanel(q.svgDiagram) : ""}
 
       <div class="q-options-list" role="radiogroup" aria-label="Answer Options">
         ${optionsHTML}
@@ -1262,9 +1267,7 @@
               <strong>Executive Summary:</strong> ${renderMathText(ch.overview)}
             </div>
 
-            <div class="svg-showcase-panel">
-              ${renderChapterSVG(ch.svgVisual)}
-            </div>
+            ${renderScalableSVGPanel(ch.svgVisual)}
 
             ${
               ch.learningObjectives && ch.learningObjectives.length
@@ -1667,8 +1670,8 @@
       pts.push(`${lx.toFixed(1)},${ly.toFixed(1)}`, `${lx.toFixed(1)},${baseY}`);
       leftPolygonHTML = `
         <polygon points="${pts.join(" ")}" fill="rgba(244,63,94,0.48)"/>
-        <line x1="${lx.toFixed(1)}" y1="${ly.toFixed(1)}" x2="${lx.toFixed(1)}" y2="${baseY}" stroke="#f43f5e" stroke-width="2"/>
-        <text x="${lx.toFixed(1)}" y="172" text-anchor="middle" fill="#f43f5e" font-size="10.5" font-weight="700">${leftCrit.toFixed(3)}</text>
+        <line x1="${lx.toFixed(1)}" y1="${ly.toFixed(1)}" x2="${lx.toFixed(1)}" y2="${baseY}" stroke="#f43f5e" stroke-width="2.2"/>
+        <text x="${lx.toFixed(1)}" y="175" text-anchor="middle" fill="#f43f5e" font-size="12.5" font-weight="800">${leftCrit.toFixed(3)}</text>
       `;
     }
 
@@ -1683,8 +1686,8 @@
       pts.push(`${toSvgX(xMax).toFixed(1)},${baseY}`);
       rightPolygonHTML = `
         <polygon points="${pts.join(" ")}" fill="rgba(244,63,94,0.48)"/>
-        <line x1="${rx.toFixed(1)}" y1="${ry.toFixed(1)}" x2="${rx.toFixed(1)}" y2="${baseY}" stroke="#f43f5e" stroke-width="2"/>
-        <text x="${rx.toFixed(1)}" y="172" text-anchor="middle" fill="#f43f5e" font-size="10.5" font-weight="700">${rightCrit.toFixed(3)}</text>
+        <line x1="${rx.toFixed(1)}" y1="${ry.toFixed(1)}" x2="${rx.toFixed(1)}" y2="${baseY}" stroke="#f43f5e" stroke-width="2.2"/>
+        <text x="${rx.toFixed(1)}" y="175" text-anchor="middle" fill="#f43f5e" font-size="12.5" font-weight="800">${rightCrit.toFixed(3)}</text>
       `;
     }
 
@@ -1692,9 +1695,9 @@
     if (obsVal !== null && !Number.isNaN(obsVal)) {
       const ox = toSvgX(obsVal);
       obsMarkerHTML = `
-        <line x1="${ox.toFixed(1)}" y1="24" x2="${ox.toFixed(1)}" y2="${baseY}" stroke="#fbbf24" stroke-width="2" stroke-dasharray="3 2"/>
-        <circle cx="${ox.toFixed(1)}" cy="${baseY}" r="4.5" fill="#fbbf24"/>
-        <text x="${ox.toFixed(1)}" y="18" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="700">Obs = ${obsVal.toFixed(2)}</text>
+        <line x1="${ox.toFixed(1)}" y1="24" x2="${ox.toFixed(1)}" y2="${baseY}" stroke="#fbbf24" stroke-width="2.2" stroke-dasharray="3 2"/>
+        <circle cx="${ox.toFixed(1)}" cy="${baseY}" r="5" fill="#fbbf24"/>
+        <text x="${ox.toFixed(1)}" y="18" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="800">Obs = ${obsVal.toFixed(2)}</text>
       `;
     }
 
@@ -1702,14 +1705,14 @@
     const centerX = toSvgX(centerVal);
 
     svgBox.innerHTML = `
-      <svg viewBox="0 0 520 190" role="img" aria-label="Interactive Shaded Rejection Region">
+      <svg class="scalable-graph-svg" width="100%" viewBox="0 0 520 190" role="img" aria-label="Interactive Shaded Rejection Region" style="cursor:zoom-in;">
         <rect width="520" height="190" rx="8" fill="#0f172a"/>
         ${leftPolygonHTML}
         ${rightPolygonHTML}
-        <polyline fill="rgba(59,130,246,0.14)" stroke="#3b82f6" stroke-width="2.5" points="35,${baseY} ${curvePoints} 485,${baseY}"/>
-        <line x1="30" y1="${baseY}" x2="490" y2="${baseY}" stroke="#94a3b8" stroke-width="1.5"/>
+        <polyline fill="rgba(59,130,246,0.14)" stroke="#3b82f6" stroke-width="2.8" points="35,${baseY} ${curvePoints} 485,${baseY}"/>
+        <line x1="30" y1="${baseY}" x2="490" y2="${baseY}" stroke="#94a3b8" stroke-width="1.8"/>
         <line x1="${centerX.toFixed(1)}" y1="34" x2="${centerX.toFixed(1)}" y2="${baseY}" stroke="#64748b" stroke-dasharray="3 3"/>
-        <text x="${centerX.toFixed(1)}" y="114" text-anchor="middle" fill="#10b981" font-size="11" font-weight="700">1 − α = ${((1 - alpha) * 100).toFixed(1)}%</text>
+        <text x="${centerX.toFixed(1)}" y="114" text-anchor="middle" fill="#10b981" font-size="13" font-weight="800">1 − α = ${((1 - alpha) * 100).toFixed(1)}%</text>
         ${obsMarkerHTML}
       </svg>
     `;
@@ -2053,7 +2056,94 @@
     }
 
     // Global Fast-Key Listener
-    window.addEventListener("keydown", handleGlobalKeyDown);
+    window.addEventListener("keydown", (evt) => {
+      const modal = document.getElementById("svg-lightbox-modal");
+      if (evt.key === "Escape" && modal && !modal.classList.contains("hidden")) {
+        evt.preventDefault();
+        modal.classList.add("hidden");
+        return;
+      }
+      handleGlobalKeyDown(evt);
+    });
+
+    // Global Readability Scale Controller (A- / 100% / A+)
+    let fontScalePct = parseInt(localStorage.getItem("sttn122_ui_font_scale_pct") || "100", 10);
+    if (Number.isNaN(fontScalePct) || fontScalePct < 85 || fontScalePct > 145) fontScalePct = 100;
+
+    function applyFontScale(pct) {
+      fontScalePct = Math.max(85, Math.min(145, pct));
+      const px = (16 * (fontScalePct / 100)).toFixed(2);
+      document.documentElement.style.setProperty("--ui-font-scale", `${px}px`);
+      const resetBtn = document.getElementById("btn-font-reset");
+      if (resetBtn) resetBtn.textContent = `${fontScalePct}%`;
+      try {
+        localStorage.setItem("sttn122_ui_font_scale_pct", String(fontScalePct));
+      } catch (_) {}
+    }
+    applyFontScale(fontScalePct);
+
+    document.getElementById("btn-font-dec")?.addEventListener("click", () => applyFontScale(fontScalePct - 10));
+    document.getElementById("btn-font-reset")?.addEventListener("click", () => applyFontScale(100));
+    document.getElementById("btn-font-inc")?.addEventListener("click", () => applyFontScale(fontScalePct + 10));
+
+    // Fullscreen Vector Graph Lightbox & In-Card SVG Zoom Delegation
+    const lightboxModal = document.getElementById("svg-lightbox-modal");
+    const lightboxStage = document.getElementById("svg-lightbox-stage");
+
+    function openSvgLightbox(svgEl) {
+      if (!lightboxModal || !lightboxStage || !svgEl) return;
+      lightboxStage.innerHTML = svgEl.outerHTML;
+      lightboxStage.style.maxWidth = "1060px";
+      lightboxStage.style.width = "100%";
+      lightboxModal.querySelectorAll("[data-modal-zoom]").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-modal-zoom") === "100");
+      });
+      lightboxModal.classList.remove("hidden");
+    }
+
+    document.addEventListener("click", (evt) => {
+      const scaleBtn = evt.target.closest("[data-svg-scale]");
+      if (scaleBtn) {
+        const panel = scaleBtn.closest(".svg-showcase-panel");
+        const stage = panel?.querySelector(".svg-stage");
+        const scale = parseInt(scaleBtn.getAttribute("data-svg-scale") || "100", 10);
+        if (panel && stage) {
+          panel.querySelectorAll("[data-svg-scale]").forEach((b) => b.classList.toggle("active", b === scaleBtn));
+          const pxWidth = Math.round(820 * (scale / 100));
+          stage.style.maxWidth = `${pxWidth}px`;
+          stage.style.width = scale > 100 ? `${scale}%` : "100%";
+        }
+        return;
+      }
+
+      const expandBtn = evt.target.closest(".svg-expand-btn");
+      if (expandBtn) {
+        const panel = expandBtn.closest(".svg-showcase-panel");
+        const svgEl = panel?.querySelector("svg");
+        if (svgEl) openSvgLightbox(svgEl);
+        return;
+      }
+
+      const modalZoomBtn = evt.target.closest("[data-modal-zoom]");
+      if (modalZoomBtn && lightboxStage && lightboxModal) {
+        const z = parseInt(modalZoomBtn.getAttribute("data-modal-zoom") || "100", 10);
+        lightboxModal.querySelectorAll("[data-modal-zoom]").forEach((b) => b.classList.toggle("active", b === modalZoomBtn));
+        const pxWidth = Math.round(1060 * (z / 100));
+        lightboxStage.style.maxWidth = `${pxWidth}px`;
+        lightboxStage.style.width = z > 100 ? `${z}%` : "100%";
+        return;
+      }
+
+      if (evt.target.closest("#btn-close-svg-lightbox") || evt.target.closest("#svg-lightbox-backdrop")) {
+        lightboxModal?.classList.add("hidden");
+        return;
+      }
+
+      const clickedSvg = evt.target.closest(".svg-showcase-panel svg, #crit-svg-container svg");
+      if (clickedSvg && !evt.target.closest(".svg-lightbox-modal")) {
+        openSvgLightbox(clickedSvg);
+      }
+    });
   }
 
   // Bootstrap Application on DOMContentLoaded
