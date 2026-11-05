@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STTN122 — Introductory Statistics Exam Mastery &amp; Past Paper Platform (NWU)</title>
+  <!-- Local Offline KaTeX Stylesheet + CDN Fallback -->
+  <link rel="stylesheet" href="vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Persistent Academic Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-header">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <rect width="36" height="36" rx="9" fill="url(#brandGrad)" />
+            <path d="M7 26C11 26 12.5 10 18 10C23.5 10 25 26 29 26" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="18" y1="10" x2="18" y2="27" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="2 2"/>
+            <circle cx="18" cy="10" r="2.5" fill="#ffffff"/>
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#3b82f6"/>
+                <stop offset="1" stop-color="#6366f1"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-code">STTN122 • NWU</div>
+          <h1 class="brand-title">Introductory Statistics</h1>
+        </div>
+      </div>
+
+      <!-- Primary View Switcher -->
+      <div class="nav-section-label">CORE MASTERY VIEWS</div>
+      <nav class="primary-nav" role="navigation" aria-label="Main Platform Views">
+        <button class="nav-btn active" data-view="questions" id="nav-questions">
+          <span class="nav-icon">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="3" width="14" height="14" rx="2.5"/>
+              <path d="M7 7.5h6M7 10.5h6M7 13.5h4"/>
+            </svg>
+          </span>
+          <span class="nav-label">Past Papers &amp; Question Bank</span>
+          <span class="nav-count" id="badge-count-questions">0</span>
+        </button>
+
+        <button class="nav-btn" data-view="chapters" id="nav-chapters">
+          <span class="nav-icon">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M3 4.5A1.5 1.5 0 014.5 3h11A1.5 1.5 0 0117 4.5v11a1.5 1.5 0 01-1.5 1.5h-11A1.5 1.5 0 013 15.5v-11z"/>
+              <path d="M7 3v14M10.5 7.5h3.5M10.5 11h2.5"/>
+            </svg>
+          </span>
+          <span class="nav-label">Study Summaries (Ch 2–12)</span>
+          <span class="nav-count" id="badge-count-chapters">11</span>
+        </button>
+
+        <button class="nav-btn" data-view="definitions" id="nav-definitions">
+          <span class="nav-icon">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 4h12v12H4z" rx="2"/>
+              <path d="M7.5 13L10 7l2.5 6M8.2 11.2h3.6"/>
+            </svg>
+          </span>
+          <span class="nav-label">Master Definitions Glossary</span>
+          <span class="nav-count" id="badge-count-definitions">0</span>
+        </button>
+
+        <button class="nav-btn" data-view="formulas" id="nav-formulas">
+          <span class="nav-icon">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 4h12M4 4l5 6-5 6h12"/>
+            </svg>
+          </span>
+          <span class="nav-label">Formulas &amp; Stat Tables</span>
+          <span class="nav-count" id="badge-count-formulas">0</span>
+        </button>
+      </nav>
+
+      <!-- Canonical Chapter Filter Quick-Jump (Ch 2 - 12) -->
+      <div class="nav-section-label">CANONICAL CURRICULUM (CH 2–12)</div>
+      <div class="chapter-sidebar-list" id="sidebar-chapter-list">
+        <button class="ch-side-item active" data-chapter="all">
+          <span class="ch-side-num">ALL</span>
+          <span class="ch-side-name">All Chapters (Ch 2–12)</span>
+        </button>
+        <button class="ch-side-item" data-chapter="2">
+          <span class="ch-side-num">Ch 2</span>
+          <span class="ch-side-name">Sampling Methods</span>
+        </button>
+        <button class="ch-side-item" data-chapter="3">
+          <span class="ch-side-num">Ch 3</span>
+          <span class="ch-side-name">Frequency &amp; Graphs</span>
+        </button>
+        <button class="ch-side-item" data-chapter="4">
+          <span class="ch-side-num">Ch 4</span>
+          <span class="ch-side-name">Measures of Location</span>
+        </button>
+        <button class="ch-side-item" data-chapter="5">
+          <span class="ch-side-num">Ch 5</span>
+          <span class="ch-side-name">Measures of Spread</span>
+        </button>
+        <button class="ch-side-item" data-chapter="6">
+          <span class="ch-side-num">Ch 6</span>
+          <span class="ch-side-name">Regression &amp; Correlation</span>
+        </button>
+        <button class="ch-side-item" data-chapter="7">
+          <span class="ch-side-num">Ch 7</span>
+          <span class="ch-side-name">Time-Series Analysis</span>
+        </button>
+        <button class="ch-side-item" data-chapter="8">
+          <span class="ch-side-num">Ch 8</span>
+          <span class="ch-side-name">Probability &amp; Distributions</span>
+        </button>
+        <button class="ch-side-item" data-chapter="9">
+          <span class="ch-side-num">Ch 9</span>
+          <span class="ch-side-name">Point &amp; Interval Estimation</span>
+        </button>
+        <button class="ch-side-item" data-chapter="10">
+          <span class="ch-side-num">Ch 10</span>
+          <span class="ch-side-name">Hypothesis Testing (1 Pop)</span>
+        </button>
+        <button class="ch-side-item" data-chapter="11">
+          <span class="ch-side-num">Ch 11</span>
+          <span class="ch-side-name">Hypothesis Testing (2 Pop)</span>
+        </button>
+        <button class="ch-side-item" data-chapter="12">
+          <span class="ch-side-num">Ch 12</span>
+          <span class="ch-side-name">Practical Sample Surveying</span>
+        </button>
+      </div>
+
+      <!-- Mastery Telemetry & Fast-Key Legend -->
+      <div class="sidebar-footer">
+        <div class="telemetry-card">
+          <div class="telemetry-row">
+            <span>Answered</span>
+            <strong id="stat-answered">0 / 0</strong>
+          </div>
+          <div class="telemetry-row">
+            <span>Accuracy</span>
+            <strong id="stat-accuracy" class="text-accent">0%</strong>
+          </div>
+          <div class="telemetry-row">
+            <span>Streak</span>
+            <strong id="stat-streak">0</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="stat-progress-bar" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="hud-mini-card" title="Fast-Key Controller Active in Question Bank">
+          <div class="hud-mini-title">FAST-KEY ENGINE ACTIVE</div>
+          <div class="hud-key-grid">
+            <span><kbd>1</kbd>–<kbd>6</kbd> Select</span>
+            <span><kbd>Enter</kbd> Submit / Next</span>
+            <span><kbd>A</kbd>–<kbd>F</kbd> Instant Submit</span>
+            <span><kbd>←</kbd><kbd>→</kbd> Navigate</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="workspace-main">
+      <!-- Top Glassmorphic Header Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="btn-toggle-sidebar" aria-label="Toggle Navigation Sidebar">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
+              <path d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+          <div class="search-wrapper">
+            <svg class="search-icon" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="8.5" cy="8.5" r="5.5"/>
+              <path d="M13 13l4 4"/>
+            </svg>
+            <input
+              type="search"
+              id="global-search-input"
+              class="global-search"
+              placeholder="Search questions, past papers, formulas, definitions, or topics... (Press /)"
+              autocomplete="off"
+            />
+            <kbd class="search-kbd">/</kbd>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="fastkey-status-pill" id="fastkey-hud-pill">
+            <span class="pulse-dot"></span>
+            <span>Fast-Keys: <kbd>1-6</kbd> Select • <kbd>A-F</kbd> Direct Submit • <kbd>Enter</kbd> Action</span>
+          </div>
+
+          <button class="icon-action-btn" id="btn-reset-progress" title="Reset Question Bank Progress">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M3.5 10a6.5 6.5 0 111.9 4.6M3.5 14.5V10h4.5"/>
+            </svg>
+            <span>Reset Stats</span>
+          </button>
+
+          <button class="icon-action-btn" id="btn-theme-toggle" title="Toggle Dark/Light Academic Theme">
+            <svg id="theme-icon-dark" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M17.3 13.2A7.5 7.5 0 016.8 2.7a7.5 7.5 0 1010.5 10.5z"/>
+            </svg>
+            <span id="theme-label">Light Mode</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Canonical Chapter Filter Pill Strip -->
+      <div class="chapter-pill-bar" id="top-chapter-pills" role="tablist" aria-label="Chapter Filter Pills">
+        <button class="ch-pill active" data-chapter="all">All (Ch 2–12)</button>
+        <button class="ch-pill" data-chapter="2">Ch 2: Sampling</button>
+        <button class="ch-pill" data-chapter="3">Ch 3: Freq &amp; Graphs</button>
+        <button class="ch-pill" data-chapter="4">Ch 4: Location</button>
+        <button class="ch-pill" data-chapter="5">Ch 5: Spread</button>
+        <button class="ch-pill" data-chapter="6">Ch 6: Regression</button>
+        <button class="ch-pill" data-chapter="7">Ch 7: Time Series</button>
+        <button class="ch-pill" data-chapter="8">Ch 8: Probability</button>
+        <button class="ch-pill" data-chapter="9">Ch 9: Estimation</button>
+        <button class="ch-pill" data-chapter="10">Ch 10: Hyp Test (1 Pop)</button>
+        <button class="ch-pill" data-chapter="11">Ch 11: Hyp Test (2 Pop)</button>
+        <button class="ch-pill" data-chapter="12">Ch 12: Survey Design</button>
+      </div>
+
+      <!-- Content Viewport -->
+      <main class="viewport-content" id="viewport-content">
+        <!-- ================================================================
+             VIEW 4 (DEFAULT ACTIVE): MASSIVE PAST PAPER & EXAM QUESTION BANK
+             ================================================================ -->
+        <section class="view-section active" id="view-questions" aria-labelledby="heading-questions">
+          <div class="view-toolbar">
+            <div class="toolbar-title-group">
+              <h2 id="heading-questions" class="view-title">Past Paper &amp; Exam Question Bank</h2>
+              <p class="view-subtitle" id="question-filter-summary">
+                Verified questions from NWU Exam Papers (2015–2024), Semester Tests (2022–2025), Oct 2026 Class Test 4, and Chapters 2–12 Synthesis.
+              </p>
+            </div>
+
+            <div class="toolbar-controls">
+              <label class="filter-select-wrap">
+                <span class="filter-label">Source Paper</span>
+                <select id="filter-source-paper" class="filter-select">
+                  <option value="all">All Past Papers &amp; Tests</option>
+                </select>
+              </label>
+
+              <label class="filter-select-wrap">
+                <span class="filter-label">Difficulty</span>
+                <select id="filter-difficulty" class="filter-select">
+                  <option value="all">All Difficulties</option>
+                  <option value="Easy">Easy</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Hard">Hard</option>
+                </select>
+              </label>
+
+              <label class="filter-select-wrap">
+                <span class="filter-label">Status</span>
+                <select id="filter-status" class="filter-select">
+                  <option value="all">All Questions</option>
+                  <option value="unanswered">Unanswered</option>
+                  <option value="incorrect">Incorrect Only</option>
+                  <option value="correct">Correct Only</option>
+                  <option value="bookmarked">Bookmarked ★</option>
+                </select>
+              </label>
+
+              <div class="mode-switch-group" role="group" aria-label="Question Display Mode">
+                <button class="mode-btn active" id="btn-mode-focus" data-qmode="focus" title="Single-Question Fast-Key Focus Mode">
+                  Focus Mode
+                </button>
+                <button class="mode-btn" id="btn-mode-list" data-qmode="list" title="Scrollable Full-Paper List Mode">
+                  List Mode
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Question Navigator Strip (Focus Mode) -->
+          <div class="question-focus-layout" id="question-focus-container">
+            <div class="question-main-column">
+              <!-- Question Index & Navigation Strip -->
+              <div class="q-nav-header">
+                <div class="q-nav-left">
+                  <button class="btn-secondary btn-sm" id="btn-prev-question" title="Previous Question (Left Arrow)">
+                    ← Prev
+                  </button>
+                  <span class="q-position-indicator" id="q-position-indicator">Question 1 of 1</span>
+                  <button class="btn-secondary btn-sm" id="btn-next-question" title="Next Question (Right Arrow or Enter after Submit)">
+                    Next →
+                  </button>
+                </div>
+
+                <div class="q-nav-right">
+                  <button class="btn-secondary btn-sm" id="btn-bookmark-question" title="Bookmark Question">
+                    ☆ Bookmark
+                  </button>
+                  <button class="btn-secondary btn-sm" id="btn-random-question" title="Jump to Random Question in Current Filter">
+                    Shuffle ⚄
+                  </button>
+                </div>
+              </div>
+
+              <!-- Active Question Card -->
+              <article class="question-card" id="active-question-card" aria-live="polite">
+                <!-- Populated dynamically by app.js -->
+              </article>
+
+              <!-- Question Number Minimap Grid -->
+              <div class="q-minimap-card">
+                <div class="q-minimap-header">
+                  <span>Question Navigator Grid</span>
+                  <div class="q-minimap-legend">
+                    <span class="legend-item"><i class="dot dot-current"></i> Current</span>
+                    <span class="legend-item"><i class="dot dot-correct"></i> Correct</span>
+                    <span class="legend-item"><i class="dot dot-wrong"></i> Incorrect</span>
+                    <span class="legend-item"><i class="dot dot-unanswered"></i> Unanswered</span>
+                  </div>
+                </div>
+                <div class="q-minimap-grid" id="q-minimap-grid"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Full Scrollable List Mode Container -->
+          <div class="question-list-layout hidden" id="question-list-container"></div>
+        </section>
+
+        <!-- ================================================================
+             VIEW 1: CANONICAL STUDY SUMMARIES (CHAPTERS 2–12)
+             ================================================================ -->
+        <section class="view-section" id="view-chapters" aria-labelledby="heading-chapters">
+          <div class="view-toolbar">
+            <div class="toolbar-title-group">
+              <h2 id="heading-chapters" class="view-title">Canonical Study Summaries (Chapters 2–12)</h2>
+              <p class="view-subtitle">
+                Structured revision cards, native SVG conceptual diagrams, worked archetypes, comparison tables, and exam traps (*Elementary Statistical Methods*, 7th Edition).
+              </p>
+            </div>
+          </div>
+          <div id="chapters-content-container" class="chapters-container"></div>
+        </section>
+
+        <!-- ================================================================
+             VIEW 2: MASTER DEFINITIONS GLOSSARY (CHAPTERS 2–12)
+             ================================================================ -->
+        <section class="view-section" id="view-definitions" aria-labelledby="heading-definitions">
+          <div class="view-toolbar">
+            <div class="toolbar-title-group">
+              <h2 id="heading-definitions" class="view-title">Master Definitions Glossary</h2>
+              <p class="view-subtitle">
+                Exact canonical definitions, mathematical symbols, key distinction notes, and related concepts across Chapters 2–12.
+              </p>
+            </div>
+            <div class="toolbar-controls">
+              <label class="filter-select-wrap">
+                <span class="filter-label">Category</span>
+                <select id="filter-def-category" class="filter-select">
+                  <option value="all">All Categories</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div id="definitions-grid-container" class="definitions-grid"></div>
+        </section>
+
+        <!-- ================================================================
+             VIEW 3: MASTER FORMULA SHEET, DECISION TREES & STATISTICAL TABLES
+             ================================================================ -->
+        <section class="view-section" id="view-formulas" aria-labelledby="heading-formulas">
+          <div class="view-toolbar">
+            <div class="toolbar-title-group">
+              <h2 id="heading-formulas" class="view-title">Master Formula Sheet &amp; Statistical Tables</h2>
+              <p class="view-subtitle">
+                Publication-grade KaTeX formulas, variable legends, "When to Use" decision trees, and interactive $Z, t, \chi^2, F$ critical-value lookup tables with live SVG rejection curves.
+              </p>
+            </div>
+            <div class="toolbar-controls">
+              <div class="mode-switch-group" role="tablist">
+                <button class="mode-btn active" data-ftab="sheet" id="btn-ftab-sheet">Formula Sheet (Ch 2–12)</button>
+                <button class="mode-btn" data-ftab="trees" id="btn-ftab-trees">Decision Trees</button>
+                <button class="mode-btn" data-ftab="tables" id="btn-ftab-tables">Statistical Tables ($Z, t, \chi^2, F$)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-panel A: Canonical Formula Cards -->
+          <div id="formulas-sheet-panel" class="formulas-subpanel"></div>
+
+          <!-- Sub-panel B: Decision Trees -->
+          <div id="formulas-trees-panel" class="formulas-subpanel hidden"></div>
+
+          <!-- Sub-panel C: Interactive Statistical Tables & Critical Value Curve Plotter -->
+          <div id="formulas-tables-panel" class="formulas-subpanel hidden">
+            <div class="stat-tables-workspace">
+              <!-- Live Interactive Critical Value & Shaded Rejection Region Visualizer -->
+              <div class="crit-calc-card">
+                <div class="crit-calc-header">
+                  <div>
+                    <h3>Interactive Distribution &amp; Rejection Region Visualizer</h3>
+                    <p>Select a distribution, tail configuration, significance level $\alpha$, and degrees of freedom to compute exact critical values and view the shaded rejection region.</p>
+                  </div>
+                </div>
+                <div class="crit-calc-controls">
+                  <label class="filter-select-wrap">
+                    <span class="filter-label">Distribution</span>
+                    <select id="calc-dist-type" class="filter-select">
+                      <option value="z">Standard Normal ($Z \sim N(0,1)$)</option>
+                      <option value="t">Student's $t$-Distribution ($t_\nu$)</option>
+                      <option value="chi2">Chi-Square Distribution ($\chi^2_\nu$)</option>
+                      <option value="f">$F$-Distribution ($F_{\nu_1, \nu_2}$)</option>
+                    </select>
+                  </label>
+
+                  <label class="filter-select-wrap">
+                    <span class="filter-label">Tail / Interval Type</span>
+                    <select id="calc-tail-type" class="filter-select">
+                      <option value="two">Two-Tailed ($\alpha/2$ in each tail / CI $1-\alpha$)</option>
+                      <option value="right">Right-Tailed (Upper tail area = $\alpha$)</option>
+                      <option value="left">Left-Tailed (Lower tail area = $\alpha$)</option>
+                    </select>
+                  </label>
+
+                  <label class="filter-select-wrap">
+                    <span class="filter-label">Significance Level ($\alpha$)</span>
+                    <select id="calc-alpha" class="filter-select">
+                      <option value="0.10">$\alpha = 0.10$ ($90\%$ CI)</option>
+                      <option value="0.05" selected>$\alpha = 0.05$ ($95\%$ CI)</option>
+                      <option value="0.02">$\alpha = 0.02$ ($98\%$ CI)</option>
+                      <option value="0.01">$\alpha = 0.01$ ($99\%$ CI)</option>
+                    </select>
+                  </label>
+
+                  <label class="filter-select-wrap" id="calc-df1-wrap">
+                    <span class="filter-label">Degrees of Freedom ($\nu$ or $\nu_1$)</span>
+                    <input type="number" id="calc-df1" class="filter-input-num" value="15" min="1" max="500" />
+                  </label>
+
+                  <label class="filter-select-wrap hidden" id="calc-df2-wrap">
+                    <span class="filter-label">Denominator df ($\nu_2$)</span>
+                    <input type="number" id="calc-df2" class="filter-input-num" value="20" min="1" max="500" />
+                  </label>
+
+                  <label class="filter-select-wrap">
+                    <span class="filter-label">Observed Test Statistic (Optional)</span>
+                    <input type="number" id="calc-obs-stat" class="filter-input-num" value="" placeholder="e.g. 2.15" step="0.01" />
+                  </label>
+                </div>
+
+                <div class="crit-calc-body">
+                  <div class="crit-svg-container" id="crit-svg-container"></div>
+                  <div class="crit-readout-panel" id="crit-readout-panel"></div>
+                </div>
+              </div>
+
+              <!-- Standard Reference Lookup Tables Selector -->
+              <div class="lookup-tables-card">
+                <div class="lookup-tabs">
+                  <button class="lookup-tab active" data-table="z">Table A: Standard Normal ($Z$)</button>
+                  <button class="lookup-tab" data-table="t">Table B: Student's $t$ Critical Values</button>
+                  <button class="lookup-tab" data-table="chi2">Table C: Chi-Square ($\chi^2$) Critical Values</button>
+                  <button class="lookup-tab" data-table="f">Table D: $F$-Distribution ($\alpha = 0.05$ &amp; $0.01$)</button>
+                </div>
+                <div class="lookup-table-Body" id="lookup-table-container"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Floating Distractor Hover Tooltip Portal -->
+  <div id="distractor-hover-tooltip" class="distractor-floating-tooltip hidden" role="tooltip"></div>
+
+  <!-- Local Offline KaTeX Engine -->
+  <script src="vendor/katex/katex.min.js"></script>
+  <!-- Modular Canonical Data Bundles (Zero-CORS file:// Compatible) -->
+  <script src="data/chapters.js"></script>
+  <script src="data/definitions.js"></script>
+  <script src="data/formulas.js"></script>
+  <script src="data/questions.js"></script>
+  <!-- Core Platform Controller -->
+  <script src="app.js"></script>
+</body>
+</html>

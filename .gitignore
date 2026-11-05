@@ -1,0 +1,10 @@
+# Raw source textbooks, slides, and past paper PDFs/photos (not required by static web app)
+01_Source_Materials/
+Past_Papers/
+q*_pencil.png
+
+# Python / OS / IDE caches
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
