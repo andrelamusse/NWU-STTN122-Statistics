@@ -197,6 +197,12 @@
             <span>Fast-Keys: <kbd>1-6</kbd> Select • <kbd>A-F</kbd> Direct Submit • <kbd>Enter</kbd> Action</span>
           </div>
 
+          <div class="readability-scale-group" role="group" aria-label="Text and Number Readability Scale" title="Scale UI Text, Numbers &amp; Mathematical Formulas">
+            <button type="button" class="scale-step-btn" id="btn-font-dec" aria-label="Decrease Text Size">A−</button>
+            <button type="button" class="scale-reset-btn" id="btn-font-reset" title="Reset Readability Scale to 100%">100%</button>
+            <button type="button" class="scale-step-btn" id="btn-font-inc" aria-label="Increase Text Size">A+</button>
+          </div>
+
           <button class="icon-action-btn" id="btn-reset-progress" title="Reset Question Bank Progress">
             <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
               <path d="M3.5 10a6.5 6.5 0 111.9 4.6M3.5 14.5V10h4.5"/>
@@ -479,6 +485,30 @@
 
   <!-- Floating Distractor Hover Tooltip Portal -->
   <div id="distractor-hover-tooltip" class="distractor-floating-tooltip hidden" role="tooltip"></div>
+
+  <!-- Fullscreen Vector Graph Inspector Modal (Infinite Lossless SVG Zoom) -->
+  <div id="svg-lightbox-modal" class="svg-lightbox-modal hidden" role="dialog" aria-modal="true" aria-label="Fullscreen Graph Inspector">
+    <div class="svg-lightbox-backdrop" id="svg-lightbox-backdrop"></div>
+    <div class="svg-lightbox-dialog">
+      <div class="svg-lightbox-header">
+        <div class="svg-lightbox-title">
+          <span>📐 High-Precision Vector Graph Inspector</span>
+          <span class="svg-lightbox-hint">Lossless mathematical SVG — zoom up to 300% to inspect fine gridlines &amp; coordinates</span>
+        </div>
+        <div class="svg-lightbox-controls">
+          <button type="button" class="svg-zoom-btn active" data-modal-zoom="100">100%</button>
+          <button type="button" class="svg-zoom-btn" data-modal-zoom="135">135%</button>
+          <button type="button" class="svg-zoom-btn" data-modal-zoom="175">175%</button>
+          <button type="button" class="svg-zoom-btn" data-modal-zoom="225">225%</button>
+          <button type="button" class="svg-zoom-btn" data-modal-zoom="300">300%</button>
+          <button type="button" class="svg-lightbox-close" id="btn-close-svg-lightbox" title="Close Fullscreen Inspector (Esc)">✕ Close (Esc)</button>
+        </div>
+      </div>
+      <div class="svg-lightbox-body" id="svg-lightbox-body">
+        <div class="svg-lightbox-stage" id="svg-lightbox-stage"></div>
+      </div>
+    </div>
+  </div>
 
   <!-- Local Offline KaTeX Engine -->
   <script src="vendor/katex/katex.min.js"></script>
