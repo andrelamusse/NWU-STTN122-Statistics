@@ -17,6 +17,11 @@ Follow this structured runbook whenever solving, auditing, or authoring introduc
 Always adhere to the exact textbook notation and conventions used in NWU STTN122:
 
 1. **Chapter 2 (Sampling Methods)**:
+   - **Simple Random Sampling (Random Number Tables)**:
+     - Determine digit-grouping width $d$ strictly from Population Size $N$ (for $N = 10^k$, use $k-1$ digits with `00..0` representing $N$, or $k$ digits `0001`–$N$).
+     - The valid pool is `1` to $N$ (with leading zeros, e.g., `001` to $N$ or `0001` to $N$), **NEVER** `100` to $N$ or `1000` to $N$.
+     - Concatenate digits continuously across row breaks without dropping leftover digits at the end of a row.
+     - In sampling **without replacement**, skip duplicate valid numbers; in sampling **with replacement**, retain duplicate valid numbers.
    - Proportional stratified allocation: $n_i = \frac{N_i}{N} \cdot n$ where $\sum n_i = n$.
    - Systematic sampling interval: $k = \frac{N}{n}$ (with random start $r \in \{1, \dots, k\}$, selecting units $r + (j-1)k$).
 2. **Chapter 3 (Frequency Distributions & Graphical Representation)**:
@@ -77,12 +82,20 @@ Never guess or mentally approximate numerical answers. Always run a Python verif
 1. **Compute Both Exact and Table-Rounded Paths**:
    - In STTN122 exams, intermediate $z$-scores are rounded to **2 decimal places** before looking up probabilities in the Standard Normal table, and $t / \chi^2 / F$ critical values are read to **3 decimal places** (or 2 for $F$).
    - Always check both full floating-point precision and 2/4-decimal rounded intermediate values to confirm which option matches the official memo.
-2. **Audit Memo Discrepancies Explicitly**:
-   - If an official past paper memo has a typo or uses a specific rounding convention, document both the first-principles derivation and the rounding step that yields the keyed option.
+2. **Audit Memo Discrepancies Explicitly (`[OFFICIAL EXAMINER MEMO NOTE]`)**:
+   - Independently solve every question from first principles BEFORE checking the memo.
+   - If the official past-paper memo contains an examiner typo or skipped digits (such as Dec 2024 Q2 skipping `975, 953` / shifting digits after `2349`), explicitly flag `[OFFICIAL EXAMINER MEMO NOTE]` in **both** the question `stem` and **Step 1 of `solutionSteps`** so the student sees both the strict mathematical derivation and why the official exam key selected that option.
 
 ---
 
-## 3. Diagnostic Distractor Engineering Protocol
+## 3. Mathematically Exact, Scalable SVGs
+
+- Render all exam graphs as inline vector `<svg>` diagrams (`viewBox="0 0 720 420"`, `width="100%"`) audited directly against the source PDF pages.
+- Enforce linear coordinate mappings, visible major/minor gridlines, and bold `12.5px–16px` axis/vertex labels with interactive zoom (`100%–200%`) and fullscreen inspection.
+
+---
+
+## 4. Diagnostic Distractor Engineering Protocol
 
 When creating new multiple-choice questions or writing distractor explanations (`distractorReason`), each wrong option must correspond to a **realistic student calculation trap**:
 - **Trap Type A (Divisor Error)**: Dividing by $n$ instead of $n - 1$ for sample variance $s^2$, or forgetting $\sqrt{n}$ in the standard error $\frac{s}{\sqrt{n}}$.

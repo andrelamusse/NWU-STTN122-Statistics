@@ -59,6 +59,7 @@ window.STTN122_CHAPTERS = [
         "title": "2.2 Probability Sampling Designs (SRS, Stratified, Systematic, Cluster)",
         "content": "In **Simple Random Sampling Without Replacement (SRSWOR)**, each of the $\\binom{N}{n}$ possible samples of size $n$ has an equal probability $1/\\binom{N}{n}$ of selection. In **Stratified Random Sampling**, the population of size $N$ is divided into $k$ mutually exclusive, internally **homogeneous** strata of sizes $N_1, N_2, \\dots, N_k$, and a simple random sample of size $n_i = \\frac{N_i}{N}n$ is drawn independently from **every** stratum.",
         "keyPoints": [
+          "**Random Number Table Rules (SRS)**: Determine digit-grouping width $d$ strictly from Population Size $N$ (for $N = 10^k$, use $k-1$ digits with `00..0` representing $N$, or $k$ digits `0001`–$N$). The valid pool is `1` to $N$ with leading zeros (e.g., `001` to $N$ or `0001` to $N$), **NEVER** `100` to $N$ or `1000` to $N$. Concatenate digits continuously across row breaks without dropping leftover digits at the end of a row.",
           "**Systematic Sampling**: Compute step interval $k = \\lfloor N/n \\rfloor$, pick a random start $r \\in \\{1, \\dots, k\\}$, and select units $r,\\; r+k,\\; r+2k, \\dots, r+(n-1)k$.",
           "**Cluster Sampling**: Divide the population into naturally occurring, internally **heterogeneous** groups (clusters, e.g., city blocks or schools), and randomly select a sample of whole clusters.",
           "**Stratified vs. Cluster Contrast**: Strata are homogeneous within and heterogeneous between (sample from **all** strata); Clusters are heterogeneous within and homogeneous between (sample only **some** clusters)."
@@ -97,9 +98,24 @@ window.STTN122_CHAPTERS = [
           "Find the $30$-th element ($j = 30$): $17 + (30 - 1)\\times 40 = 17 + 1\\,160 = 1\\,177$."
         ],
         "takeaway": "The $j$-th selected unit in systematic sampling is always $r + (j - 1)k$."
+      },
+      {
+        "title": "Archetype 2.3: Random Number Table Sampling (First Principles vs. Memo Notes)",
+        "problem": "A simple random sample without replacement of $n = 3$ people is drawn from a population of $N = 1\\,132$ people using the random digit rows: Row 1: `667298560444135948990882` and Row 2: `729135642771609400127345`. Find the first three people included in the sample.",
+        "steps": [
+          "Determine digit-grouping width $d$ strictly from Population Size $N = 1\\,132$: since $N = 1\\,132$ has $4$ digits, read $d = 4$-digit groups continuously from left to right.",
+          "Define the valid pool: $0001$ to $1132$ (i.e., $1$ to $1\\,132$ with leading zeros, **never** restricting to $1000$–$1132$!).",
+          "Read Row 1 ($24$ digits): `6672` ($>1132$, skip), `9856` ($>1132$, skip), `0444` ($= 444$, **1st**), `1359` ($>1132$, skip), `4899` ($>1132$, skip), `0882` ($= 882$, **2nd**).",
+          "Continue into Row 2: `7291` (skip), `3564` (skip), `2771` (skip), `6094` (skip), `0012` ($= 12$, **3rd**)."
+        ],
+        "takeaway": "Always include leading-zero numbers (`0001`–$N$) and concatenate leftover digits continuously across row breaks."
       }
     ],
     "examTraps": [
+      {
+        "trap": "Dropping Leading-Zero Numbers or Leftover Row-End Digits in Random Tables",
+        "fix": "For a population of size $N$ (e.g., $N = 1\\,132$), the valid pool is `0001` to $N$ (`0444` $= 444$ and `0012` $= 12$ are valid!), **never** `1000` to $N$. Concatenate leftover digits at the end of a row continuously with the start of the next row (and watch for `[OFFICIAL EXAMINER MEMO NOTE]` where an old exam key skipped initial 3-digit groups)."
+      },
       {
         "trap": "Confusing Quota Sampling with Stratified Random Sampling",
         "fix": "Both divide the population into subgroups, but **Stratified Random Sampling** selects units **randomly** within each stratum (Probability method), whereas **Quota Sampling** lets interviewers pick units **non-randomly** until quotas are met (Non-probability method)."
