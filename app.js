@@ -211,8 +211,20 @@
     }
   }
 
-  // Cornfisher expansion for Student's t critical value t_{alpha, df} (upper tail area = alpha)
+  // Exact small-df table + Cornish-Fisher expansion for Student's t critical value t_{alpha, df}
+  const EXACT_SMALL_T = {
+    1: { "0.1": 3.078, "0.05": 6.314, "0.025": 12.706, "0.01": 31.821, "0.005": 63.657 },
+    2: { "0.1": 1.886, "0.05": 2.920, "0.025": 4.303, "0.01": 6.965, "0.005": 9.925 },
+    3: { "0.1": 1.638, "0.05": 2.353, "0.025": 3.182, "0.01": 4.541, "0.005": 5.841 },
+    4: { "0.1": 1.533, "0.05": 2.132, "0.025": 2.776, "0.01": 3.747, "0.005": 4.604 },
+    5: { "0.1": 1.476, "0.05": 2.015, "0.025": 2.571, "0.01": 3.365, "0.005": 4.032 }
+  };
+
   function tInvUpper(alpha, df) {
+    const roundedA = String(Number(alpha.toFixed(4)));
+    if (EXACT_SMALL_T[df] && EXACT_SMALL_T[df][roundedA] !== undefined) {
+      return EXACT_SMALL_T[df][roundedA];
+    }
     const z = normInv(1 - alpha);
     if (df > 500) return z;
     const z2 = z * z, z3 = z2 * z, z5 = z3 * z2, z7 = z5 * z2;
@@ -220,27 +232,6 @@
     const g2 = (5 * z5 + 16 * z3 + 3 * z) / 96;
     const g3 = (3 * z7 + 19 * z5 + 17 * z3 - 15 * z) / 384;
     return z + g1 / df + g2 / (df * df) + g3 / (df * df * df);
-  }
-
-  // Wilson-Hilferty approximation for Chi-Square quantile (upper tail area = alpha)
-  function chi2InvUpper(alpha, df) {
-    const z = normInv(1 - alpha);
-    const term = 1 - 2 / (9 * df) + z * Math.sqrt(2 / (9 * df));
-    return Math.max(0.001, df * Math.pow(term, 3));
-  }
-
-  // Paulson / normal approximation for F quantile (upper tail area = alpha)
-  function fInvUpper(alpha, df1, df2) {
-    const z = normInv(1 - alpha);
-    const a = 2 / (9 * df1);
-    const b = 2 / (9 * df2);
-    const c = 1 - a;
-    const d = 1 - b;
-    const disc = Math.max(0.0001, d * d * a + c * c * b - a * b * z * z);
-    const num = c * d + z * Math.sqrt(disc);
-    const den = d * d - b * z * z;
-    if (den <= 0.001) return 99.0;
-    return Math.pow(num / den, 3);
   }
 
   function renderScalableSVGPanel(svgTypeOrMarkup) {
@@ -696,17 +687,27 @@
 
   function isFixedTailOption(text) {
     const t = String(text || "").trim();
-    return /^(?:\(\d+\)\s*)?(?:all|none)\s+of\s+the\s+above\b/i.test(t) || /^(?:all|none)\s+of\s+these\b/i.test(t);
+    return (
+      /^(?:\(\d+\)\s*)?(?:all|none)\s+of\s+the\s+above\b/i.test(t) ||
+      /^(?:all|none)\s+of\s+these\b/i.test(t) ||
+      /^none\.?$/i.test(t) ||
+      /^all\s+options\s+are\s+appropriate\b/i.test(t)
+    );
   }
 
   function remapLetterRefsInText(str, oldToNewLetter) {
     if (!str || !oldToNewLetter) return str;
     let out = String(str);
-    // Use placeholders so swaps like A->B and B->A never collide
-    Object.keys(oldToNewLetter).forEach((oldL) => {
-      const re = new RegExp(`\\b(Option\\s+)${oldL}\\b`, "g");
-      out = out.replace(re, `$1@@OPT_${oldL}@@`);
-    });
+    // Remap singular and plural references: "Option A", "Options A and C", "Statement B", "Statements A & D"
+    out = out.replace(
+      /\b(Options?|Statements?|Choices?)\s+([A-F](?:\s*(?:,|and|&|or)\s*[A-F])*)\b/g,
+      (_, prefix, listStr) => {
+        const remappedList = listStr.replace(/\b([A-F])\b/g, (m) =>
+          oldToNewLetter[m] ? `@@OPT_${m}@@` : m
+        );
+        return `${prefix} ${remappedList}`;
+      }
+    );
     Object.keys(oldToNewLetter).forEach((oldL) => {
       out = out.split(`@@OPT_${oldL}@@`).join(oldToNewLetter[oldL]);
     });
@@ -1197,6 +1198,7 @@
     }
 
     if (evt.key === "Escape" && isInputFocused) {
+      evt.preventDefault();
       evt.target.blur();
       return;
     }
@@ -1601,9 +1603,7 @@
     const tailEl = document.getElementById("calc-tail-type");
     const alphaEl = document.getElementById("calc-alpha");
     const df1Wrap = document.getElementById("calc-df1-wrap");
-    const df2Wrap = document.getElementById("calc-df2-wrap");
     const df1El = document.getElementById("calc-df1");
-    const df2El = document.getElementById("calc-df2");
     const obsEl = document.getElementById("calc-obs-stat");
     const svgBox = document.getElementById("crit-svg-container");
     const readoutBox = document.getElementById("crit-readout-panel");
@@ -1614,11 +1614,9 @@
     const tail = tailEl.value;
     const alpha = parseFloat(alphaEl.value) || 0.05;
     const df1 = Math.max(1, parseInt(df1El ? df1El.value : "15", 10) || 15);
-    const df2 = Math.max(1, parseInt(df2El ? df2El.value : "20", 10) || 20);
     const obsVal = obsEl && obsEl.value !== "" ? parseFloat(obsEl.value) : null;
 
     if (df1Wrap) df1Wrap.classList.toggle("hidden", dist === "z");
-    if (df2Wrap) df2Wrap.classList.add("hidden");
 
     let critTextLatex = "";
     let ruleLatex = "";
@@ -1870,11 +1868,11 @@
             <thead>
               <tr>
                 <th>df (ν)</th>
-                <th>t_{0.10} (2-tail 0.20)</th>
-                <th>t_{0.05} (2-tail 0.10)</th>
-                <th>t_{0.025} (2-tail 0.05)</th>
-                <th>t_{0.01} (2-tail 0.02)</th>
-                <th>t_{0.005} (2-tail 0.01)</th>
+                <th>t<sub>0.10</sub> (2-tail 0.20)</th>
+                <th>t<sub>0.05</sub> (2-tail 0.10)</th>
+                <th>t<sub>0.025</sub> (2-tail 0.05)</th>
+                <th>t<sub>0.01</sub> (2-tail 0.02)</th>
+                <th>t<sub>0.005</sub> (2-tail 0.01)</th>
               </tr>
             </thead>
             <tbody>${rows.join("")}</tbody>
@@ -1942,11 +1940,15 @@
     // Global Instant Search
     const searchInput = document.getElementById("global-search-input");
     if (searchInput) {
-      searchInput.addEventListener("input", () => {
-        state.searchQuery = searchInput.value;
-        state.currentIndex = 0;
-        refreshAllViews();
-      });
+      const syncSearch = () => {
+        if (state.searchQuery !== searchInput.value) {
+          state.searchQuery = searchInput.value;
+          state.currentIndex = 0;
+          refreshAllViews();
+        }
+      };
+      searchInput.addEventListener("input", syncSearch);
+      searchInput.addEventListener("search", syncSearch);
     }
 
     // Question Bank Toolbar Controls
@@ -2053,7 +2055,7 @@
     });
 
     // Interactive Critical Value Calculator Controls
-    ["calc-dist-type", "calc-tail-type", "calc-alpha", "calc-df1", "calc-df2", "calc-obs-stat"].forEach((id) => {
+    ["calc-dist-type", "calc-tail-type", "calc-alpha", "calc-df1", "calc-obs-stat"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) {
         el.addEventListener("input", updateInteractiveCritCalculator);
@@ -2160,7 +2162,7 @@
           panel.querySelectorAll("[data-svg-scale]").forEach((b) => b.classList.toggle("active", b === scaleBtn));
           const pxWidth = Math.round(820 * (scale / 100));
           stage.style.maxWidth = `${pxWidth}px`;
-          stage.style.width = scale > 100 ? `${scale}%` : "100%";
+          stage.style.width = scale > 100 ? `${pxWidth}px` : "100%";
         }
         return;
       }
@@ -2179,7 +2181,7 @@
         lightboxModal.querySelectorAll("[data-modal-zoom]").forEach((b) => b.classList.toggle("active", b === modalZoomBtn));
         const pxWidth = Math.round(1060 * (z / 100));
         lightboxStage.style.maxWidth = `${pxWidth}px`;
-        lightboxStage.style.width = z > 100 ? `${z}%` : "100%";
+        lightboxStage.style.width = z > 100 ? `${pxWidth}px` : "100%";
         return;
       }
 

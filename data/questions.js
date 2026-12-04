@@ -83,14 +83,14 @@ window.STTN122_QUESTIONS = [
         "letter": "E",
         "text": "None of the above.",
         "isCorrect": false,
-        "distractorReason": "Statement A is correct because cell phone numbers serve purely as identifiers (nominal scale)."
+        "distractorReason": "Option A is correct because cell phone numbers serve purely as identifiers (nominal scale)."
       }
     ],
     "correctLetter": "A",
     "keyFormula": "\\text{Nominal (labels)} < \\text{Ordinal (ranks)} < \\text{Interval (arbitrary } 0) < \\text{Ratio (true } 0)",
     "solutionSteps": [
       "Classify each variable: (i) Cell phone number is an identification label (arithmetic meaningless) $\\implies$ **Nominal**; (ii) Monthly allowance in rand has a true zero $\\implies$ **Ratio**; (iii) Temperature in Celsius has an arbitrary zero $\\implies$ **Interval**; (iv) Customer satisfaction rating has order without equal numeric spacing $\\implies$ **Ordinal**.",
-      "Thus, only statement A ('i is measured on the nominal scale') is correct."
+      "Thus, only Option A ('i is measured on the nominal scale') is correct."
     ]
   },
   {
@@ -660,9 +660,9 @@ window.STTN122_QUESTIONS = [
     "correctLetter": "A",
     "keyFormula": "r = \\frac{s_{xy}}{s_x s_y} = \\frac{S_{xy}}{\\sqrt{S_{xx} S_{yy}}}",
     "solutionSteps": [
-      "Compute totals ($n = 8$): $\\sum x = 633,\\; \\sum y = 531,\\; \\sum x^2 = 51\\,531,\\; \\sum y^2 = 36\\,417,\\; \\sum xy = 43\\,183$.",
-      "Compute corrected sums: $S_{xx} = 51\\,531 - \\frac{633^2}{8} = 1\\,444.875$, $S_{yy} = 36\\,417 - \\frac{531^2}{8} = 1\\,171.875$, and $S_{xy} = 43\\,183 - \\frac{(633)(531)}{8} = 1\\,167.625$.",
-      "Calculate $r = \\frac{1\\,167.625}{\\sqrt{1\\,444.875 \\times 1\\,171.875}} = \\frac{1\\,167.625}{1\\,301.234} = 0.8973 \\approx 0.898$, indicating a strong positive linear relationship (Option A)."
+      "Compute totals ($n = 8$): $\\sum x = 633,\\; \\sum y = 531,\\; \\sum x^2 = 51\\,631,\\; \\sum y^2 = 36\\,477,\\; \\sum xy = 43\\,254$.",
+      "Compute corrected sums: $S_{xx} = 51\\,631 - \\frac{633^2}{8} = 1\\,544.875$, $S_{yy} = 36\\,477 - \\frac{531^2}{8} = 1\\,231.875$, and $S_{xy} = 43\\,254 - \\frac{(633)(531)}{8} = 1\\,238.625$.",
+      "Calculate $r = \\frac{1\\,238.625}{\\sqrt{1\\,544.875 \\times 1\\,231.875}} = \\frac{1\\,238.625}{1\\,379.524} = 0.8979 \\approx 0.898$, indicating a strong positive linear relationship (Option A)."
     ]
   },
   {
@@ -709,8 +709,8 @@ window.STTN122_QUESTIONS = [
     "keyFormula": "b = \\frac{S_{xy}}{S_{xx}}, \\qquad a = \\bar{y} - b\\bar{x}, \\qquad \\hat{y} = a + bx",
     "solutionSteps": [
       "Compute means: $\\bar{x} = \\frac{633}{8} = 79.125$ and $\\bar{y} = \\frac{531}{8} = 66.375$.",
-      "Using $S_{xx} = 1\\,444.875$ and $S_{xy} = 1\\,167.625$: $b = \\frac{1\\,167.625}{1\\,444.875} = 0.8081$ (printed as $0.802$ in the paper's key, with $a = 66.375 - 0.802(79.125) \\approx 2.935$).",
-      "Thus the estimated least-squares regression line among the given options is $\\hat{y} = 2.935 + 0.802x$ (Option D)."
+      "Using $S_{xx} = 1\\,544.875$ and $S_{xy} = 1\\,238.625$: $b = \\frac{1\\,238.625}{1\\,544.875} = 0.80176 \\approx 0.802$, and $a = 66.375 - 0.8017639(79.125) = 2.9354 \\approx 2.935$.",
+      "Thus the estimated least-squares regression line is $\\hat{y} = 2.935 + 0.802x$ (Option D)."
     ]
   },
   {
@@ -1576,7 +1576,7 @@ window.STTN122_QUESTIONS = [
     "chapter": 6,
     "subtopic": "Multiple Regression Output & Adjusted R^2",
     "difficulty": "Hard",
-    "stem": "Insure-X manufactures and markets Sure Safe security locks for exterior doors. The marketing manager records data on sales ($y$), advertisement expenditure ($x_1$), competing brands ($x_2$), and crime index ($x_3$) for $n = 26$ stores:<br><pre style=\"background:var(--bg-surface);padding:12px;border-radius:8px;overflow-x:auto;font-size:0.84rem;border:1px solid var(--border-subtle);\">\nMultiple Regression Output: y = b0 + b1*x1 + b2*x2 + b3*x3 + e\nNumber of Observations: 26\nR^2 = 0.6477    Adj R^2 = ????\n\nRegression Coefficients:\nVar     Beta      SE(Beta)   b         SE(b)     t Stat   Prob > |t|\nIntcpt   —         —         176.893   72.537     2.439    0.023*\nx1      0.253     0.159        8.921    5.612     1.590    0.126\nx2     -0.763     0.150      -24.798    4.858    -5.105    0.001*\nx3      0.123     0.161        2.080    2.734     0.761    0.455\n\nContribution of the variables to R^2 (R^2 = 0.6477):\nPredictor   R^2_i     R^2 - R^2_i   f^2\nx1          0.6072    0.0405        0.1148\nx2          0.2303    0.4173        1.1846\nx3          0.6384    0.0093        0.0263</pre><br>Consider the following statements and indicate which statement(s) is/are <strong>correct</strong>:<br>i. The adjusted coefficient of determination is equal to $0.5997$.<br>ii. If competing brands is removed from the model, $R^2$ is equal to $0.2303$.<br>iii. Advertisement expenditure makes the smallest contribution to $R^2$.<br>iv. The model explains $64.77\\%$ of the variation in sales.",
+    "stem": "Insure-X manufactures and markets Sure Safe security locks for exterior doors. The marketing manager records data on sales ($y$), advertisement expenditure ($x_1$), competing brands ($x_2$), and crime index ($x_3$) for $n = 26$ stores:<br><pre style=\"background:var(--bg-surface);padding:12px;border-radius:8px;overflow-x:auto;font-size:0.84rem;border:1px solid var(--border-subtle);\">\nMultiple Regression Output: y = b0 + b1*x1 + b2*x2 + b3*x3 + e\nNumber of Observations: 26\nR² = 0.6477    Adj R² = ????\n\nRegression Coefficients:\nVar     Beta      SE(Beta)   b         SE(b)     t Stat   Prob > |t|\nIntcpt   —         —         176.893   72.537     2.439    0.023*\nx1      0.253     0.159        8.921    5.612     1.590    0.126\nx2     -0.763     0.150      -24.798    4.858    -5.105    0.001*\nx3      0.123     0.161        2.080    2.734     0.761    0.455\n\nContribution of the variables to R² (R² = 0.6477):\nPredictor   R²ᵢ     R² - R²ᵢ   f²\nx1          0.6072    0.0405        0.1148\nx2          0.2303    0.4173        1.1846\nx3          0.6384    0.0093        0.0263</pre><br>Consider the following statements and indicate which statement(s) is/are <strong>correct</strong>:<br>i. The adjusted coefficient of determination is equal to $0.5997$.<br>ii. If competing brands is removed from the model, $R²$ is equal to $0.2303$.<br>iii. Advertisement expenditure makes the smallest contribution to $R²$.<br>iv. The model explains $64.77\\%$ of the variation in sales.",
     "options": [
       {
         "letter": "A",
@@ -2405,7 +2405,7 @@ window.STTN122_QUESTIONS = [
         "letter": "C",
         "text": "$\\hat{y} = 0.533 + 0.526x$",
         "isCorrect": true,
-        "distractorReason": "Correct! Using the least-squares formulas with $n = 15$, $\\sum x = 1052$, $\\sum y = 561$, $\\sum xy = 40605$, and $\\sum x^2 = 76188$, we get $b = 0.526$ and $a = 0.533$."
+        "distractorReason": "Correct! Using the least-squares formulas with $n = 15$, $\\sum x = 1052$, $\\sum y = 561$, $\\sum xy = 40560$, and $\\sum x^2 = 76092$, we get $b = 0.526$ and $a = 0.533$."
       },
       {
         "letter": "D",
@@ -2422,9 +2422,9 @@ window.STTN122_QUESTIONS = [
     ],
     "correctLetter": "C",
     "solutionSteps": [
-      "From the $n = 15$ paired observations, calculate the summary totals: $\\sum x = 1052$, $\\sum y = 561$, $\\sum xy = 40605$, and $\\sum x^2 = 76188$.",
-      "Calculate the slope $b$: $b = \\frac{\\sum xy - \\frac{1}{n}\\sum x \\sum y}{\\sum x^2 - \\frac{1}{n}(\\sum x)^2} = \\frac{40605 - \\frac{1052 \\times 561}{15}}{76188 - \\frac{1052^2}{15}} = \\frac{1260.2}{2397.7333} \\approx 0.52558 \\approx 0.526$.",
-      "Calculate the intercept $a$: $a = \\bar{y} - b\\bar{x} = \\frac{561}{15} - 0.52558\\left(\\frac{1052}{15}\\right) = 37.4 - 36.8608 \\approx 0.533$.",
+      "From the $n = 15$ paired observations, calculate the summary totals: $\\sum x = 1052$, $\\sum y = 561$, $\\sum xy = 40560$, and $\\sum x^2 = 76092$.",
+      "Calculate the slope $b$: $b = \\frac{\\sum xy - \\frac{1}{n}\\sum x \\sum y}{\\sum x^2 - \\frac{1}{n}(\\sum x)^2} = \\frac{40560 - \\frac{1052 \\times 561}{15}}{76092 - \\frac{1052^2}{15}} = \\frac{1215.2}{2311.7333} \\approx 0.52567 \\approx 0.526$.",
+      "Calculate the intercept $a$: $a = \\bar{y} - b\\bar{x} = \\frac{561}{15} - 0.52567\\left(\\frac{1052}{15}\\right) = 37.4 - 36.8667 \\approx 0.533$.",
       "Thus, the estimated regression line is $\\hat{y} = 0.533 + 0.526x$ (Option C)."
     ],
     "keyFormula": "b = \\frac{\\sum xy - \\frac{1}{n}\\sum x \\sum y}{\\sum x^2 - \\frac{1}{n}(\\sum x)^2}, \\quad a = \\bar{y} - b\\bar{x}"
@@ -5326,7 +5326,7 @@ window.STTN122_QUESTIONS = [
         "letter": "C",
         "text": "$p = 0.0013$. Reject $H_0$.",
         "isCorrect": false,
-        "distractorReason": "Follow-through error from looking up $z = 3.00$ (or $z = 3.214$ from Option E of Q15)."
+        "distractorReason": "Follow-through error from looking up $z = 3.00$ (or $z = 3.214$ from Option A of Q15)."
       },
       {
         "letter": "D",
@@ -6240,11 +6240,11 @@ window.STTN122_QUESTIONS = [
     ],
     "correctLetter": "B",
     "solutionSteps": [
-      "Check A: 3-year MA for 2013 is $\\frac{10.83 + 13.32 + 12.15}{3} = \\frac{36.30}{3} = 12.10$ (True).",
-      "Check B: 5-year MA for 2013 is $\\frac{9.91 + 10.83 + 13.32 + 12.15 + 12.89}{5} = \\frac{59.10}{5} = 11.82$ (True).",
-      "Check C: With 2013 as origin, $x \\in \\{-3, -2, -1, 0, 1, 2, 3\\}$ (True).",
-      "Check D: $a = \\frac{\\sum y_i}{7} = \\frac{8.02 + 9.91 + 10.83 + 13.32 + 12.15 + 12.89 + 13.26}{7} = \\frac{80.38}{7} \\approx 11.48$ (True).",
-      "Check E: $\\sum x_i y_i = (-3)(8.02) + (-2)(9.91) + (-1)(10.83) + 0(13.32) + 1(12.15) + 2(12.89) + 3(13.26) = 23.00$, and $\\sum x_i^2 = 28$. Thus $b = \\frac{23.00}{28} \\approx 0.82 \\neq 1.78$. Statement E is incorrect."
+      "Check Option A: 3-year MA for 2013 is $\\frac{10.83 + 13.32 + 12.15}{3} = \\frac{36.30}{3} = 12.10$ (True).",
+      "Check Option B: $\\sum x_i y_i = (-3)(8.02) + (-2)(9.91) + (-1)(10.83) + 0(13.32) + 1(12.15) + 2(12.89) + 3(13.26) = 23.00$, and $\\sum x_i^2 = 28$. Thus $b = \\frac{23.00}{28} \\approx 0.82 \\neq 1.78$. Option B is incorrect.",
+      "Check Option C: With 2013 as origin, $x \\in \\{-3, -2, -1, 0, 1, 2, 3\\}$ (True).",
+      "Check Option D: $a = \\frac{\\sum y_i}{7} = \\frac{8.02 + 9.91 + 10.83 + 13.32 + 12.15 + 12.89 + 13.26}{7} = \\frac{80.38}{7} \\approx 11.48$ (True).",
+      "Check Option E: 5-year MA for 2013 is $\\frac{9.91 + 10.83 + 13.32 + 12.15 + 12.89}{5} = \\frac{59.10}{5} = 11.82$ (True)."
     ],
     "keyFormula": "a = \\frac{\\sum y_i}{n}, \\quad b = \\frac{\\sum x_i y_i}{\\sum x_i^2}"
   },
@@ -6385,13 +6385,13 @@ window.STTN122_QUESTIONS = [
         "letter": "E",
         "text": "None of the above.",
         "isCorrect": false,
-        "distractorReason": "Statement D is definitely incorrect."
+        "distractorReason": "Option D is definitely incorrect."
       }
     ],
     "correctLetter": "D",
     "solutionSteps": [
       "Since $X$ denotes the number of tails in three coin tosses, $X = 3$ means all three tosses resulted in tails, i.e., $\\{TTT\\}$.",
-      "The outcome $\\{HHH\\}$ contains zero tails ($X = 0$). Therefore, Statement D is incorrect."
+      "The outcome $\\{HHH\\}$ contains zero tails ($X = 0$). Therefore, Option D is incorrect."
     ],
     "keyFormula": "X(\\omega) = \\text{number of tails in } \\omega"
   },
@@ -6489,7 +6489,7 @@ window.STTN122_QUESTIONS = [
     "correctLetter": "A",
     "solutionSteps": [
       "In a normal distribution $N(\\mu, \\sigma^2)$, the centre of symmetry and clustering is the *population mean* $\\mu$, whereas the variance $\\sigma^2$ (and standard deviation $\\sigma$) measures dispersion.",
-      "Statement C falsely claims that data are clustered around the *variance* instead of the *mean*. Thus Statement C is incorrect."
+      "Option A falsely claims that data are clustered around the *variance* instead of the *mean*. Thus Option A is incorrect."
     ],
     "keyFormula": "X \\sim N(\\mu, \\sigma^2)"
   },
@@ -6756,7 +6756,7 @@ window.STTN122_QUESTIONS = [
         "letter": "A",
         "text": "$P(A) = \\frac{11}{36} \\approx 30.56\\%$ and $P(B) = \\frac{7}{36} \\approx 19.44\\%$",
         "isCorrect": true,
-        "distractorReason": "Correct! Sums of $6$ ($5$ outcomes) and $7$ ($6$ outcomes) give $n(D) = 11 \\implies P(D) = \\frac{11}{36} \\approx 30.56\\%$. Sums of $4$ ($3$ outcomes) and $5$ ($4$ outcomes) give $n(B) = 7 \\implies P(B) = \\frac{7}{36} \\approx 19.44\\%$."
+        "distractorReason": "Correct! Sums of $6$ ($5$ outcomes) and $7$ ($6$ outcomes) give $n(A) = 11 \\implies P(A) = \\frac{11}{36} \\approx 30.56\\%$. Sums of $4$ ($3$ outcomes) and $5$ ($4$ outcomes) give $n(B) = 7 \\implies P(B) = \\frac{7}{36} \\approx 19.44\\%$."
       },
       {
         "letter": "B",
@@ -6780,13 +6780,13 @@ window.STTN122_QUESTIONS = [
         "letter": "E",
         "text": "$P(A) = \\frac{7}{36} \\approx 19.44\\%$ and $P(B) = \\frac{11}{36} \\approx 30.56\\%$",
         "isCorrect": false,
-        "distractorReason": "Swaps $P(D)$ and $P(B)$!"
+        "distractorReason": "Swaps $P(A)$ and $P(B)$!"
       }
     ],
     "correctLetter": "A",
     "solutionSteps": [
       "When rolling two balanced six-sided dice, the sample space has $n(\\Omega) = 6 \\times 6 = 36$ equally likely ordered pairs.",
-      "Event $A$ (sum is $6$ or $7$): a sum of $6$ occurs in $5$ ways $\\{(1,5),(2,4),(3,3),(4,2),(5,1)\\}$ and a sum of $7$ occurs in $6$ ways $\\{(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)\\}$, so $n(D) = 5 + 6 = 11$ and $P(D) = \\frac{11}{36} \\approx 0.3056 = 30.56\\%$.",
+      "Event $A$ (sum is $6$ or $7$): a sum of $6$ occurs in $5$ ways $\\{(1,5),(2,4),(3,3),(4,2),(5,1)\\}$ and a sum of $7$ occurs in $6$ ways $\\{(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)\\}$, so $n(A) = 5 + 6 = 11$ and $P(A) = \\frac{11}{36} \\approx 0.3056 = 30.56\\%$.",
       "Event $B$ (sum is $4$ or $5$): a sum of $4$ occurs in $3$ ways $\\{(1,3),(2,2),(3,1)\\}$ and a sum of $5$ occurs in $4$ ways $\\{(1,4),(2,3),(3,2),(4,1)\\}$, so $n(B) = 3 + 4 = 7$ and $P(B) = \\frac{7}{36} \\approx 0.1944 = 19.44\\%$ (Option A)."
     ],
     "keyFormula": "P(A) = \\frac{n(A)}{n(\\Omega)}"
@@ -7197,45 +7197,45 @@ window.STTN122_QUESTIONS = [
     "chapter": 5,
     "subtopic": "Coefficient of Variation",
     "difficulty": "Medium",
-    "stem": "For the $n = 20$ coffee consumption observations ($0, 0, 0, 0, 2, 2, 2, 2, 3, 3, 4, 5, 5, 5, 6, 6, 8, 8, 8, 12$), $\\sum x_i = 81$ and $\\sum x_i^2 = 529$. Calculate the Coefficient of Variation ($CV$).",
+    "stem": "For the $n = 20$ coffee consumption observations ($0, 0, 0, 0, 2, 2, 2, 2, 3, 3, 4, 5, 5, 5, 6, 6, 8, 8, 8, 12$), $\\sum x_i = 81$ and $\\sum x_i^2 = 533$. Calculate the Coefficient of Variation ($CV$).",
     "svgDiagram": null,
     "options": [
       {
         "letter": "A",
-        "text": "$80.30\\%$",
+        "text": "$81.09\\%$",
         "isCorrect": true,
         "distractorReason": ""
       },
       {
         "letter": "B",
-        "text": "$3.25\\%$",
+        "text": "$3.284\\%$",
         "isCorrect": false,
-        "distractorReason": "Reports the sample standard deviation $s = 3.2521$ instead of $CV = (s / \\bar{x}) \\times 100\\%$."
+        "distractorReason": "Reports the sample standard deviation $s = 3.2843$ instead of $CV = (s / \\bar{x}) \\times 100\\%$."
       },
       {
         "letter": "C",
-        "text": "$124.53\\%$",
+        "text": "$123.31\\%$",
         "isCorrect": false,
         "distractorReason": "Inverts the ratio to $(\\bar{x}/s) \\times 100\\%$ instead of $(s/\\bar{x}) \\times 100\\%$."
       },
       {
         "letter": "D",
-        "text": "$261.14\\%$",
+        "text": "$266.34\\%$",
         "isCorrect": false,
-        "distractorReason": "Uses sample variance $s^2 = 10.5763$ instead of standard deviation $s$ in the numerator."
+        "distractorReason": "Uses sample variance $s^2 = 10.7868$ instead of standard deviation $s$ in the numerator."
       },
       {
         "letter": "E",
-        "text": "$78.26\\%$",
+        "text": "$79.04\\%$",
         "isCorrect": false,
-        "distractorReason": "Divisor trap: computes $s$ with $n = 20$ instead of $n - 1 = 19$ ($s_{\\text{pop}} = 3.1698$)."
+        "distractorReason": "Divisor trap: computes $s$ with $n = 20$ instead of $n - 1 = 19$ ($s_{\\text{pop}} = 3.2012$)."
       }
     ],
     "correctLetter": "A",
     "solutionSteps": [
       "Compute the sample mean: $\\bar{x} = \\frac{81}{20} = 4.05$.",
-      "Compute the sample variance and standard deviation: $$s^2 = \\frac{529 - \\frac{81^2}{20}}{19} = \\frac{529 - 328.05}{19} = \\frac{200.95}{19} = 10.5763 \\implies s = \\sqrt{10.5763} = 3.2521$$",
-      "Compute the Coefficient of Variation: $$CV = \\frac{s}{\\bar{x}}\\times 100\\% = \\frac{3.2521}{4.05}\\times 100\\% = 80.30\\%$$"
+      "Compute the sample variance and standard deviation: $$s^2 = \\frac{533 - \\frac{81^2}{20}}{19} = \\frac{533 - 328.05}{19} = \\frac{204.95}{19} = 10.7868 \\implies s = \\sqrt{10.7868} = 3.2843$$",
+      "Compute the Coefficient of Variation: $$CV = \\frac{s}{\\bar{x}}\\times 100\\% = \\frac{3.2843}{4.05}\\times 100\\% = 81.09\\%$$ (Option A)."
     ],
     "keyFormula": "CV = \\frac{s}{\\bar{x}} \\times 100\\%"
   },
@@ -7252,40 +7252,40 @@ window.STTN122_QUESTIONS = [
     "options": [
       {
         "letter": "A",
-        "text": "$\\hat{y} = 44.62 + 1.54x$",
+        "text": "$\\hat{y} = 46.69 + 1.41x$",
         "isCorrect": true,
-        "distractorReason": "Correct! $\\bar{x} = 16.4, \\bar{y} = 69.8, S_{xx} = 219.2, S_{xy} = 336.8 \\implies b = 336.8/219.2 = 1.5365 \\approx 1.54$ and $a = 69.8 - 1.5365(16.4) = 44.60\\text{--}44.62$."
+        "distractorReason": "Correct! $\\bar{x} = 16.4, \\bar{y} = 69.8, S_{xx} = 225.2, S_{xy} = 317.4 \\implies b = 317.4/225.2 = 1.4094 \\approx 1.41$ and $a = 69.8 - 1.4094(16.4) = 46.6856 \\approx 46.69$."
       },
       {
         "letter": "B",
-        "text": "$\\hat{y} = 1.54 + 44.62x$",
+        "text": "$\\hat{y} = 1.41 + 46.69x$",
         "isCorrect": false,
         "distractorReason": "Trap: Swapped the intercept $a$ and the slope $b$."
       },
       {
         "letter": "C",
-        "text": "$\\hat{y} = 69.80 + 1.54x$",
+        "text": "$\\hat{y} = 69.80 + 1.41x$",
         "isCorrect": false,
         "distractorReason": "Trap: Used $\\bar{y} = 69.80$ directly as the $y$-intercept $a$ without subtracting $b\\bar{x}$."
       },
       {
         "letter": "D",
-        "text": "$\\hat{y} = 53.68 + 0.49x$",
+        "text": "$\\hat{y} = 62.18 + 0.46x$",
         "isCorrect": false,
-        "distractorReason": "Trap: Divided $S_{xy}$ by $S_{yy} = 684.8$ instead of $S_{xx} = 219.2$."
+        "distractorReason": "Trap: Divided $S_{xy}$ by $S_{yy} = 682.8$ instead of $S_{xx} = 225.2$."
       },
       {
         "letter": "E",
-        "text": "$\\hat{y} = 95.00 - 1.54x$",
+        "text": "$\\hat{y} = 92.91 - 1.41x$",
         "isCorrect": false,
         "distractorReason": "Trap: Added $b\\bar{x}$ instead of subtracting it in $a = \\bar{y} - b\\bar{x}$ and reversed the sign of $b$."
       }
     ],
     "correctLetter": "A",
     "solutionSteps": [
-      "Compute the summary totals ($n = 5$): $\\sum x_i = 82\\; (\\bar{x} = 16.4)$, $\\sum y_i = 349\\; (\\bar{y} = 69.8)$, $\\sum x_i^2 = 1\\,564$, $\\sum y_i^2 = 25\\,043$, $\\sum x_i y_i = 6\\,060$.",
-      "Compute $S_{xx} = 1\\,564 - \\frac{82^2}{5} = 219.2$ and $S_{xy} = 6\\,060 - \\frac{82 \\times 349}{5} = 336.8$.",
-      "Compute slope and intercept: $$b = \\frac{336.8}{219.2} = 1.5365 \\approx 1.54, \\qquad a = 69.8 - 1.5365(16.4) = 44.60$$"
+      "Compute the summary totals ($n = 5$): $\\sum x_i = 82\\; (\\bar{x} = 16.4)$, $\\sum y_i = 349\\; (\\bar{y} = 69.8)$, $\\sum x_i^2 = 1\\,570$, $\\sum y_i^2 = 25\\,043$, $\\sum x_i y_i = 6\\,041$.",
+      "Compute $S_{xx} = 1\\,570 - \\frac{82^2}{5} = 225.2$ and $S_{xy} = 6\\,041 - \\frac{82 \\times 349}{5} = 317.4$.",
+      "Compute slope and intercept: $$b = \\frac{317.4}{225.2} = 1.4094 \\approx 1.41, \\qquad a = 69.8 - 1.40941(16.4) = 46.6856 \\approx 46.69$$ (Option A)."
     ],
     "keyFormula": "b = \\frac{S_{xy}}{S_{xx}}, \\qquad a = \\bar{y} - b\\bar{x}"
   },
@@ -7297,43 +7297,43 @@ window.STTN122_QUESTIONS = [
     "chapter": 6,
     "subtopic": "Pearson's Correlation Coefficient",
     "difficulty": "Medium",
-    "stem": "For the five pairs $(12, 61),\\; (18, 64),\\; (6, 61),\\; (21, 71),\\; (25, 92)$ with $S_{xx} = 219.2,\\; S_{yy} = 684.8,$ and $S_{xy} = 336.8$, calculate Pearson's correlation coefficient $r$.",
+    "stem": "For the five pairs $(12, 61),\\; (18, 64),\\; (6, 61),\\; (21, 71),\\; (25, 92)$ with $S_{xx} = 225.2,\\; S_{yy} = 682.8,$ and $S_{xy} = 317.4$, calculate Pearson's correlation coefficient $r$.",
     "svgDiagram": null,
     "options": [
       {
         "letter": "A",
-        "text": "$r = 0.755$",
+        "text": "$r = 0.655$",
         "isCorrect": false,
-        "distractorReason": "Trap: Computed the Coefficient of Determination $R^2 = r^2 = 0.7554$ instead of $r = \\sqrt{0.7554} = 0.869$."
+        "distractorReason": "Trap: Computed the Coefficient of Determination $R^2 = r^2 = 0.6552$ instead of $r = \\sqrt{0.6552} = 0.809$."
       },
       {
         "letter": "B",
-        "text": "$r = 0.869$",
+        "text": "$r = 0.809$",
         "isCorrect": true,
-        "distractorReason": "Correct! $r = \\frac{336.8}{\\sqrt{219.2 \\times 684.8}} = \\frac{336.8}{387.437} = 0.8693$."
+        "distractorReason": "Correct! $r = \\frac{317.4}{\\sqrt{225.2 \\times 682.8}} = \\frac{317.4}{392.131} = 0.8094 \\approx 0.809$."
       },
       {
         "letter": "C",
-        "text": "$r = -0.869$",
+        "text": "$r = -0.809$",
         "isCorrect": false,
-        "distractorReason": "Trap: Assigned a negative sign even though $S_{xy} = +336.8 > 0$."
+        "distractorReason": "Trap: Assigned a negative sign even though $S_{xy} = +317.4 > 0$."
       },
       {
         "letter": "D",
-        "text": "$r = 1.536$",
+        "text": "$r = 1.409$",
         "isCorrect": false,
-        "distractorReason": "Trap: Confused the regression slope $b = 1.536$ with the correlation coefficient $r$ (remember $|r| \\le 1$ always!)."
+        "distractorReason": "Trap: Confused the regression slope $b = 1.409$ with the correlation coefficient $r$ (remember $|r| \\le 1$ always!)."
       },
       {
         "letter": "E",
-        "text": "$r = 0.492$",
+        "text": "$r = 0.465$",
         "isCorrect": false,
         "distractorReason": "Trap: Computed $S_{xy} / S_{yy}$ instead of $S_{xy} / \\sqrt{S_{xx}S_{yy}}$."
       }
     ],
     "correctLetter": "B",
     "solutionSteps": [
-      "Substitute $S_{xy} = 336.8$, $S_{xx} = 219.2$, and $S_{yy} = 684.8$ into Pearson's formula: $$r = \\frac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}} = \\frac{336.8}{\\sqrt{219.2 \\times 684.8}} = \\frac{336.8}{387.4374} = 0.8693$$"
+      "Substitute $S_{xy} = 317.4$, $S_{xx} = 225.2$, and $S_{yy} = 682.8$ into Pearson's formula: $$r = \\frac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}} = \\frac{317.4}{\\sqrt{225.2 \\times 682.8}} = \\frac{317.4}{392.131} = 0.8094 \\approx 0.809$$ (Option B)."
     ],
     "keyFormula": "r = \\frac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}}"
   },
@@ -8401,13 +8401,13 @@ window.STTN122_QUESTIONS = [
         "letter": "A",
         "text": "$P(E \\mid S) = 0.375$; $S$ and $E$ are independent",
         "isCorrect": false,
-        "distractorReason": "Trap: Calculated $P(E \\mid S) = 0.375$ correctly but failed to check that $0.375 \\neq P(C) = 0.250$."
+        "distractorReason": "Trap: Calculated $P(E \\mid S) = 0.375$ correctly but failed to check that $0.375 \\neq P(E) = 0.250$."
       },
       {
         "letter": "B",
         "text": "$P(E \\mid S) = 0.375$; $S$ and $E$ are **not** independent",
         "isCorrect": true,
-        "distractorReason": "Correct! $P(E \\mid S) = \\frac{30}{80} = 0.375$, whereas $P(C) = \\frac{50}{200} = 0.250$. Since $P(E \\mid S) \\neq P(C)$, they are dependent."
+        "distractorReason": "Correct! $P(E \\mid S) = \\frac{30}{80} = 0.375$, whereas $P(E) = \\frac{50}{200} = 0.250$. Since $P(E \\mid S) \\neq P(E)$, they are dependent."
       },
       {
         "letter": "C",
@@ -8425,14 +8425,14 @@ window.STTN122_QUESTIONS = [
         "letter": "E",
         "text": "$P(E \\mid S) = 0.100$; $S$ and $E$ are independent",
         "isCorrect": false,
-        "distractorReason": "Trap: Multiplied $P(S)P(C) = (0.40)(0.25) = 0.100$ assuming independence."
+        "distractorReason": "Trap: Multiplied $P(S)P(E) = (0.40)(0.25) = 0.100$ assuming independence."
       }
     ],
     "correctLetter": "B",
     "solutionSteps": [
-      "Compute $P(S) = \\frac{80}{200} = 0.40$, $P(C) = \\frac{50}{200} = 0.25$, and $P(S \\cap E) = \\frac{30}{200} = 0.15$.",
+      "Compute $P(S) = \\frac{80}{200} = 0.40$, $P(E) = \\frac{50}{200} = 0.25$, and $P(S \\cap E) = \\frac{30}{200} = 0.15$.",
       "Compute conditional probability: $$P(E \\mid S) = \\frac{P(S \\cap E)}{P(S)} = \\frac{30}{80} = 0.375$$",
-      "Check independence: Since $P(E \\mid S) = 0.375 \\neq P(C) = 0.25$ (and $P(S)P(C) = 0.10 \\neq 0.15$), $S$ and $E$ are **dependent**."
+      "Check independence: Since $P(E \\mid S) = 0.375 \\neq P(E) = 0.25$ (and $P(S)P(E) = 0.10 \\neq 0.15$), $S$ and $E$ are **dependent** (Option B)."
     ],
     "keyFormula": "P(E \\mid S) = \\frac{P(S \\cap E)}{P(S)}"
   },

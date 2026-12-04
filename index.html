@@ -383,14 +383,14 @@
             <div class="toolbar-title-group">
               <h2 id="heading-formulas" class="view-title">Master Formula Sheet &amp; Statistical Tables</h2>
               <p class="view-subtitle">
-                Publication-grade KaTeX formulas, variable legends, "When to Use" decision trees, and interactive $Z$ (positive &amp; negative) and $t$ critical-value lookup tables with live SVG rejection curves.
+                Publication-grade KaTeX formulas, variable legends, "When to Use" decision trees, and interactive <em>Z</em> (positive &amp; negative) and <em>t</em> critical-value lookup tables with live SVG rejection curves.
               </p>
             </div>
             <div class="toolbar-controls">
               <div class="mode-switch-group" role="tablist">
                 <button class="mode-btn active" data-ftab="sheet" id="btn-ftab-sheet">Formula Sheet (Ch 2–11)</button>
                 <button class="mode-btn" data-ftab="trees" id="btn-ftab-trees">Decision Trees</button>
-                <button class="mode-btn" data-ftab="tables" id="btn-ftab-tables">Statistical Tables ($Z, t$)</button>
+                <button class="mode-btn" data-ftab="tables" id="btn-ftab-tables">Statistical Tables (Z, t)</button>
               </div>
             </div>
           </div>
@@ -409,45 +409,40 @@
                 <div class="crit-calc-header">
                   <div>
                     <h3>Interactive Distribution &amp; Rejection Region Visualizer</h3>
-                    <p>Select a distribution, tail configuration, significance level $\alpha$, and degrees of freedom to compute exact critical values and view the shaded rejection region.</p>
+                    <p>Select a distribution, tail configuration, significance level α, and degrees of freedom ν to compute exact critical values and view the shaded rejection region.</p>
                   </div>
                 </div>
                 <div class="crit-calc-controls">
                   <label class="filter-select-wrap">
                     <span class="filter-label">Distribution</span>
                     <select id="calc-dist-type" class="filter-select">
-                      <option value="z">Standard Normal ($Z \sim N(0,1)$)</option>
-                      <option value="t">Student's $t$-Distribution ($t_\nu$)</option>
+                      <option value="z">Standard Normal (Z ~ N(0, 1))</option>
+                      <option value="t">Student's t-Distribution (t_ν)</option>
                     </select>
                   </label>
 
                   <label class="filter-select-wrap">
                     <span class="filter-label">Tail / Interval Type</span>
                     <select id="calc-tail-type" class="filter-select">
-                      <option value="two">Two-Tailed ($\alpha/2$ in each tail / CI $1-\alpha$)</option>
-                      <option value="right">Right-Tailed (Upper tail area = $\alpha$)</option>
-                      <option value="left">Left-Tailed (Lower tail area = $\alpha$)</option>
+                      <option value="two">Two-Tailed (α/2 in each tail / CI 1 − α)</option>
+                      <option value="right">Right-Tailed (Upper tail area = α)</option>
+                      <option value="left">Left-Tailed (Lower tail area = α)</option>
                     </select>
                   </label>
 
                   <label class="filter-select-wrap">
-                    <span class="filter-label">Significance Level ($\alpha$)</span>
+                    <span class="filter-label">Significance Level (α)</span>
                     <select id="calc-alpha" class="filter-select">
-                      <option value="0.10">$\alpha = 0.10$ ($90\%$ CI)</option>
-                      <option value="0.05" selected>$\alpha = 0.05$ ($95\%$ CI)</option>
-                      <option value="0.02">$\alpha = 0.02$ ($98\%$ CI)</option>
-                      <option value="0.01">$\alpha = 0.01$ ($99\%$ CI)</option>
+                      <option value="0.10">α = 0.10 (90% CI)</option>
+                      <option value="0.05" selected>α = 0.05 (95% CI)</option>
+                      <option value="0.02">α = 0.02 (98% CI)</option>
+                      <option value="0.01">α = 0.01 (99% CI)</option>
                     </select>
                   </label>
 
                   <label class="filter-select-wrap" id="calc-df1-wrap">
-                    <span class="filter-label">Degrees of Freedom ($\nu$ or $\nu_1$)</span>
+                    <span class="filter-label">Degrees of Freedom (ν)</span>
                     <input type="number" id="calc-df1" class="filter-input-num" value="15" min="1" max="500" />
-                  </label>
-
-                  <label class="filter-select-wrap hidden" id="calc-df2-wrap">
-                    <span class="filter-label">Denominator df ($\nu_2$)</span>
-                    <input type="number" id="calc-df2" class="filter-input-num" value="20" min="1" max="500" />
                   </label>
 
                   <label class="filter-select-wrap">
@@ -465,8 +460,8 @@
               <!-- Standard Reference Lookup Tables Selector -->
               <div class="lookup-tables-card">
                 <div class="lookup-tabs">
-                  <button class="lookup-tab active" data-table="z">Table A: Standard Normal ($Z \ge 0$ &amp; $Z \le 0$)</button>
-                  <button class="lookup-tab" data-table="t">Table B: Student's $t$ Critical Values</button>
+                  <button class="lookup-tab active" data-table="z">Table A: Standard Normal (Z ≥ 0 &amp; Z ≤ 0)</button>
+                  <button class="lookup-tab" data-table="t">Table B: Student's t Critical Values</button>
                 </div>
                 <div class="lookup-table-Body" id="lookup-table-container"></div>
               </div>
