@@ -66,27 +66,32 @@ window.STTN122_QUESTIONS = [
       {
         "letter": "A",
         "text": "$5396, 1252$",
-        "distractorReason": "Here $5396$ is the 1st valid 4-digit number ($\\leq 8010$), not the 3rd."
+        "distractorReason": "Here $5396$ is the 1st valid 4-digit number ($\\leq 8010$), not the 3rd.",
+        "isCorrect": false
       },
       {
         "letter": "B",
         "text": "$3883, 1252$",
-        "distractorReason": "Correct (Official Exam Key)! [OFFICIAL EXAMINER MEMO NOTE]: The official memo keyed Option B ($3883, 1252$) due to an examiner digit-skipping shift after $2349$; strict first-principles continuous 4-digit grouping gives $4247$ (3rd) and $7591$ (7th) (or $2477$ and $5296$ if Row 1's leftover digit is dropped)."
+        "distractorReason": "Correct (Official Exam Key)! [OFFICIAL EXAMINER MEMO NOTE]: The official memo keyed Option B ($3883, 1252$) due to an examiner digit-skipping shift after $2349$; strict first-principles continuous 4-digit grouping gives $4247$ (3rd) and $7591$ (7th) (or $2477$ and $5296$ if Row 1's leftover digit is dropped).",
+        "isCorrect": true
       },
       {
         "letter": "C",
         "text": "$3883, 6759$",
-        "distractorReason": "In the examiner's shifted grouping, $6759$ is the 6th valid 4-digit number rather than the 7th ($1252$)."
+        "distractorReason": "In the examiner's shifted grouping, $6759$ is the 6th valid 4-digit number rather than the 7th ($1252$).",
+        "isCorrect": false
       },
       {
         "letter": "D",
         "text": "$2349, 5596$",
-        "distractorReason": "Selects $2349$ (which is the 2nd valid number, not the 3rd) and $5596$ in Row 3."
+        "distractorReason": "Selects $2349$ (which is the 2nd valid number, not the 3rd) and $5596$ in Row 3.",
+        "isCorrect": false
       },
       {
         "letter": "E",
         "text": "$8838, 5838$",
-        "distractorReason": "Includes $8838$, which exceeds the population size $N = 8010$ and must be discarded."
+        "distractorReason": "Includes $8838$, which exceeds the population size $N = 8010$ and must be discarded.",
+        "isCorrect": false
       }
     ],
     "correctLetter": "B",
@@ -913,7 +918,7 @@ window.STTN122_QUESTIONS = [
       },
       {
         "letter": "E",
-        "text": "It cannot be determined from the provided information (or None of the above: exact line is $\\hat{y} = 1420 + 100x$)",
+        "text": "It cannot be determined from the provided information (or None of the above).",
         "isCorrect": true,
         "distractorReason": "Correct! With 2021 as origin for 2019–2023, $x \\in \\{-2, -1, 0, 1, 2\\}$ so $\\sum x_i^2 = 10$, giving $a = \\frac{7100}{5} = 1420$ and $b = \\frac{1000}{10} = 100$, so $\\hat{y} = 1420 + 100x$."
       }
@@ -5907,9 +5912,9 @@ window.STTN122_QUESTIONS = [
     "options": [
       {
         "letter": "A",
-        "text": "(i) $0.17$ and (ii) $0.42$",
-        "isCorrect": true,
-        "distractorReason": "Correct! The joint relative frequency is $\\frac{5}{30} \\approx 0.17$, and the conditional relative frequency among the $12$ males is $\\frac{5}{12} \\approx 0.42$."
+        "text": "(i) $0.17$ and (ii) $0.83$",
+        "isCorrect": false,
+        "distractorReason": "Divides by the column total of severe smokers ($\\frac{5}{6} \\approx 0.83$, which is the proportion of severe smokers who are male) instead of dividing by the row total of males ($12$)."
       },
       {
         "letter": "B",
@@ -5919,28 +5924,28 @@ window.STTN122_QUESTIONS = [
       },
       {
         "letter": "C",
-        "text": "(i) $0.17$ and (ii) $0.83$",
-        "isCorrect": false,
-        "distractorReason": "Divides by the column total of severe smokers ($\\frac{5}{6} \\approx 0.83$, which is the proportion of severe smokers who are male) instead of dividing by the row total of males ($12$)."
+        "text": "(i) $0.17$ and (ii) $0.42$",
+        "isCorrect": true,
+        "distractorReason": "Correct! The joint relative frequency is $\\frac{5}{30} \\approx 0.17$, and the conditional relative frequency among the $12$ males is $\\frac{5}{12} \\approx 0.42$."
       },
       {
         "letter": "D",
-        "text": "(i) $0.20$ and (ii) $0.40$",
-        "isCorrect": false,
-        "distractorReason": "Uses the marginal relative frequencies ($\\frac{6}{30} = 0.20$ and $\\frac{12}{30} = 0.40$) instead of the cell count $5$."
-      },
-      {
-        "letter": "E",
         "text": "(i) $0.03$ and (ii) $0.06$",
         "isCorrect": false,
         "distractorReason": "Uses the female severe smoker cell ($f = 1$, giving $\\frac{1}{30} \\approx 0.03$ and $\\frac{1}{18} \\approx 0.06$)."
+      },
+      {
+        "letter": "E",
+        "text": "(i) $0.20$ and (ii) $0.40$",
+        "isCorrect": false,
+        "distractorReason": "Uses the marginal relative frequencies ($\\frac{6}{30} = 0.20$ and $\\frac{12}{30} = 0.40$) instead of the cell count $5$."
       }
     ],
-    "correctLetter": "A",
+    "correctLetter": "C",
     "solutionSteps": [
       "From Table 6.1, the cell frequency for male ($x = 1$) and severe smoking ($y = 2$) is $f = 5$.",
       "(i) The joint relative frequency over the entire sample of $n = 30$ people is $r = \\frac{5}{30} = 0.1667 \\approx 0.17$ (Table 6.2).",
-      "(ii) Conditioning on the $12$ males ($x = 1$ row total), the conditional relative frequency of severe smoking among males is $\\frac{5}{12} = 0.4167 \\approx 0.42$ (Table 6.4, Option A)."
+      "(ii) Conditioning on the $12$ males ($x = 1$ row total), the conditional relative frequency of severe smoking among males is $\\frac{5}{12} = 0.4167 \\approx 0.42$ (Table 6.4, Option C)."
     ],
     "keyFormula": "r_{ij} = \\frac{f_{ij}}{n}, \\quad r_{j \\mid i} = \\frac{f_{ij}}{f_{i\\cdot}}"
   },
@@ -5957,15 +5962,15 @@ window.STTN122_QUESTIONS = [
     "options": [
       {
         "letter": "A",
-        "text": "$\\hat{y} = 1.328 + 1.394x$",
+        "text": "$\\hat{y} = 12.900 + 18.525x$",
         "isCorrect": false,
-        "distractorReason": "Swaps the $y$-intercept $a = 1.394$ and the slope $b = 1.328$!"
+        "distractorReason": "Uses the sample means $\\bar{x} = 12.900$ and $\\bar{y} = 18.525$ as the regression coefficients!"
       },
       {
         "letter": "B",
-        "text": "$\\hat{y} = 1.394 + 1.328x$",
-        "isCorrect": true,
-        "distractorReason": "Correct! Here $b = \\frac{1989.34 - \\frac{1}{8}(103.2)(148.2)}{1389.70 - \\frac{1}{8}(103.2)^2} = \\frac{77.56}{58.42} \\approx 1.328$ and $a = \\frac{148.2}{8} - 1.328\\left(\\frac{103.2}{8}\\right) \\approx 1.394$."
+        "text": "$\\hat{y} = 1.394 + 0.993x$",
+        "isCorrect": false,
+        "distractorReason": "Uses Pearson's correlation coefficient $r = 0.993$ as the slope $b$!"
       },
       {
         "letter": "C",
@@ -5975,22 +5980,22 @@ window.STTN122_QUESTIONS = [
       },
       {
         "letter": "D",
-        "text": "$\\hat{y} = 1.394 + 0.993x$",
+        "text": "$\\hat{y} = 1.328 + 1.394x$",
         "isCorrect": false,
-        "distractorReason": "Uses Pearson's correlation coefficient $r = 0.993$ as the slope $b$!"
+        "distractorReason": "Swaps the $y$-intercept $a = 1.394$ and the slope $b = 1.328$!"
       },
       {
         "letter": "E",
-        "text": "$\\hat{y} = 12.900 + 18.525x$",
-        "isCorrect": false,
-        "distractorReason": "Uses the sample means $\\bar{x} = 12.900$ and $\\bar{y} = 18.525$ as the regression coefficients!"
+        "text": "$\\hat{y} = 1.394 + 1.328x$",
+        "isCorrect": true,
+        "distractorReason": "Correct! Here $b = \\frac{1989.34 - \\frac{1}{8}(103.2)(148.2)}{1389.70 - \\frac{1}{8}(103.2)^2} = \\frac{77.56}{58.42} \\approx 1.328$ and $a = \\frac{148.2}{8} - 1.328\\left(\\frac{103.2}{8}\\right) \\approx 1.394$."
       }
     ],
-    "correctLetter": "B",
+    "correctLetter": "E",
     "solutionSteps": [
       "Calculate the slope $b$: $b = \\frac{\\sum x_i y_i - \\frac{1}{n}(\\sum x_i)(\\sum y_i)}{\\sum x_i^2 - \\frac{1}{n}(\\sum x_i)^2} = \\frac{1989.34 - \\frac{1}{8}(103.2)(148.2)}{1389.70 - \\frac{1}{8}(103.2)^2} = \\frac{1989.34 - 1911.78}{1389.70 - 1331.28} = \\frac{77.56}{58.42} \\approx 1.328$.",
       "Calculate the intercept $a$: $a = \\bar{y} - b\\bar{x} = \\frac{148.2}{8} - (1.3276)\\left(\\frac{103.2}{8}\\right) = 18.525 - 17.131 = 1.394$.",
-      "Thus the estimated regression equation is $\\hat{y} = 1.394 + 1.328x$ (Option B)."
+      "Thus the estimated regression equation is $\\hat{y} = 1.394 + 1.328x$ (Option E)."
     ],
     "keyFormula": "b = \\frac{\\sum x_i y_i - \\frac{1}{n}\\sum x_i \\sum y_i}{\\sum x_i^2 - \\frac{1}{n}(\\sum x_i)^2}, \\quad a = \\bar{y} - b\\bar{x}"
   },
@@ -6007,15 +6012,15 @@ window.STTN122_QUESTIONS = [
     "options": [
       {
         "letter": "A",
-        "text": "$15\\,210$ passengers; interpolation",
-        "isCorrect": true,
-        "distractorReason": "Correct! Substituting $x = 10.4$ gives $\\hat{y} = 1.394 + 1.328(10.4) = 15.2052 \\approx 15.21$ thousand ($15\\,210$ passengers). Since $10.4 \\in [8.5, 16.9]$, this is interpolation."
+        "text": "$13\\,813$ passengers; interpolation",
+        "isCorrect": false,
+        "distractorReason": "Forgets to add the intercept $a = 1.394$ ($1.328 \\times 10.4 = 13.811$ thousand)."
       },
       {
         "letter": "B",
-        "text": "$15\\,210$ passengers; extrapolation",
-        "isCorrect": false,
-        "distractorReason": "Correctly calculates $15\\,210$ passengers, but misclassifies the estimate as extrapolation even though $x = 10.4$ lies *inside* the observed interval $[8.5, 16.9]$."
+        "text": "$15\\,210$ passengers; interpolation",
+        "isCorrect": true,
+        "distractorReason": "Correct! Substituting $x = 10.4$ gives $\\hat{y} = 1.394 + 1.328(10.4) = 15.2052 \\approx 15.21$ thousand ($15\\,210$ passengers). Since $10.4 \\in [8.5, 16.9]$, this is interpolation."
       },
       {
         "letter": "C",
@@ -6025,22 +6030,22 @@ window.STTN122_QUESTIONS = [
       },
       {
         "letter": "D",
-        "text": "$13\\,813$ passengers; interpolation",
-        "isCorrect": false,
-        "distractorReason": "Forgets to add the intercept $a = 1.394$ ($1.328 \\times 10.4 = 13.811$ thousand)."
-      },
-      {
-        "letter": "E",
         "text": "$15\\,873$ passengers; interpolation",
         "isCorrect": false,
         "distractorReason": "Swaps $a$ and $b$ in the regression equation ($1.328 + 1.394 \\times 10.4 = 15.826$ thousand)."
+      },
+      {
+        "letter": "E",
+        "text": "$15\\,210$ passengers; extrapolation",
+        "isCorrect": false,
+        "distractorReason": "Correctly calculates $15\\,210$ passengers, but misclassifies the estimate as extrapolation even though $x = 10.4$ lies *inside* the observed interval $[8.5, 16.9]$."
       }
     ],
-    "correctLetter": "A",
+    "correctLetter": "B",
     "solutionSteps": [
       "Since $x$ is measured in thousands of rand, $\\text{R}10\\,400$ corresponds to $x = 10.4$.",
       "Substitute $x = 10.4$ into $\\hat{y} = 1.394 + 1.328x$: $\\hat{y} = 1.394 + 1.328(10.4) = 1.394 + 13.8112 = 15.2052 \\approx 15.21$ thousand $= 15\\,210$ passengers.",
-      "Because $x = 10.4$ lies *inside* the interval of observed $x$-values $[8.5, 16.9]$, this prediction is **interpolation** (Option A)."
+      "Because $x = 10.4$ lies *inside* the interval of observed $x$-values $[8.5, 16.9]$, this prediction is **interpolation** (Option B)."
     ],
     "keyFormula": "\\hat{y} = a + bx, \\quad x \\in [x_{\\min}, x_{\\max}] \\implies \\text{Interpolation}"
   },
@@ -6102,32 +6107,32 @@ window.STTN122_QUESTIONS = [
     "chapter": 6,
     "subtopic": "Regression Prediction and Extrapolation",
     "difficulty": "Easy",
-    "stem": "In the temperature–yield study (Self-evaluation exercise, p. 159), the least-squares regression line fitted over the observed temperature domain $x \\in [0, 3]\\,^\\circ\\text{C}$ is $\\hat{y} = 7.005 + 2.186x$.<br><br>Estimate the yield when the temperature is $x = 9\\,^\\circ\\text{C}$ and state whether this is interpolation or extrapolation.",
+    "stem": "In the temperature–yield study (Self-evaluation exercise, p. 159), the least-squares regression line fitted over the observed temperature domain $x \\in [0, 3]^\\circ\\text{C}$ is $\\hat{y} = 7.005 + 2.186x$.<br><br>Estimate the yield when the temperature is $x = 9^\\circ\\text{C}$ and state whether this is interpolation or extrapolation.",
     "svgDiagram": null,
     "options": [
       {
         "letter": "A",
-        "text": "$\\hat{y} = 26.679$; extrapolation because $9\\,^\\circ\\text{C}$ falls outside the observed range $[0, 3]\\,^\\circ\\text{C}$.",
-        "isCorrect": true,
-        "distractorReason": "Correct! $\\hat{y} = 7.005 + 2.186(9) = 26.679$, and because $9\\,^\\circ\\text{C} \\notin [0, 3]\\,^\\circ\\text{C}$, this is extrapolation."
+        "text": "$\\hat{y} = 26.679$; interpolation because $9^\\circ\\text{C}$ is substituted into the fitted linear equation.",
+        "isCorrect": false,
+        "distractorReason": "Misclassifies the prediction as interpolation; any $x$ outside $[0, 3]^\\circ\\text{C}$ is extrapolation."
       },
       {
         "letter": "B",
-        "text": "$\\hat{y} = 26.679$; interpolation because $9\\,^\\circ\\text{C}$ is substituted into the fitted linear equation.",
-        "isCorrect": false,
-        "distractorReason": "Misclassifies the prediction as interpolation; any $x$ outside $[0, 3]\\,^\\circ\\text{C}$ is extrapolation."
-      },
-      {
-        "letter": "C",
-        "text": "$\\hat{y} = 65.231$; extrapolation because $9\\,^\\circ\\text{C}$ falls outside $[0, 3]\\,^\\circ\\text{C}$.",
+        "text": "$\\hat{y} = 65.231$; extrapolation because $9^\\circ\\text{C}$ falls outside $[0, 3]^\\circ\\text{C}$.",
         "isCorrect": false,
         "distractorReason": "Swaps $a$ and $b$: $2.186 + 7.005(9) = 65.231$."
       },
       {
-        "letter": "D",
-        "text": "$\\hat{y} = 19.674$; extrapolation because $9\\,^\\circ\\text{C}$ falls outside $[0, 3]\\,^\\circ\\text{C}$.",
+        "letter": "C",
+        "text": "$\\hat{y} = 19.674$; extrapolation because $9^\\circ\\text{C}$ falls outside $[0, 3]^\\circ\\text{C}$.",
         "isCorrect": false,
         "distractorReason": "Omits the intercept $a = 7.005$ ($2.186 \\times 9 = 19.674$)."
+      },
+      {
+        "letter": "D",
+        "text": "$\\hat{y} = 26.679$; extrapolation because $9^\\circ\\text{C}$ falls outside the observed range $[0, 3]^\\circ\\text{C}$.",
+        "isCorrect": true,
+        "distractorReason": "Correct! $\\hat{y} = 7.005 + 2.186(9) = 26.679$, and because $9^\\circ\\text{C} \\notin [0, 3]^\\circ\\text{C}$, this is extrapolation."
       },
       {
         "letter": "E",
@@ -6136,10 +6141,10 @@ window.STTN122_QUESTIONS = [
         "distractorReason": "Substitutes $x = 3$ instead of $x = 9$."
       }
     ],
-    "correctLetter": "A",
+    "correctLetter": "D",
     "solutionSteps": [
       "Substitute $x = 9$ into $\\hat{y} = 7.005 + 2.186x$: $\\hat{y} = 7.005 + 2.186(9) = 7.005 + 19.674 = 26.679$.",
-      "Since $x = 9\\,^\\circ\\text{C}$ falls outside the interval of observed temperatures $[0, 3]\\,^\\circ\\text{C}$, this prediction is **extrapolation** (Option A)."
+      "Since $x = 9^\\circ\\text{C}$ falls outside the interval of observed temperatures $[0, 3]^\\circ\\text{C}$, this prediction is **extrapolation** (Option D)."
     ],
     "keyFormula": "\\hat{y}(9) = 7.005 + 2.186(9) = 26.679"
   },
@@ -6156,27 +6161,27 @@ window.STTN122_QUESTIONS = [
     "options": [
       {
         "letter": "A",
-        "text": "$R^2 = 0.9856$; the least-squares regression line fits the observed data very well ($98.56\\%$ of the variation in $y$ is explained by $x$).",
-        "isCorrect": true,
-        "distractorReason": "Correct! For simple linear regression, $R^2 = r^2 = (0.9928)^2 = 0.98565 \\approx 0.9856$, which is very close to $1$."
-      },
-      {
-        "letter": "B",
         "text": "$R^2 = 0.9964$; the least-squares regression line fits the observed data very well.",
         "isCorrect": false,
         "distractorReason": "Takes the square root $\\sqrt{0.9928} = 0.9964$ instead of squaring $r$!"
       },
       {
-        "letter": "C",
+        "letter": "B",
         "text": "$R^2 = 0.9856$; the least-squares regression line does not fit the data well because $R^2 < 1$.",
         "isCorrect": false,
         "distractorReason": "Incorrect interpretation: an $R^2$ close to $1$ ($0.9856$) indicates an excellent fit."
       },
       {
-        "letter": "D",
-        "text": "$R^2 = 0.0144$; only $1.44\\%$ of the variation in yield is explained by temperature.",
+        "letter": "C",
+        "text": "$R^2 = 0.9856$; the least-squares regression line fits the observed data very well.",
         "isCorrect": false,
         "distractorReason": "Calculates $1 - r^2 = 0.0144$ (the unexplained proportion of variation)."
+      },
+      {
+        "letter": "D",
+        "text": "$R^2 = 0.9856$; the least-squares regression line fits the observed data very well.",
+        "isCorrect": true,
+        "distractorReason": "Correct! For simple linear regression, $R^2 = r^2 = (0.9928)^2 = 0.98565 \\approx 0.9856$, which is very close to $1$."
       },
       {
         "letter": "E",
@@ -6185,11 +6190,11 @@ window.STTN122_QUESTIONS = [
         "distractorReason": "Doubles $r$ instead of squaring it ($R^2$ must always satisfy $0 \\leq R^2 \\leq 1$)."
       }
     ],
-    "correctLetter": "A",
+    "correctLetter": "D",
     "solutionSteps": [
       "For a simple linear regression model with one independent variable, the coefficient of determination is the square of Pearson's correlation coefficient: $R^2 = r^2$.",
       "Substitute $r = 0.9928$: $R^2 = (0.9928)^2 = 0.98565 \\approx 0.9856$.",
-      "Since $R^2 = 0.9856$ is very close to $1$, the least-squares regression line fits the observed data very well (Option A)."
+      "Since $R^2 = 0.9856$ is very close to $1$, the least-squares regression line fits the observed data very well (Option D)."
     ],
     "keyFormula": "R^2 = r^2, \\quad 0 \\leq R^2 \\leq 1"
   },
@@ -6206,41 +6211,41 @@ window.STTN122_QUESTIONS = [
     "options": [
       {
         "letter": "A",
-        "text": "$\\hat{y} = 5\\,001.27 + 598.86x$",
-        "isCorrect": true,
-        "distractorReason": "Correct! Here $a = \\frac{\\sum y_i}{n} = \\frac{55\\,014}{11} = 5\\,001.27$ and $b = \\frac{\\sum x_i y_i}{\\sum x_i^2} = \\frac{65\\,875}{110} = 598.86$."
-      },
-      {
-        "letter": "B",
-        "text": "$\\hat{y} = 598.86 + 5\\,001.27x$",
-        "isCorrect": false,
-        "distractorReason": "Swaps the intercept $a = 5\\,001.27$ and the slope $b = 598.86$!"
-      },
-      {
-        "letter": "C",
-        "text": "$\\hat{y} = 5\\,001.27 + 5\\,988.64x$",
-        "isCorrect": false,
-        "distractorReason": "Divides $\\sum x_i y_i = 65\\,875$ by $n = 11$ instead of $\\sum x_i^2 = 110$!"
-      },
-      {
-        "letter": "D",
         "text": "$\\hat{y} = 500.13 + 598.86x$",
         "isCorrect": false,
         "distractorReason": "Divides $\\sum y_i = 55\\,014$ by $\\sum x_i^2 = 110$ instead of $n = 11$!"
       },
       {
-        "letter": "E",
+        "letter": "B",
+        "text": "$\\hat{y} = 5\\,001.27 + 5\\,988.64x$",
+        "isCorrect": false,
+        "distractorReason": "Divides $\\sum x_i y_i = 65\\,875$ by $n = 11$ instead of $\\sum x_i^2 = 110$!"
+      },
+      {
+        "letter": "C",
+        "text": "$\\hat{y} = 5\\,001.27 + 598.86x$",
+        "isCorrect": true,
+        "distractorReason": "Correct! Here $a = \\frac{\\sum y_i}{n} = \\frac{55\\,014}{11} = 5\\,001.27$ and $b = \\frac{\\sum x_i y_i}{\\sum x_i^2} = \\frac{65\\,875}{110} = 598.86$."
+      },
+      {
+        "letter": "D",
         "text": "$\\hat{y} = 5\\,932.00 + 598.86x$",
         "isCorrect": false,
         "distractorReason": "Uses the 1985 observation $y_{1985} = 5\\,932$ as the intercept $a$ instead of the sample mean $\\bar{y} = 5\\,001.27$!"
+      },
+      {
+        "letter": "E",
+        "text": "$\\hat{y} = 598.86 + 5\\,001.27x$",
+        "isCorrect": false,
+        "distractorReason": "Swaps the intercept $a = 5\\,001.27$ and the slope $b = 598.86$!"
       }
     ],
-    "correctLetter": "A",
+    "correctLetter": "C",
     "solutionSteps": [
       "In the zero-sum method ($\\sum x_i = 0$), the least-squares normal equations simplify to $a = \\frac{\\sum y_i}{n}$ and $b = \\frac{\\sum x_i y_i}{\\sum x_i^2}$.",
       "Calculate the intercept: $a = \\frac{55\\,014}{11} = 5\\,001.2727 \\approx 5\\,001.27$.",
       "Calculate the slope: $b = \\frac{65\\,875}{110} = 598.8636 \\approx 598.86$.",
-      "Thus the estimated long-term trend line is $\\hat{y} = 5\\,001.27 + 598.86x$ (Option A)."
+      "Thus the estimated long-term trend line is $\\hat{y} = 5\\,001.27 + 598.86x$ (Option C)."
     ],
     "keyFormula": "a = \\frac{\\sum y_i}{n}, \\quad b = \\frac{\\sum x_i y_i}{\\sum x_i^2}"
   },
@@ -6257,21 +6262,21 @@ window.STTN122_QUESTIONS = [
     "options": [
       {
         "letter": "A",
+        "text": "$209.39\\text{ million rand}$",
+        "isCorrect": false,
+        "distractorReason": "Substitutes $x = -8$ ($1985 - 1993 = -8$) instead of $x = +8$!"
+      },
+      {
+        "letter": "B",
         "text": "$9\\,792.15\\text{ million rand}$",
         "isCorrect": true,
         "distractorReason": "Correct! With 1985 as origin, the year 1993 has coded time $x = 1993 - 1985 = 8$. Thus $\\hat{y} = 5\\,001.27 + 598.86(8) = 9\\,792.15\\text{ million rand}$."
       },
       {
-        "letter": "B",
+        "letter": "C",
         "text": "$12\\,786.45\\text{ million rand}$",
         "isCorrect": false,
         "distractorReason": "Substitutes $x = 13$ ($1993 - 1980 = 13$, using 1980 as origin instead of 1985)!"
-      },
-      {
-        "letter": "C",
-        "text": "$6\\,797.85\\text{ million rand}$",
-        "isCorrect": false,
-        "distractorReason": "Substitutes $x = 3$ ($1993 - 1990 = 3$) instead of $x = 8$!"
       },
       {
         "letter": "D",
@@ -6281,15 +6286,15 @@ window.STTN122_QUESTIONS = [
       },
       {
         "letter": "E",
-        "text": "$209.39\\text{ million rand}$",
+        "text": "$6\\,797.85\\text{ million rand}$",
         "isCorrect": false,
-        "distractorReason": "Substitutes $x = -8$ ($1985 - 1993 = -8$) instead of $x = +8$!"
+        "distractorReason": "Substitutes $x = 3$ ($1993 - 1990 = 3$) instead of $x = 8$!"
       }
     ],
-    "correctLetter": "A",
+    "correctLetter": "B",
     "solutionSteps": [
       "Since 1985 is the year of origin ($x = 0$), the coded time value for 1993 is $x = 1993 - 1985 = 8$.",
-      "Substitute $x = 8$ into $\\hat{y} = 5\\,001.27 + 598.86x$: $\\hat{y} = 5\\,001.27 + 598.86(8) = 5\\,001.27 + 4\\,790.88 = 9\\,792.15\\text{ million rand}$ (Option A)."
+      "Substitute $x = 8$ into $\\hat{y} = 5\\,001.27 + 598.86x$: $\\hat{y} = 5\\,001.27 + 598.86(8) = 5\\,001.27 + 4\\,790.88 = 9\\,792.15\\text{ million rand}$ (Option B)."
     ],
     "keyFormula": "x = 1993 - 1985 = 8, \\quad \\hat{y}(8) = 5\\,001.27 + 598.86(8)"
   },
@@ -6312,9 +6317,9 @@ window.STTN122_QUESTIONS = [
       },
       {
         "letter": "B",
-        "text": "(i) $14\\,539.00$ and (ii) $21\\,611.00$",
+        "text": "(i) $4\\,322.20$ and (ii) $4\\,846.33$",
         "isCorrect": false,
-        "distractorReason": "Reports the 3-year and 5-year moving *totals* instead of dividing by $3$ and $5$!"
+        "distractorReason": "Swaps the 3-year and 5-year moving averages!"
       },
       {
         "letter": "C",
@@ -6324,15 +6329,15 @@ window.STTN122_QUESTIONS = [
       },
       {
         "letter": "D",
-        "text": "(i) $4\\,946.00$ and (ii) $5\\,222.40$",
+        "text": "(i) $14\\,539.00$ and (ii) $21\\,611.00$",
         "isCorrect": false,
-        "distractorReason": "Calculates the 3-year and 5-year moving averages for 1985 instead of 1984!"
+        "distractorReason": "Reports the 3-year and 5-year moving *totals* instead of dividing by $3$ and $5$!"
       },
       {
         "letter": "E",
-        "text": "(i) $4\\,322.20$ and (ii) $4\\,846.33$",
+        "text": "(i) $4\\,946.00$ and (ii) $5\\,222.40$",
         "isCorrect": false,
-        "distractorReason": "Swaps the 3-year and 5-year moving averages!"
+        "distractorReason": "Calculates the 3-year and 5-year moving averages for 1985 instead of 1984!"
       }
     ],
     "correctLetter": "A",
@@ -6355,9 +6360,9 @@ window.STTN122_QUESTIONS = [
     "options": [
       {
         "letter": "A",
-        "text": "$\\hat{y} = 0.55 + 0.004286x$; estimated passengers in 1992 $= 0.52\\text{ million}$",
-        "isCorrect": true,
-        "distractorReason": "Correct! Here $a = \\frac{3.85}{7} = 0.55$ and $b = \\frac{0.12}{28} = 0.004286$. For 1992 ($x = 1992 - 1999 = -7$), $\\hat{y} = 0.55 + 0.004286(-7) = 0.52\\text{ million}$."
+        "text": "$\\hat{y} = 0.55 + 0.01714x$; estimated passengers in 1992 $= 0.43\\text{ million}$",
+        "isCorrect": false,
+        "distractorReason": "Divides $\\sum x_i y_i = 0.12$ by $n = 7$ instead of $\\sum x_i^2 = 28$!"
       },
       {
         "letter": "B",
@@ -6367,9 +6372,9 @@ window.STTN122_QUESTIONS = [
       },
       {
         "letter": "C",
-        "text": "$\\hat{y} = 0.55 + 0.01714x$; estimated passengers in 1992 $= 0.43\\text{ million}$",
+        "text": "$\\hat{y} = 0.55 + 0.004286x$; estimated passengers in 1992 $= 0.533\\text{ million}$",
         "isCorrect": false,
-        "distractorReason": "Divides $\\sum x_i y_i = 0.12$ by $n = 7$ instead of $\\sum x_i^2 = 28$!"
+        "distractorReason": "Uses $x = 1992 - 1996 = -4$ (taking 1996 as origin instead of 1999)!"
       },
       {
         "letter": "D",
@@ -6379,17 +6384,17 @@ window.STTN122_QUESTIONS = [
       },
       {
         "letter": "E",
-        "text": "$\\hat{y} = 0.55 + 0.004286x$; estimated passengers in 1992 $= 0.533\\text{ million}$",
-        "isCorrect": false,
-        "distractorReason": "Uses $x = 1992 - 1996 = -4$ (taking 1996 as origin instead of 1999)!"
+        "text": "$\\hat{y} = 0.55 + 0.004286x$; estimated passengers in 1992 $= 0.52\\text{ million}$",
+        "isCorrect": true,
+        "distractorReason": "Correct! Here $a = \\frac{3.85}{7} = 0.55$ and $b = \\frac{0.12}{28} = 0.004286$. For 1992 ($x = 1992 - 1999 = -7$), $\\hat{y} = 0.55 + 0.004286(-7) = 0.52\\text{ million}$."
       }
     ],
-    "correctLetter": "A",
+    "correctLetter": "E",
     "solutionSteps": [
       "With 1999 as origin ($n = 7$), $x_i \\in \\{-3, -2, -1, 0, 1, 2, 3\\}$, so $\\sum x_i = 0$ and $\\sum x_i^2 = 28$.",
       "Sum the passenger counts: $\\sum y_i = 0.52 + 0.54 + 0.55 + 0.56 + 0.57 + 0.59 + 0.52 = 3.85$, giving $a = \\frac{3.85}{7} = 0.55$.",
       "Compute $\\sum x_i y_i = (-3)(0.52) + (-2)(0.54) + (-1)(0.55) + 0(0.56) + 1(0.57) + 2(0.59) + 3(0.52) = 0.12$, giving $b = \\frac{0.12}{28} = 0.004286$.",
-      "For 1992, $x = 1992 - 1999 = -7$, so $\\hat{y} = 0.55 + 0.004286(-7) = 0.55 - 0.03 = 0.52\\text{ million}$ (Option A)."
+      "For 1992, $x = 1992 - 1999 = -7$, so $\\hat{y} = 0.55 + 0.004286(-7) = 0.55 - 0.03 = 0.52\\text{ million}$ (Option E)."
     ],
     "keyFormula": "a = \\frac{\\sum y_i}{n}, \\quad b = \\frac{\\sum x_i y_i}{\\sum x_i^2}, \\quad x = 1992 - 1999 = -7"
   },
@@ -6406,15 +6411,15 @@ window.STTN122_QUESTIONS = [
     "options": [
       {
         "letter": "A",
-        "text": "(i) $0.537\\text{ million}$ and (ii) $0.573\\text{ million}$",
-        "isCorrect": true,
-        "distractorReason": "Correct! For 1997, $\\frac{0.52 + 0.54 + 0.55}{3} = \\frac{1.61}{3} \\approx 0.537$; for 2000, $\\frac{0.56 + 0.57 + 0.59}{3} = \\frac{1.72}{3} \\approx 0.573$."
+        "text": "(i) $0.573\\text{ million}$ and (ii) $0.537\\text{ million}$",
+        "isCorrect": false,
+        "distractorReason": "Swaps the moving averages for 1997 and 2000!"
       },
       {
         "letter": "B",
-        "text": "(i) $0.550\\text{ million}$ and (ii) $0.560\\text{ million}$",
-        "isCorrect": false,
-        "distractorReason": "Calculates the 3-year moving averages for 1998 ($0.550$) and 2001 ($0.560$) instead of 1997 and 2000!"
+        "text": "(i) $0.537\\text{ million}$ and (ii) $0.573\\text{ million}$",
+        "isCorrect": true,
+        "distractorReason": "Correct! For 1997, $\\frac{0.52 + 0.54 + 0.55}{3} = \\frac{1.61}{3} \\approx 0.537$; for 2000, $\\frac{0.56 + 0.57 + 0.59}{3} = \\frac{1.72}{3} \\approx 0.573$."
       },
       {
         "letter": "C",
@@ -6424,21 +6429,21 @@ window.STTN122_QUESTIONS = [
       },
       {
         "letter": "D",
-        "text": "(i) $0.540\\text{ million}$ and (ii) $0.570\\text{ million}$",
+        "text": "(i) $0.550\\text{ million}$ and (ii) $0.560\\text{ million}$",
         "isCorrect": false,
-        "distractorReason": "Reports the raw unsmoothed observations $y_{1997} = 0.54$ and $y_{2000} = 0.57$."
+        "distractorReason": "Calculates the 3-year moving averages for 1998 ($0.550$) and 2001 ($0.560$) instead of 1997 and 2000!"
       },
       {
         "letter": "E",
-        "text": "(i) $0.573\\text{ million}$ and (ii) $0.537\\text{ million}$",
+        "text": "(i) $0.540\\text{ million}$ and (ii) $0.570\\text{ million}$",
         "isCorrect": false,
-        "distractorReason": "Swaps the moving averages for 1997 and 2000!"
+        "distractorReason": "Reports the raw unsmoothed observations $y_{1997} = 0.54$ and $y_{2000} = 0.57$."
       }
     ],
-    "correctLetter": "A",
+    "correctLetter": "B",
     "solutionSteps": [
       "(i) The 3-year moving average for 1997 averages 1996, 1997, and 1998: $\\text{MA}_3(1997) = \\frac{0.52 + 0.54 + 0.55}{3} = \\frac{1.61}{3} = 0.5367 \\approx 0.537\\text{ million}$.",
-      "(ii) The 3-year moving average for 2000 averages 1999, 2000, and 2001: $\\text{MA}_3(2000) = \\frac{0.56 + 0.57 + 0.59}{3} = \\frac{1.72}{3} = 0.5733 \\approx 0.573\\text{ million}$ (Option A)."
+      "(ii) The 3-year moving average for 2000 averages 1999, 2000, and 2001: $\\text{MA}_3(2000) = \\frac{0.56 + 0.57 + 0.59}{3} = \\frac{1.72}{3} = 0.5733 \\approx 0.573\\text{ million}$ (Option B)."
     ],
     "keyFormula": "\\text{MA}_3(t) = \\frac{y_{t-1} + y_t + y_{t+1}}{3}"
   },
@@ -6455,27 +6460,27 @@ window.STTN122_QUESTIONS = [
     "options": [
       {
         "letter": "A",
-        "text": "$P(A) = \\frac{11}{36} \\approx 30.56\\%$ and $P(B) = \\frac{7}{36} \\approx 19.44\\%$",
-        "isCorrect": true,
-        "distractorReason": "Correct! Sums of $6$ ($5$ outcomes) and $7$ ($6$ outcomes) give $n(A) = 11 \\implies P(A) = \\frac{11}{36} \\approx 30.56\\%$. Sums of $4$ ($3$ outcomes) and $5$ ($4$ outcomes) give $n(B) = 7 \\implies P(B) = \\frac{7}{36} \\approx 19.44\\%$."
-      },
-      {
-        "letter": "B",
         "text": "$P(A) = \\frac{2}{11} \\approx 18.18\\%$ and $P(B) = \\frac{2}{11} \\approx 18.18\\%$",
         "isCorrect": false,
         "distractorReason": "Treats the $11$ possible sums ($2, 3, \\dots, 12$) as equally likely instead of counting the $36$ ordered pairs in $\\Omega$!"
       },
       {
-        "letter": "C",
+        "letter": "B",
         "text": "$P(A) = \\frac{7}{36} \\approx 19.44\\%$ and $P(B) = \\frac{11}{36} \\approx 30.56\\%$",
         "isCorrect": false,
         "distractorReason": "Swaps $P(A)$ and $P(B)$!"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "$P(A) = \\frac{13}{36} \\approx 36.11\\%$ and $P(B) = \\frac{9}{36} = 25.00\\%$",
         "isCorrect": false,
         "distractorReason": "Uses the face sum values ($6 + 7 = 13$ and $4 + 5 = 9$) as the number of outcomes!"
+      },
+      {
+        "letter": "D",
+        "text": "$P(A) = \\frac{11}{36} \\approx 30.56\\%$ and $P(B) = \\frac{7}{36} \\approx 19.44\\%$",
+        "isCorrect": true,
+        "distractorReason": "Correct! Sums of $6$ ($5$ outcomes) and $7$ ($6$ outcomes) give $n(A) = 11 \\implies P(A) = \\frac{11}{36} \\approx 30.56\\%$. Sums of $4$ ($3$ outcomes) and $5$ ($4$ outcomes) give $n(B) = 7 \\implies P(B) = \\frac{7}{36} \\approx 19.44\\%$."
       },
       {
         "letter": "E",
@@ -6484,11 +6489,11 @@ window.STTN122_QUESTIONS = [
         "distractorReason": "Counts only one of the two sums in each event."
       }
     ],
-    "correctLetter": "A",
+    "correctLetter": "D",
     "solutionSteps": [
       "When rolling two balanced six-sided dice, the sample space has $n(\\Omega) = 6 \\times 6 = 36$ equally likely ordered pairs.",
       "Event $A$ (sum is $6$ or $7$): a sum of $6$ occurs in $5$ ways $\\{(1,5),(2,4),(3,3),(4,2),(5,1)\\}$ and a sum of $7$ occurs in $6$ ways $\\{(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)\\}$, so $n(A) = 5 + 6 = 11$ and $P(A) = \\frac{11}{36} \\approx 0.3056 = 30.56\\%$.",
-      "Event $B$ (sum is $4$ or $5$): a sum of $4$ occurs in $3$ ways $\\{(1,3),(2,2),(3,1)\\}$ and a sum of $5$ occurs in $4$ ways $\\{(1,4),(2,3),(3,2),(4,1)\\}$, so $n(B) = 3 + 4 = 7$ and $P(B) = \\frac{7}{36} \\approx 0.1944 = 19.44\\%$ (Option A)."
+      "Event $B$ (sum is $4$ or $5$): a sum of $4$ occurs in $3$ ways $\\{(1,3),(2,2),(3,1)\\}$ and a sum of $5$ occurs in $4$ ways $\\{(1,4),(2,3),(3,2),(4,1)\\}$, so $n(B) = 3 + 4 = 7$ and $P(B) = \\frac{7}{36} \\approx 0.1944 = 19.44\\%$ (Option D)."
     ],
     "keyFormula": "P(A) = \\frac{n(A)}{n(\\Omega)}"
   },
@@ -6555,9 +6560,9 @@ window.STTN122_QUESTIONS = [
     "options": [
       {
         "letter": "A",
-        "text": "$0.2970$",
-        "isCorrect": true,
-        "distractorReason": "Correct! From the standard normal table, $P(Z < 2.61) - P(Z < 0.52) = 0.9955 - 0.6985 = 0.2970$."
+        "text": "$0.9955$",
+        "isCorrect": false,
+        "distractorReason": "Reports only $P(Z < 2.61) = 0.9955$ without subtracting $P(Z < 0.52)$."
       },
       {
         "letter": "B",
@@ -6567,28 +6572,28 @@ window.STTN122_QUESTIONS = [
       },
       {
         "letter": "C",
-        "text": "$0.9955$",
-        "isCorrect": false,
-        "distractorReason": "Reports only $P(Z < 2.61) = 0.9955$ without subtracting $P(Z < 0.52)$."
+        "text": "$0.2970$",
+        "isCorrect": true,
+        "distractorReason": "Correct! From the standard normal table, $P(Z < 2.61) - P(Z < 0.52) = 0.9955 - 0.6985 = 0.2970$."
       },
       {
         "letter": "D",
-        "text": "$0.3015$",
-        "isCorrect": false,
-        "distractorReason": "Calculates $P(Z > 0.52) = 1 - 0.6985 = 0.3015$, ignoring the upper bound $2.61$."
-      },
-      {
-        "letter": "E",
         "text": "$0.7030$",
         "isCorrect": false,
         "distractorReason": "Calculates $1 - P(0.52 < Z < 2.61) = 1 - 0.2970 = 0.7030$."
+      },
+      {
+        "letter": "E",
+        "text": "$0.3015$",
+        "isCorrect": false,
+        "distractorReason": "Calculates $P(Z > 0.52) = 1 - 0.6985 = 0.3015$, ignoring the upper bound $2.61$."
       }
     ],
-    "correctLetter": "A",
+    "correctLetter": "C",
     "solutionSteps": [
       "Using the cumulative distribution property of $Z \\sim N(0, 1)$, $P(0.52 < Z < 2.61) = P(Z < 2.61) - P(Z < 0.52)$.",
       "From the positive standard normal table, $P(Z < 2.61) = 0.9955$ and $P(Z < 0.52) = 0.6985$.",
-      "Subtract: $0.9955 - 0.6985 = 0.2970$ (Option A)."
+      "Subtract: $0.9955 - 0.6985 = 0.2970$ (Option C)."
     ],
     "keyFormula": "P(a < Z < b) = \\Phi(b) - \\Phi(a)"
   },
@@ -6605,9 +6610,9 @@ window.STTN122_QUESTIONS = [
     "options": [
       {
         "letter": "A",
-        "text": "$0.0199$",
-        "isCorrect": true,
-        "distractorReason": "Correct! Since $\\sigma^2 = 4$, the standard deviation is $\\sigma = \\sqrt{4} = 2$. Standardising gives $P\\left(\\frac{2.8 - 3}{2} \\leq Z \\leq \\frac{2.9 - 3}{2}\\right) = P(-0.10 \\leq Z \\leq -0.05) = 0.4801 - 0.4602 = 0.0199$."
+        "text": "$0.9403$",
+        "isCorrect": false,
+        "distractorReason": "Adds $P(Z \\leq -0.05) + P(Z \\leq -0.10) = 0.4801 + 0.4602 = 0.9403$ instead of subtracting!"
       },
       {
         "letter": "B",
@@ -6617,9 +6622,9 @@ window.STTN122_QUESTIONS = [
       },
       {
         "letter": "C",
-        "text": "$0.9403$",
+        "text": "$0.0398$",
         "isCorrect": false,
-        "distractorReason": "Adds $P(Z \\leq -0.05) + P(Z \\leq -0.10) = 0.4801 + 0.4602 = 0.9403$ instead of subtracting!"
+        "distractorReason": "Doubles the interval probability ($2 \\times 0.0199 = 0.0398$)."
       },
       {
         "letter": "D",
@@ -6629,16 +6634,16 @@ window.STTN122_QUESTIONS = [
       },
       {
         "letter": "E",
-        "text": "$0.0398$",
-        "isCorrect": false,
-        "distractorReason": "Doubles the interval probability ($2 \\times 0.0199 = 0.0398$)."
+        "text": "$0.0199$",
+        "isCorrect": true,
+        "distractorReason": "Correct! Since $\\sigma^2 = 4$, the standard deviation is $\\sigma = \\sqrt{4} = 2$. Standardising gives $P\\left(\\frac{2.8 - 3}{2} \\leq Z \\leq \\frac{2.9 - 3}{2}\\right) = P(-0.10 \\leq Z \\leq -0.05) = 0.4801 - 0.4602 = 0.0199$."
       }
     ],
-    "correctLetter": "A",
+    "correctLetter": "E",
     "solutionSteps": [
       "In the notation $X \\sim N(\\mu, \\sigma^2) = N(3, 4)$, the mean is $\\mu = 3$ and the variance is $\\sigma^2 = 4$, so the standard deviation is $\\sigma = \\sqrt{4} = 2$.",
       "Standardise both endpoints: $z_1 = \\frac{2.8 - 3}{2} = -0.10$ and $z_2 = \\frac{2.9 - 3}{2} = -0.05$.",
-      "Look up in the negative standard normal table: $P(-0.10 \\leq Z \\leq -0.05) = P(Z \\leq -0.05) - P(Z \\leq -0.10) = 0.4801 - 0.4602 = 0.0199$ (Option A)."
+      "Look up in the negative standard normal table: $P(-0.10 \\leq Z \\leq -0.05) = P(Z \\leq -0.05) - P(Z \\leq -0.10) = 0.4801 - 0.4602 = 0.0199$ (Option E)."
     ],
     "keyFormula": "X \\sim N(\\mu, \\sigma^2) \\implies Z = \\frac{X - \\mu}{\\sqrt{\\sigma^2}}"
   },
@@ -6655,21 +6660,21 @@ window.STTN122_QUESTIONS = [
     "options": [
       {
         "letter": "A",
+        "text": "$201.13$",
+        "isCorrect": false,
+        "distractorReason": "Forgets to multiply $z = 1.13$ by $\\sigma = 5$, computing $200 + 1.13 = 201.13$!"
+      },
+      {
+        "letter": "B",
         "text": "$205.65$",
         "isCorrect": true,
         "distractorReason": "Correct! From the standard normal table, $P(Z \\leq 1.13) = 0.8708 \\approx 0.87$. Thus $\\frac{b - 200}{5} \\approx 1.13 \\implies b = 200 + 5(1.13) = 205.65$."
       },
       {
-        "letter": "B",
+        "letter": "C",
         "text": "$194.35$",
         "isCorrect": false,
         "distractorReason": "Uses $z = -1.13$ ($200 - 5 \\times 1.13 = 194.35$), which corresponds to $P(X \\leq b) = 0.13$, not $0.87$!"
-      },
-      {
-        "letter": "C",
-        "text": "$228.25$",
-        "isCorrect": false,
-        "distractorReason": "Multiplies by the variance $\\sigma^2 = 25$ instead of the standard deviation $\\sigma = 5$ ($200 + 25 \\times 1.13 = 228.25$)!"
       },
       {
         "letter": "D",
@@ -6679,16 +6684,16 @@ window.STTN122_QUESTIONS = [
       },
       {
         "letter": "E",
-        "text": "$201.13$",
+        "text": "$228.25$",
         "isCorrect": false,
-        "distractorReason": "Forgets to multiply $z = 1.13$ by $\\sigma = 5$, computing $200 + 1.13 = 201.13$!"
+        "distractorReason": "Multiplies by the variance $\\sigma^2 = 25$ instead of the standard deviation $\\sigma = 5$ ($200 + 25 \\times 1.13 = 228.25$)!"
       }
     ],
-    "correctLetter": "A",
+    "correctLetter": "B",
     "solutionSteps": [
       "Standardise the inequality: $P(X \\leq b) = P\\left(Z \\leq \\frac{b - 200}{5}\\right) = 0.87$.",
       "Search the body of the positive standard normal table for the cumulative probability closest to $0.8700$: we find $P(Z \\leq 1.13) = 0.8708$, so $z \\approx 1.13$.",
-      "Solve for $b$: $\\frac{b - 200}{5} = 1.13 \\implies b = 200 + 5(1.13) = 205.65$ calories (Option A)."
+      "Solve for $b$: $\\frac{b - 200}{5} = 1.13 \\implies b = 200 + 5(1.13) = 205.65$ calories (Option B)."
     ],
     "keyFormula": "\\frac{b - \\mu}{\\sigma} = z_{0.87} \\implies b = \\mu + \\sigma z_{0.87}"
   },
@@ -6705,21 +6710,21 @@ window.STTN122_QUESTIONS = [
     "options": [
       {
         "letter": "A",
-        "text": "$0.3753$",
-        "isCorrect": true,
-        "distractorReason": "Correct! Here $P(X < 87) = P(Z < -1.50) = 0.0668$ and $P(X > 111) = P(Z > 0.50) = 1 - 0.6915 = 0.3085$, giving a total area of $0.0668 + 0.3085 = 0.3753$."
-      },
-      {
-        "letter": "B",
         "text": "$0.6247$",
         "isCorrect": false,
         "distractorReason": "Calculates the middle interval probability $P(87 \\leq X \\leq 111) = 0.6915 - 0.0668 = 0.6247$ instead of the two tails!"
       },
       {
-        "letter": "C",
+        "letter": "B",
         "text": "$0.7583$",
         "isCorrect": false,
         "distractorReason": "Adds $P(Z < -1.50) + P(Z < 0.50) = 0.0668 + 0.6915 = 0.7583$ without taking the complement for the upper tail!"
+      },
+      {
+        "letter": "C",
+        "text": "$0.3753$",
+        "isCorrect": true,
+        "distractorReason": "Correct! Here $P(X < 87) = P(Z < -1.50) = 0.0668$ and $P(X > 111) = P(Z > 0.50) = 1 - 0.6915 = 0.3085$, giving a total area of $0.0668 + 0.3085 = 0.3753$."
       },
       {
         "letter": "D",
@@ -6734,11 +6739,11 @@ window.STTN122_QUESTIONS = [
         "distractorReason": "Computes only the lower tail $P(X < 87) = 0.0668$ and omits the upper tail $P(X > 111)$."
       }
     ],
-    "correctLetter": "A",
+    "correctLetter": "C",
     "solutionSteps": [
       "Standardise the lower tail $X < 87$: $z_1 = \\frac{87 - 105}{12} = \\frac{-18}{12} = -1.50$, so $P(X < 87) = P(Z < -1.50) = 0.0668$.",
       "Standardise the upper tail $X > 111$: $z_2 = \\frac{111 - 105}{12} = \\frac{6}{12} = 0.50$, so $P(X > 111) = P(Z > 0.50) = 1 - P(Z \\leq 0.50) = 1 - 0.6915 = 0.3085$.",
-      "Sum the two disjoint tail areas: $0.0668 + 0.3085 = 0.3753$ (Option A)."
+      "Sum the two disjoint tail areas: $0.0668 + 0.3085 = 0.3753$ (Option C)."
     ],
     "keyFormula": "P(X < a \\text{ or } X > b) = \\Phi\\left(\\frac{a - \\mu}{\\sigma}\\right) + \\left[1 - \\Phi\\left(\\frac{b - \\mu}{\\sigma}\\right)\\right]"
   },
@@ -6755,40 +6760,40 @@ window.STTN122_QUESTIONS = [
     "options": [
       {
         "letter": "A",
-        "text": "(i) $0.8185$ and (ii) $a \\approx 588$",
-        "isCorrect": true,
-        "distractorReason": "Correct! (i) $P(-2 < Z < 1) = 0.8413 - 0.0228 = 0.8185$. (ii) $P(X > a) = 0.60 \\implies P(X \\leq a) = 0.40 \\implies \\frac{a - 600}{50} \\approx -0.25 \\implies a = 587.5 \\approx 588$."
-      },
-      {
-        "letter": "B",
         "text": "(i) $0.8185$ and (ii) $a \\approx 613$",
         "isCorrect": false,
         "distractorReason": "Uses $z = +0.25$ instead of $z = -0.25$ in part (ii), which gives $P(X < a) = 0.60$ instead of $P(X > a) = 0.60$!"
       },
       {
-        "letter": "C",
+        "letter": "B",
         "text": "(i) $0.8641$ and (ii) $a \\approx 588$",
         "isCorrect": false,
         "distractorReason": "Adds $0.8413 + 0.0228 = 0.8641$ in part (i) instead of subtracting!"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "(i) $0.8185$ and (ii) $a \\approx 625$",
         "isCorrect": false,
         "distractorReason": "Looks up $P(Z < 0.60)$ instead of finding $z$ for cumulative area $0.40$."
       },
       {
-        "letter": "E",
+        "letter": "D",
         "text": "(i) $0.9772$ and (ii) $a \\approx 588$",
         "isCorrect": false,
         "distractorReason": "Calculates $P(X < 700) = P(Z < 2) = 0.9772$ in part (i) instead of $P(500 < X < 650)$."
+      },
+      {
+        "letter": "E",
+        "text": "(i) $0.8185$ and (ii) $a \\approx 588$",
+        "isCorrect": true,
+        "distractorReason": "Correct! (i) $P(-2 < Z < 1) = 0.8413 - 0.0228 = 0.8185$. (ii) $P(X > a) = 0.60 \\implies P(X \\leq a) = 0.40 \\implies \\frac{a - 600}{50} \\approx -0.25 \\implies a = 587.5 \\approx 588$."
       }
     ],
-    "correctLetter": "A",
+    "correctLetter": "E",
     "solutionSteps": [
       "(i) Standardise $500$ and $650$: $z_1 = \\frac{500 - 600}{50} = -2.00$ and $z_2 = \\frac{650 - 600}{50} = 1.00$. Thus $P(500 < X < 650) = P(Z < 1.00) - P(Z < -2.00) = 0.8413 - 0.0228 = 0.8185$.",
       "(ii) Since $P(X > a) = 0.60$, the cumulative probability to the left of $a$ is $P(X \\leq a) = 1 - 0.60 = 0.40$.",
-      "From the negative standard normal table, $P(Z < -0.25) = 0.4013 \\approx 0.40$, so $\\frac{a - 600}{50} \\approx -0.25 \\implies a \\approx 600 - 12.5 = 587.5 \\approx 588$ (Option A)."
+      "From the negative standard normal table, $P(Z < -0.25) = 0.4013 \\approx 0.40$, so $\\frac{a - 600}{50} \\approx -0.25 \\implies a \\approx 600 - 12.5 = 587.5 \\approx 588$ (Option E)."
     ],
     "keyFormula": "P(X > a) = 0.60 \\iff \\Phi\\left(\\frac{a - \\mu}{\\sigma}\\right) = 0.40"
   },
@@ -6805,27 +6810,27 @@ window.STTN122_QUESTIONS = [
     "options": [
       {
         "letter": "A",
-        "text": "$0.7660$ (or $0.765$)",
-        "isCorrect": true,
-        "distractorReason": "Correct! With standard error $\\frac{10}{\\sqrt{75}} \\approx 1.1547$, $z_1 = \\frac{109 - 110}{1.1547} \\approx -0.87$ and $z_2 = \\frac{112 - 110}{1.1547} \\approx 1.73$. Thus $P(-0.87 < Z < 1.73) = 0.9582 - 0.1922 = 0.7660$ (or $0.765$ in textbook)."
-      },
-      {
-        "letter": "B",
         "text": "$0.1191$",
         "isCorrect": false,
         "distractorReason": "Forgets to divide $\\sigma = 10$ by $\\sqrt{75}$, computing $P(-0.10 < Z < 0.20) = 0.5793 - 0.4602 = 0.1191$!"
       },
       {
-        "letter": "C",
+        "letter": "B",
         "text": "$0.1932$",
         "isCorrect": false,
         "distractorReason": "Calculates $P(\\bar{X} > 111) = P(Z > 0.87) = 0.1922 \\approx 0.193$ (part b of Example 8.39) instead of $P(109 < \\bar{X} < 112)$!"
       },
       {
-        "letter": "D",
-        "text": "$0.9582$",
+        "letter": "C",
+        "text": "$0.7660$",
         "isCorrect": false,
         "distractorReason": "Calculates $P(\\bar{X} < 112) = P(Z < 1.73) = 0.9582$ without subtracting $P(\\bar{X} < 109)$!"
+      },
+      {
+        "letter": "D",
+        "text": "$0.7660$",
+        "isCorrect": true,
+        "distractorReason": "Correct! With standard error $\\frac{10}{\\sqrt{75}} \\approx 1.1547$, $z_1 = \\frac{109 - 110}{1.1547} \\approx -0.87$ and $z_2 = \\frac{112 - 110}{1.1547} \\approx 1.73$. Thus $P(-0.87 < Z < 1.73) = 0.9582 - 0.1922 = 0.7660$ (or $0.765$ in textbook)."
       },
       {
         "letter": "E",
@@ -6834,11 +6839,11 @@ window.STTN122_QUESTIONS = [
         "distractorReason": "Calculates the complement $1 - 0.7660 = 0.2340$."
       }
     ],
-    "correctLetter": "A",
+    "correctLetter": "D",
     "solutionSteps": [
       "By the Central Limit Theorem, for $n = 75$, the sample mean $\\bar{X}$ is approximately normally distributed with mean $\\mu = 110$ and standard error $\\sigma_{\\bar{X}} = \\frac{\\sigma}{\\sqrt{n}} = \\frac{10}{\\sqrt{75}} \\approx 1.1547$.",
       "Standardise the endpoints: $z_1 = \\frac{109 - 110}{10 / \\sqrt{75}} = -0.866 \\approx -0.87$ and $z_2 = \\frac{112 - 110}{10 / \\sqrt{75}} = 1.732 \\approx 1.73$.",
-      "From the standard normal table, $P(109 < \\bar{X} < 112) = P(Z < 1.73) - P(Z < -0.87) = 0.9582 - 0.1922 = 0.7660$ (reported as $0.765$ with table interpolation in Example 8.39a, Option A)."
+      "From the standard normal table, $P(109 < \\bar{X} < 112) = P(Z < 1.73) - P(Z < -0.87) = 0.9582 - 0.1922 = 0.7660$ (reported as $0.765$ with table interpolation in Example 8.39a, Option D)."
     ],
     "keyFormula": "Z = \\frac{\\bar{X} - \\mu}{\\sigma / \\sqrt{n}}"
   },
@@ -6867,21 +6872,21 @@ window.STTN122_QUESTIONS = [
       },
       {
         "letter": "C",
+        "text": "$0.5987$",
+        "isCorrect": false,
+        "distractorReason": "Forgets to divide by $\\sqrt{36}$ and looks up $P(Z < 0.25) = 0.5987$."
+      },
+      {
+        "letter": "D",
         "text": "$0.4013$",
         "isCorrect": false,
         "distractorReason": "Forgets to divide by $\\sqrt{36}$, computing $z = \\frac{42 - 40}{8} = 0.25$ and $P(Z > 0.25) = 1 - 0.5987 = 0.4013$!"
       },
       {
-        "letter": "D",
+        "letter": "E",
         "text": "$0.0755$",
         "isCorrect": false,
         "distractorReason": "Calculates $P(25 < X < 30) = 0.0755$ (part a of the exercise) instead of $P(\\bar{X} > 42)$."
-      },
-      {
-        "letter": "E",
-        "text": "$0.5987$",
-        "isCorrect": false,
-        "distractorReason": "Forgets to divide by $\\sqrt{36}$ and looks up $P(Z < 0.25) = 0.5987$."
       }
     ],
     "correctLetter": "A",
@@ -7598,36 +7603,36 @@ window.STTN122_QUESTIONS = [
     "options": [
       {
         "letter": "A",
-        "text": "$\\text{MA}_{2011} = 21.033$ and $\\hat{T} = 20.857 + 3.746x$",
-        "isCorrect": true,
-        "distractorReason": "Correct! $\\text{MA}_{2011} = (17.8 + 21.3 + 24.0)/3 = 21.033$, $a = \\bar{y} = 146/7 = 20.857$, and $b = \\sum xy / \\sum x^2 = 104.9 / 28 = 3.746$."
-      },
-      {
-        "letter": "B",
-        "text": "$\\text{MA}_{2011} = 21.300$ and $\\hat{T} = 20.857 + 14.986x$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Divided $\\sum xy = 104.9$ by $n = 7$ instead of $\\sum x^2 = 28$."
-      },
-      {
-        "letter": "C",
         "text": "$\\text{MA}_{2011} = 17.700$ and $\\hat{T} = 20.857 + 3.746x$",
         "isCorrect": false,
         "distractorReason": "Trap: Computed the 3-year MA for 2010 $(14.0+17.8+21.3)/3 = 17.700$ instead of 2011."
       },
       {
-        "letter": "D",
-        "text": "$\\text{MA}_{2011} = 21.033$ and $\\hat{T} = 3.746 + 20.857x$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Swapped the intercept $a$ and slope $b$."
+        "letter": "B",
+        "text": "$\\text{MA}_{2011} = 21.033$ and $\\hat{T} = 20.857 + 3.746x$",
+        "isCorrect": true,
+        "distractorReason": "Correct! $\\text{MA}_{2011} = (17.8 + 21.3 + 24.0)/3 = 21.033$, $a = \\bar{y} = 146/7 = 20.857$, and $b = \\sum xy / \\sum x^2 = 104.9 / 28 = 3.746$."
       },
       {
-        "letter": "E",
+        "letter": "C",
+        "text": "$\\text{MA}_{2011} = 21.300$ and $\\hat{T} = 20.857 + 14.986x$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Divided $\\sum xy = 104.9$ by $n = 7$ instead of $\\sum x^2 = 28$."
+      },
+      {
+        "letter": "D",
         "text": "$\\text{MA}_{2011} = 24.933$ and $\\hat{T} = 20.857 + 3.746x$",
         "isCorrect": false,
         "distractorReason": "Trap: Computed the 3-year MA for 2012 $(21.3+24.0+29.5)/3 = 24.933$."
+      },
+      {
+        "letter": "E",
+        "text": "$\\text{MA}_{2011} = 21.033$ and $\\hat{T} = 3.746 + 20.857x$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Swapped the intercept $a$ and slope $b$."
       }
     ],
-    "correctLetter": "A",
+    "correctLetter": "B",
     "solutionSteps": [
       "Compute the 3-year moving average centered at 2011 (using 2010, 2011, 2012): $$\\text{MA}_{2011} = \\frac{17.8 + 21.3 + 24.0}{3} = \\frac{63.1}{3} = 21.033$$",
       "Since $\\sum x = 0$ for $x \\in \\{-3, -2, -1, 0, 1, 2, 3\\}$ and $\\sum x^2 = 28$: $$a = \\frac{\\sum y}{7} = \\frac{146.0}{7} = 20.857, \\qquad b = \\frac{\\sum xy}{\\sum x^2} = \\frac{104.9}{28} = 3.746$$"
@@ -7647,9 +7652,9 @@ window.STTN122_QUESTIONS = [
     "options": [
       {
         "letter": "A",
-        "text": "$b = 7.91$",
-        "isCorrect": true,
-        "distractorReason": "Correct! $P(Z \\ge z) = 0.33 \\implies P(Z \\le z) = 0.67 \\implies z = +0.44$, so $b = 7.59 + 0.44(0.73) = 7.9112 \\approx 7.91$."
+        "text": "$b = 7.82$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Multiplied $z = 0.44$ by the variance $\\sigma^2 = 0.5329$ instead of the standard deviation $\\sigma = 0.73$."
       },
       {
         "letter": "B",
@@ -7659,9 +7664,9 @@ window.STTN122_QUESTIONS = [
       },
       {
         "letter": "C",
-        "text": "$b = 7.82$",
+        "text": "$b = 8.03$",
         "isCorrect": false,
-        "distractorReason": "Trap: Multiplied $z = 0.44$ by the variance $\\sigma^2 = 0.5329$ instead of the standard deviation $\\sigma = 0.73$."
+        "distractorReason": "Trap: Looked up $z$ for cumulative area $0.73$ instead of $1 - 0.33 = 0.67$."
       },
       {
         "letter": "D",
@@ -7671,12 +7676,12 @@ window.STTN122_QUESTIONS = [
       },
       {
         "letter": "E",
-        "text": "$b = 8.03$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Looked up $z$ for cumulative area $0.73$ instead of $1 - 0.33 = 0.67$."
+        "text": "$b = 7.91$",
+        "isCorrect": true,
+        "distractorReason": "Correct! $P(Z \\ge z) = 0.33 \\implies P(Z \\le z) = 0.67 \\implies z = +0.44$, so $b = 7.59 + 0.44(0.73) = 7.9112 \\approx 7.91$."
       }
     ],
-    "correctLetter": "A",
+    "correctLetter": "E",
     "solutionSteps": [
       "Since $P(X \\ge b) = 0.33 < 0.50$, $b$ lies above the mean $\\mu = 7.59$ with cumulative probability $P(Z \\le z) = 1 - 0.33 = 0.6700$.",
       "From the Standard Normal table, $P(Z \\le 0.44) = 0.6700 \\implies z = +0.44$.",
@@ -7697,27 +7702,27 @@ window.STTN122_QUESTIONS = [
     "options": [
       {
         "letter": "A",
-        "text": "$0.8788$",
-        "isCorrect": true,
-        "distractorReason": "Correct! $\\sigma = \\sqrt{25\\,000\\,000} = 5\\,000$, $SE = 5\\,000/\\sqrt{60} = 645.50$, $z = \\pm 1\\,000/645.50 = \\pm 1.55$, and $P(-1.55 \\le Z \\le 1.55) = 0.9394 - 0.0606 = 0.8788$."
-      },
-      {
-        "letter": "B",
         "text": "$0.1586$",
         "isCorrect": false,
         "distractorReason": "Trap: Forgot to divide $\\sigma = 5\\,000$ by $\\sqrt{60}$ and computed $P(-0.20 \\le Z \\le 0.20) = 0.1586$."
       },
       {
-        "letter": "C",
+        "letter": "B",
         "text": "$0.9394$",
         "isCorrect": false,
         "distractorReason": "Trap: Reported $P(Z \\le 1.55) = 0.9394$ without subtracting the lower tail $P(Z < -1.55) = 0.0606$."
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "$0.4394$",
         "isCorrect": false,
         "distractorReason": "Trap: Computed only half the interval $P(0 \\le Z \\le 1.55) = 0.4394$ and forgot to double it."
+      },
+      {
+        "letter": "D",
+        "text": "$0.8788$",
+        "isCorrect": true,
+        "distractorReason": "Correct! $\\sigma = \\sqrt{25\\,000\\,000} = 5\\,000$, $SE = 5\\,000/\\sqrt{60} = 645.50$, $z = \\pm 1\\,000/645.50 = \\pm 1.55$, and $P(-1.55 \\le Z \\le 1.55) = 0.9394 - 0.0606 = 0.8788$."
       },
       {
         "letter": "E",
@@ -7726,7 +7731,7 @@ window.STTN122_QUESTIONS = [
         "distractorReason": "Trap: Computed the two-tail complement $1 - 0.8788 = 0.1212$."
       }
     ],
-    "correctLetter": "A",
+    "correctLetter": "D",
     "solutionSteps": [
       "Take the square root of the variance to get $\\sigma = \\sqrt{25\\,000\\,000} = 5\\,000\\text{ km}$.",
       "Compute the standard error of $\\bar{X}$ for $n = 60$: $$\\sigma_{\\bar{X}} = \\frac{5\\,000}{\\sqrt{60}} = 645.497$$",
@@ -7754,27 +7759,27 @@ window.STTN122_QUESTIONS = [
       },
       {
         "letter": "B",
-        "text": "$[0.2391;\\; 0.3876]$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Constructed the $95\\%$ confidence interval for the non-relief proportion $1 - \\hat{p} = 47/150 = 0.3133$."
-      },
-      {
-        "letter": "C",
-        "text": "$[0.6244;\\; 0.7490]$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Used $z_{0.05} = 1.645$ ($90\\%$ confidence) instead of $z_{0.025} = 1.96$ ($95\\%$ confidence)."
-      },
-      {
-        "letter": "D",
         "text": "$[0.6488;\\; 0.7246]$",
         "isCorrect": false,
         "distractorReason": "Trap: Forgot to multiply the standard error $0.03788$ by $z_{0.025} = 1.96$."
       },
       {
-        "letter": "E",
+        "letter": "C",
         "text": "$[0.5891;\\; 0.7842]$",
         "isCorrect": false,
         "distractorReason": "Trap: Used $z_{0.005} = 2.576$ ($99\\%$ confidence) instead of $1.96$."
+      },
+      {
+        "letter": "D",
+        "text": "$[0.2391;\\; 0.3876]$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Constructed the $95\\%$ confidence interval for the non-relief proportion $1 - \\hat{p} = 47/150 = 0.3133$."
+      },
+      {
+        "letter": "E",
+        "text": "$[0.6244;\\; 0.7490]$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Used $z_{0.05} = 1.645$ ($90\\%$ confidence) instead of $z_{0.025} = 1.96$ ($95\\%$ confidence)."
       }
     ],
     "correctLetter": "A",
@@ -7799,21 +7804,21 @@ window.STTN122_QUESTIONS = [
     "options": [
       {
         "letter": "A",
-        "text": "$z = 0.654$",
-        "isCorrect": true,
-        "distractorReason": "Correct! $SE = \\sqrt{\\frac{5.05^2}{133} + \\frac{5.44^2}{162}} = \\sqrt{0.19175 + 0.18268} = 0.6119$, so $z = \\frac{25.34 - 24.94}{0.6119} = 0.654$."
-      },
-      {
-        "letter": "B",
         "text": "$z = 1.068$",
         "isCorrect": false,
         "distractorReason": "Trap: Forgot to take the square root of the variance sum in the denominator ($0.40 / 0.3744 = 1.068$)."
       },
       {
-        "letter": "C",
+        "letter": "B",
         "text": "$z = 4.202$",
         "isCorrect": false,
         "distractorReason": "Trap: Subtracted the variance terms $\\frac{s_1^2}{n_1} - \\frac{s_2^2}{n_2}$ under the square root instead of adding them!"
+      },
+      {
+        "letter": "C",
+        "text": "$z = 0.654$",
+        "isCorrect": true,
+        "distractorReason": "Correct! $SE = \\sqrt{\\frac{5.05^2}{133} + \\frac{5.44^2}{162}} = \\sqrt{0.19175 + 0.18268} = 0.6119$, so $z = \\frac{25.34 - 24.94}{0.6119} = 0.654$."
       },
       {
         "letter": "D",
@@ -7828,7 +7833,7 @@ window.STTN122_QUESTIONS = [
         "distractorReason": "Trap: Reversed the subtraction order $\\bar{x}_2 - \\bar{x}_1$."
       }
     ],
-    "correctLetter": "A",
+    "correctLetter": "C",
     "solutionSteps": [
       "Compute the standard error of $\\bar{X}_1 - \\bar{X}_2$: $$SE = \\sqrt{\\frac{5.05^2}{133} + \\frac{5.44^2}{162}} = \\sqrt{0.19175 + 0.18268} = \\sqrt{0.37443} = 0.6119$$",
       "Compute the test statistic: $$z = \\frac{25.34 - 24.94}{0.6119} = \\frac{0.40}{0.6119} = +0.654$$"
@@ -8146,21 +8151,21 @@ window.STTN122_QUESTIONS = [
     "options": [
       {
         "letter": "A",
-        "text": "$n_1 = 19,\\; n_2 = 46,\\; n_3 = 35$",
-        "isCorrect": true,
-        "distractorReason": "Correct! $n_1 = \\frac{513}{2\\,672}(100) = 19.20 \\to 19$, $n_2 = \\frac{1\\,234}{2\\,672}(100) = 46.18 \\to 46$, $n_3 = \\frac{925}{2\\,672}(100) = 34.62 \\to 35$ (Sum $= 100$)."
-      },
-      {
-        "letter": "B",
         "text": "$n_1 = 33,\\; n_2 = 34,\\; n_3 = 33$",
         "isCorrect": false,
         "distractorReason": "Trap: Used equal allocation ($100/3$) instead of proportional allocation."
       },
       {
-        "letter": "C",
+        "letter": "B",
         "text": "$n_1 = 51,\\; n_2 = 123,\\; n_3 = 93$",
         "isCorrect": false,
         "distractorReason": "Trap: Divided each $N_i$ by $10$ instead of multiplying by $n/N = 100/2\\,672$."
+      },
+      {
+        "letter": "C",
+        "text": "$n_1 = 19,\\; n_2 = 46,\\; n_3 = 35$",
+        "isCorrect": true,
+        "distractorReason": "Correct! $n_1 = \\frac{513}{2\\,672}(100) = 19.20 \\to 19$, $n_2 = \\frac{1\\,234}{2\\,672}(100) = 46.18 \\to 46$, $n_3 = \\frac{925}{2\\,672}(100) = 34.62 \\to 35$ (Sum $= 100$)."
       },
       {
         "letter": "D",
@@ -8175,7 +8180,7 @@ window.STTN122_QUESTIONS = [
         "distractorReason": "Trap: Reversed the allocations of Duracell and Energizer."
       }
     ],
-    "correctLetter": "A",
+    "correctLetter": "C",
     "solutionSteps": [
       "Apply $n_i = \\frac{N_i}{N}\\times n$ with $N = 2\\,672$ and $n = 100$:",
       "Duracell: $n_1 = \\frac{513}{2\\,672}\\times 100 = 19.20 \\approx 19$.",
@@ -8197,36 +8202,36 @@ window.STTN122_QUESTIONS = [
     "options": [
       {
         "letter": "A",
-        "text": "$n = 7,\\; s^2 = 73.81,\\; CV = 35.59\\%$",
-        "isCorrect": true,
-        "distractorReason": "Correct! $\\frac{n+1}{4} = 2 \\implies n = 7$. Then $\\bar{x} = 169/7 = 24.1429$, $s^2 = \\frac{4\\,523 - 169^2/7}{6} = 73.81$, $s = 8.5913$, and $CV = \\frac{8.5913}{24.1429}\\times 100\\% = 35.59\\%$."
-      },
-      {
-        "letter": "B",
-        "text": "$n = 8,\\; s^2 = 136.02,\\; CV = 55.20\\%$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Used $\\frac{n}{4} = 2 \\implies n = 8$ instead of $\\frac{n+1}{4} = 2 \\implies n = 7$."
-      },
-      {
-        "letter": "C",
-        "text": "$n = 7,\\; s^2 = 63.27,\\; CV = 32.95\\%$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Divided by $n = 7$ instead of $n - 1 = 6$ when computing sample variance $s^2$."
-      },
-      {
-        "letter": "D",
         "text": "$n = 7,\\; s^2 = 73.81,\\; CV = 305.72\\%$",
         "isCorrect": false,
         "distractorReason": "Trap: Used $s^2 = 73.81$ instead of $s = \\sqrt{73.81} = 8.5913$ in the numerator of $CV$."
       },
       {
-        "letter": "E",
+        "letter": "B",
+        "text": "$n = 7,\\; s^2 = 63.27,\\; CV = 32.95\\%$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Divided by $n = 7$ instead of $n - 1 = 6$ when computing sample variance $s^2$."
+      },
+      {
+        "letter": "C",
         "text": "$n = 9,\\; s^2 = 168.71,\\; CV = 69.21\\%$",
         "isCorrect": false,
         "distractorReason": "Trap: Solved $\\frac{n-1}{4} = 2 \\implies n = 9$."
+      },
+      {
+        "letter": "D",
+        "text": "$n = 7,\\; s^2 = 73.81,\\; CV = 35.59\\%$",
+        "isCorrect": true,
+        "distractorReason": "Correct! $\\frac{n+1}{4} = 2 \\implies n = 7$. Then $\\bar{x} = 169/7 = 24.1429$, $s^2 = \\frac{4\\,523 - 169^2/7}{6} = 73.81$, $s = 8.5913$, and $CV = \\frac{8.5913}{24.1429}\\times 100\\% = 35.59\\%$."
+      },
+      {
+        "letter": "E",
+        "text": "$n = 8,\\; s^2 = 136.02,\\; CV = 55.20\\%$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Used $\\frac{n}{4} = 2 \\implies n = 8$ instead of $\\frac{n+1}{4} = 2 \\implies n = 7$."
       }
     ],
-    "correctLetter": "A",
+    "correctLetter": "D",
     "solutionSteps": [
       "Use the quartile position formula $\\text{Pos}(Q_1) = \\frac{n+1}{4} = 2 \\implies n + 1 = 8 \\implies n = 7$.",
       "Compute the sample mean: $\\bar{x} = \\frac{169}{7} = 24.1429$.",
@@ -8248,36 +8253,36 @@ window.STTN122_QUESTIONS = [
     "options": [
       {
         "letter": "A",
-        "text": "$\\sum y_i = 164$ and $b_0 = 5.21$",
-        "isCorrect": true,
-        "distractorReason": "Correct! $S_{xx} = 224 - 38^2/8 = 43.5$. Since $b_1 = S_{xy}/S_{xx} = 3.2184$, $S_{xy} = 140.0 = 919 - 4.75\\sum y_i \\implies \\sum y_i = 164,\\; \\bar{y} = 20.5$, and $b_0 = 20.5 - 3.2184(4.75) = 5.21$."
-      },
-      {
-        "letter": "B",
-        "text": "$\\sum y_i = 164$ and $b_0 = 35.79$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Added $b_1\\bar{x}$ instead of subtracting it in $b_0 = \\bar{y} - b_1\\bar{x}$."
-      },
-      {
-        "letter": "C",
-        "text": "$\\sum y_i = 193.47$ and $b_0 = 8.89$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Set $S_{xy} = 0$ and solved $919 - 4.75\\sum y_i = 0$."
-      },
-      {
-        "letter": "D",
         "text": "$\\sum y_i = 164$ and $b_0 = 20.50$",
         "isCorrect": false,
         "distractorReason": "Trap: Reported $\\bar{y} = 20.50$ as the intercept $b_0$."
       },
       {
-        "letter": "E",
+        "letter": "B",
         "text": "$\\sum y_i = 140$ and $b_0 = 2.21$",
         "isCorrect": false,
         "distractorReason": "Trap: Confused $S_{xy} = 140$ with $\\sum y_i$."
+      },
+      {
+        "letter": "C",
+        "text": "$\\sum y_i = 164$ and $b_0 = 35.79$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Added $b_1\\bar{x}$ instead of subtracting it in $b_0 = \\bar{y} - b_1\\bar{x}$."
+      },
+      {
+        "letter": "D",
+        "text": "$\\sum y_i = 193.47$ and $b_0 = 8.89$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Set $S_{xy} = 0$ and solved $919 - 4.75\\sum y_i = 0$."
+      },
+      {
+        "letter": "E",
+        "text": "$\\sum y_i = 164$ and $b_0 = 5.21$",
+        "isCorrect": true,
+        "distractorReason": "Correct! $S_{xx} = 224 - 38^2/8 = 43.5$. Since $b_1 = S_{xy}/S_{xx} = 3.2184$, $S_{xy} = 140.0 = 919 - 4.75\\sum y_i \\implies \\sum y_i = 164,\\; \\bar{y} = 20.5$, and $b_0 = 20.5 - 3.2184(4.75) = 5.21$."
       }
     ],
-    "correctLetter": "A",
+    "correctLetter": "E",
     "solutionSteps": [
       "Compute $S_{xx} = \\sum x_i^2 - \\frac{(\\sum x_i)^2}{n} = 224 - \\frac{38^2}{8} = 224 - 180.5 = 43.5$.",
       "Use $S_{xy} = b_1 S_{xx} = 3.2184 \\times 43.5 = 140.0$.",
@@ -8305,27 +8310,27 @@ window.STTN122_QUESTIONS = [
       },
       {
         "letter": "B",
-        "text": "$\\hat{p}_c = 0.5124$ and $z = -4.12$",
+        "text": "$\\hat{p}_c = 0.4746$ and $z = -3.85$",
         "isCorrect": false,
-        "distractorReason": "Trap: Took the simple unweighted average $(\\hat{p}_1 + \\hat{p}_2)/2 = 0.5124$ instead of pooling the counts $(x_1+x_2)/(n_1+n_2)$."
+        "distractorReason": "Trap: Used $\\hat{p}_1$ alone instead of the pooled proportion $\\hat{p}_c$."
       },
       {
         "letter": "C",
-        "text": "$\\hat{p}_c = 0.5056$ and $z = -222.2$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Forgot to take the square root of the denominator in the standard error."
-      },
-      {
-        "letter": "D",
         "text": "$\\hat{p}_c = 0.5056$ and $z = +4.10$",
         "isCorrect": false,
         "distractorReason": "Trap: Reversed the sign of $\\hat{p}_1 - \\hat{p}_2 = 0.4746 - 0.5503 = -0.0757$."
       },
       {
-        "letter": "E",
-        "text": "$\\hat{p}_c = 0.4746$ and $z = -3.85$",
+        "letter": "D",
+        "text": "$\\hat{p}_c = 0.5056$ and $z = -222.2$",
         "isCorrect": false,
-        "distractorReason": "Trap: Used $\\hat{p}_1$ alone instead of the pooled proportion $\\hat{p}_c$."
+        "distractorReason": "Trap: Forgot to take the square root of the denominator in the standard error."
+      },
+      {
+        "letter": "E",
+        "text": "$\\hat{p}_c = 0.5124$ and $z = -4.12$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Took the simple unweighted average $(\\hat{p}_1 + \\hat{p}_2)/2 = 0.5124$ instead of pooling the counts $(x_1+x_2)/(n_1+n_2)$."
       }
     ],
     "correctLetter": "A",
@@ -8498,15 +8503,15 @@ window.STTN122_QUESTIONS = [
     "options": [
       {
         "letter": "A",
-        "text": "$471,\\; 513,\\; 479,\\; 237,\\; 524$",
-        "isCorrect": true,
-        "distractorReason": "Correct! Skip numbers $> 528$ ($565, 921, 725, 891, 851, 665, 911$) and skip the duplicate $237$ (since sampling is without replacement), giving $471, 513, 479, 237, 524$."
-      },
-      {
-        "letter": "B",
         "text": "$471,\\; 513,\\; 479,\\; 237,\\; 237$",
         "isCorrect": false,
         "distractorReason": "Trap: Included the duplicate invoice $237$ a second time, violating sampling **without replacement**."
+      },
+      {
+        "letter": "B",
+        "text": "$471,\\; 513,\\; 479,\\; 237,\\; 524$",
+        "isCorrect": true,
+        "distractorReason": "Correct! Skip numbers $> 528$ ($565, 921, 725, 891, 851, 665, 911$) and skip the duplicate $237$ (since sampling is without replacement), giving $471, 513, 479, 237, 524$."
       },
       {
         "letter": "C",
@@ -8527,11 +8532,11 @@ window.STTN122_QUESTIONS = [
         "distractorReason": "Trap: Included $851 > 528$."
       }
     ],
-    "correctLetter": "A",
+    "correctLetter": "B",
     "solutionSteps": [
       "Determine digit-grouping width $d$ strictly from Population Size $N = 528$: since $N = 528$ has $3$ digits, use $d = 3$ digits per unit. The valid sampling pool is $001$ to $528$ (i.e., $1$ to $528$ with leading zeros, NEVER $100$ to $528$).",
       "Read 3-digit blocks continuously from left to right and discard any 3-digit block outside $001\\text{--}528$: discard $565, 921, 725, 891, 851, 665, 911$.",
-      "Because sampling is without replacement, discard the second occurrence of $237$, leaving the first five valid distinct invoice numbers: $471,\\; 513,\\; 479,\\; 237,\\; 524$ (Option A)."
+      "Because sampling is without replacement, discard the second occurrence of $237$, leaving the first five valid distinct invoice numbers: $471,\\; 513,\\; 479,\\; 237,\\; 524$ (Option B)."
     ],
     "keyFormula": "001 \\le \\text{Random Block} \\le N, \\quad \\text{Distinct units for SRSWOR}"
   },
@@ -8560,21 +8565,21 @@ window.STTN122_QUESTIONS = [
       },
       {
         "letter": "C",
+        "text": "$k = 6\\text{ classes}$ and $c = 66.7$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Used $\\log_{10}(14)$ with multiplier $4.3$ instead of $3.3$."
+      },
+      {
+        "letter": "D",
         "text": "$k = 14\\text{ classes}$ and $c = 28.6$",
         "isCorrect": false,
         "distractorReason": "Trap: Used $n = 14$ directly as $k$ instead of applying Sturges' logarithmic formula."
       },
       {
-        "letter": "D",
+        "letter": "E",
         "text": "$k = 5\\text{ classes}$ and $c = 102$",
         "isCorrect": false,
         "distractorReason": "Trap: Divided $x_{\\max} = 510$ by $5$ without subtracting $x_{\\min} = 110$."
-      },
-      {
-        "letter": "E",
-        "text": "$k = 6\\text{ classes}$ and $c = 66.7$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Used $\\log_{10}(14)$ with multiplier $4.3$ instead of $3.3$."
       }
     ],
     "correctLetter": "A",
@@ -8597,21 +8602,21 @@ window.STTN122_QUESTIONS = [
     "options": [
       {
         "letter": "A",
-        "text": "$P(E \\mid S) = 0.375$; $S$ and $E$ are **not** independent",
-        "isCorrect": true,
-        "distractorReason": "Correct! $P(E \\mid S) = \\frac{30}{80} = 0.375$, whereas $P(E) = \\frac{50}{200} = 0.250$. Since $P(E \\mid S) \\neq P(E)$, they are dependent."
-      },
-      {
-        "letter": "B",
         "text": "$P(E \\mid S) = 0.600$; $S$ and $E$ are **not** independent",
         "isCorrect": false,
         "distractorReason": "Trap: Computed $P(S \\mid E) = \\frac{30}{50} = 0.600$ instead of $P(E \\mid S) = \\frac{30}{80} = 0.375$."
       },
       {
-        "letter": "C",
+        "letter": "B",
         "text": "$P(E \\mid S) = 0.150$; $S$ and $E$ are independent",
         "isCorrect": false,
         "distractorReason": "Trap: Reported the joint probability $P(S \\cap E) = \\frac{30}{200} = 0.150$ instead of dividing by $P(S)$."
+      },
+      {
+        "letter": "C",
+        "text": "$P(E \\mid S) = 0.375$; $S$ and $E$ are **not** independent",
+        "isCorrect": true,
+        "distractorReason": "Correct! $P(E \\mid S) = \\frac{30}{80} = 0.375$, whereas $P(E) = \\frac{50}{200} = 0.250$. Since $P(E \\mid S) \\neq P(E)$, they are dependent."
       },
       {
         "letter": "D",
@@ -8626,7 +8631,7 @@ window.STTN122_QUESTIONS = [
         "distractorReason": "Trap: Multiplied $P(S)P(E) = (0.40)(0.25) = 0.100$ assuming independence."
       }
     ],
-    "correctLetter": "A",
+    "correctLetter": "C",
     "solutionSteps": [
       "Compute $P(S) = \\frac{80}{200} = 0.40$, $P(E) = \\frac{50}{200} = 0.25$, and $P(S \\cap E) = \\frac{30}{200} = 0.15$.",
       "Compute conditional probability: $$P(E \\mid S) = \\frac{P(S \\cap E)}{P(S)} = \\frac{30}{80} = 0.375$$",
@@ -8897,15 +8902,15 @@ window.STTN122_QUESTIONS = [
     "options": [
       {
         "letter": "A",
-        "text": "$343$",
-        "isCorrect": true,
-        "distractorReason": "Correct! $k = \\frac{3\\,200}{40} = 80$. The $5\\text{th}$ bottle is $r + (5 - 1)k = 23 + 4(80) = 343$."
+        "text": "$320$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Computed $4 \\times 80 = 320$ and forgot to add the random starting position $r = 23$."
       },
       {
         "letter": "B",
-        "text": "$423$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Computed $r + 5k = 23 + 5(80) = 423$ (which is the $6\\text{th}$ bottle, not the $5\\text{th}$)."
+        "text": "$343$",
+        "isCorrect": true,
+        "distractorReason": "Correct! $k = \\frac{3\\,200}{40} = 80$. The $5\\text{th}$ bottle is $r + (5 - 1)k = 23 + 4(80) = 343$."
       },
       {
         "letter": "C",
@@ -8915,18 +8920,18 @@ window.STTN122_QUESTIONS = [
       },
       {
         "letter": "D",
-        "text": "$320$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Computed $4 \\times 80 = 320$ and forgot to add the random starting position $r = 23$."
-      },
-      {
-        "letter": "E",
         "text": "$115$",
         "isCorrect": false,
         "distractorReason": "Trap: Multiplied $5 \\times 23 = 115$ instead of adding multiples of $k = 80$."
+      },
+      {
+        "letter": "E",
+        "text": "$423$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Computed $r + 5k = 23 + 5(80) = 423$ (which is the $6\\text{th}$ bottle, not the $5\\text{th}$)."
       }
     ],
-    "correctLetter": "A",
+    "correctLetter": "B",
     "solutionSteps": [
       "Calculate the sampling interval (step size): $$k = \\frac{N}{n} = \\frac{3\\,200}{40} = 80$$",
       "The $j$-th selected unit is $r + (j - 1)k$. For $j = 5$ and $r = 23$: $$x_5 = 23 + (5 - 1)(80) = 23 + 320 = 343$$"
@@ -8946,15 +8951,15 @@ window.STTN122_QUESTIONS = [
     "options": [
       {
         "letter": "A",
-        "text": "Stratified random sampling",
+        "text": "Systematic sampling",
         "isCorrect": false,
-        "distractorReason": "Trap: Although the sample is split into men and women, participants are chosen by convenience rather than random selection from a sampling frame."
+        "distractorReason": "Trap: No fixed random start $r$ or step interval $k$ is used."
       },
       {
         "letter": "B",
-        "text": "Quota sampling",
-        "isCorrect": true,
-        "distractorReason": "Correct! Partitioning into demographic groups (men/women) and filling predetermined subgroup counts non-randomly is **quota sampling** (a non-probability method)."
+        "text": "Stratified random sampling",
+        "isCorrect": false,
+        "distractorReason": "Trap: Although the sample is split into men and women, participants are chosen by convenience rather than random selection from a sampling frame."
       },
       {
         "letter": "C",
@@ -8964,9 +8969,9 @@ window.STTN122_QUESTIONS = [
       },
       {
         "letter": "D",
-        "text": "Systematic sampling",
-        "isCorrect": false,
-        "distractorReason": "Trap: No fixed random start $r$ or step interval $k$ is used."
+        "text": "Quota sampling",
+        "isCorrect": true,
+        "distractorReason": "Correct! Partitioning into demographic groups (men/women) and filling predetermined subgroup counts non-randomly is **quota sampling** (a non-probability method)."
       },
       {
         "letter": "E",
@@ -8975,7 +8980,7 @@ window.STTN122_QUESTIONS = [
         "distractorReason": "Trap: Snowball sampling relies on existing participants referring new participants."
       }
     ],
-    "correctLetter": "B",
+    "correctLetter": "D",
     "solutionSteps": [
       "Identify the two features of the design: (1) predetermined subgroup quotas ($25$ men and $25$ women), and (2) non-random selection of whoever walks past first.",
       "This is the textbook definition of **Quota Sampling**, which is a **non-probability** counterpart to stratified sampling."
@@ -8995,36 +9000,36 @@ window.STTN122_QUESTIONS = [
     "options": [
       {
         "letter": "A",
-        "text": "Single-stage cluster sampling",
-        "isCorrect": true,
-        "distractorReason": "Correct! The $180$ stores act as natural clusters; randomly selecting $12$ whole clusters and surveying all elements inside them is single-stage cluster sampling."
-      },
-      {
-        "letter": "B",
         "text": "Proportional stratified sampling",
         "isCorrect": false,
         "distractorReason": "Trap: Stratified sampling would draw a random sample of employees from **every single one** of the $180$ stores."
       },
       {
-        "letter": "C",
+        "letter": "B",
         "text": "Convenience sampling",
         "isCorrect": false,
         "distractorReason": "Trap: The $12$ stores were selected **randomly**, so it is a legitimate probability sampling design."
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Systematic random sampling",
         "isCorrect": false,
         "distractorReason": "Trap: The stores were chosen by simple random selection rather than every $k$-th employee."
       },
       {
-        "letter": "E",
+        "letter": "D",
         "text": "Judgement (purposive) sampling",
         "isCorrect": false,
         "distractorReason": "Trap: Judgement sampling relies on subjective expert choice rather than random selection of clusters."
+      },
+      {
+        "letter": "E",
+        "text": "Single-stage cluster sampling",
+        "isCorrect": true,
+        "distractorReason": "Correct! The $180$ stores act as natural clusters; randomly selecting $12$ whole clusters and surveying all elements inside them is single-stage cluster sampling."
       }
     ],
-    "correctLetter": "A",
+    "correctLetter": "E",
     "solutionSteps": [
       "Note that the population is divided into $180$ natural geographic units (stores).",
       "Because a random sample of $12$ whole stores is chosen and all employees within those $12$ stores are surveyed, this is **cluster sampling**."
@@ -9044,9 +9049,9 @@ window.STTN122_QUESTIONS = [
     "options": [
       {
         "letter": "A",
-        "text": "$162^\\circ$",
-        "isCorrect": true,
-        "distractorReason": "Correct! $\\theta_{\\text{Bus}} = \\frac{108}{240}\\times 360^\\circ = 0.45 \\times 360^\\circ = 162^\\circ$."
+        "text": "$144^\\circ$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Arithmetic error in $108 / 240$."
       },
       {
         "letter": "B",
@@ -9056,9 +9061,9 @@ window.STTN122_QUESTIONS = [
       },
       {
         "letter": "C",
-        "text": "$108^\\circ$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Reported the raw frequency $f = 108$ as degrees."
+        "text": "$162^\\circ$",
+        "isCorrect": true,
+        "distractorReason": "Correct! $\\theta_{\\text{Bus}} = \\frac{108}{240}\\times 360^\\circ = 0.45 \\times 360^\\circ = 162^\\circ$."
       },
       {
         "letter": "D",
@@ -9068,12 +9073,12 @@ window.STTN122_QUESTIONS = [
       },
       {
         "letter": "E",
-        "text": "$144^\\circ$",
+        "text": "$108^\\circ$",
         "isCorrect": false,
-        "distractorReason": "Trap: Arithmetic error in $108 / 240$."
+        "distractorReason": "Trap: Reported the raw frequency $f = 108$ as degrees."
       }
     ],
-    "correctLetter": "A",
+    "correctLetter": "C",
     "solutionSteps": [
       "Compute the relative frequency for Bus: $rf_{\\text{Bus}} = \\frac{108}{240} = 0.45$ ($45\\%$).",
       "Multiply by $360^\\circ$: $$\\theta_{\\text{Bus}} = 0.45 \\times 360^\\circ = 162^\\circ$$"
@@ -9084,398 +9089,407 @@ window.STTN122_QUESTIONS = [
     "id": "SYN-CH4-Q01",
     "sourcePaper": "STTN122 Exam Synthesis (Ch 4)",
     "year": 2026,
-    "questionNumber": "Ch4-Q1",
+    "questionNumber": "Q01",
     "chapter": 4,
-    "subtopic": "Grouped Median & Mode Interpolation",
-    "difficulty": "Medium",
-    "stem": "The waiting times (in minutes) of $n = 100$ bank customers are grouped as:<br>$[0, 5): 12,\\; [5, 10): 28,\\; [10, 15): 35,\\; [15, 20): 15,\\; [20, 25): 10$.<br>Calculate the grouped **Median ($M_e$)** and grouped **Mode ($M_o$)**.",
+    "subtopic": "Grouped Arithmetic Mean & Modal Class Midpoint",
+    "difficulty": "Easy",
+    "stem": "A survey records the monthly mobile data usage (in GB) of $200$ university students in the frequency table below:<br><table class='data-table'><thead><tr><th>Data Usage (GB)</th><th>Number of Students ($f$)</th></tr></thead><tbody><tr><td>$[10;\\; 20)$</td><td>$18$</td></tr><tr><td>$[20;\\; 30)$</td><td>$48$</td></tr><tr><td>$[30;\\; 40)$</td><td>$92$</td></tr><tr><td>$[40;\\; 50)$</td><td>$42$</td></tr></tbody></table>According to STTN122 grouped-data conventions, the arithmetic mean and the mode of the data are respectively:",
     "svgDiagram": null,
     "options": [
       {
         "letter": "A",
-        "text": "$M_e = 11.43\\text{ min}$ and $M_o = 11.30\\text{ min}$",
-        "isCorrect": true,
-        "distractorReason": "Correct! Median class is $[10, 15)$ ($F_2 = 40 < 50,\\; F_3 = 75 \\ge 50$): $M_e = 10 + \\frac{5}{35}(50 - 40) = 11.43$. Modal class is $[10, 15)$: $M_o = 10 + 5\\left(\\frac{35 - 28}{70 - 28 - 15}\\right) = 10 + 5\\left(\\frac{7}{27}\\right) = 11.30$."
+        "text": "$32.9$ and $30$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Uses the lower boundary ($30$) of the modal class $[30; 40)$ instead of its midpoint ($35$)."
       },
       {
         "letter": "B",
-        "text": "$M_e = 12.50\\text{ min}$ and $M_o = 12.50\\text{ min}$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Reported the midpoint $12.50$ of the class $[10, 15)$ instead of using the grouped interpolation formulas."
+        "text": "$32.9$ and $35$",
+        "isCorrect": true,
+        "distractorReason": "Correct! Using class midpoints $m_i = 15, 25, 35, 45$, $\\bar{x} = \\frac{18(15)+48(25)+92(35)+42(45)}{200} = \\frac{6580}{200} = 32.9$, and the modal class $[30; 40)$ (highest frequency $92$) has midpoint $35$."
       },
       {
         "letter": "C",
-        "text": "$M_e = 11.43\\text{ min}$ and $M_o = 13.70\\text{ min}$",
+        "text": "$30.0$ and $92$",
         "isCorrect": false,
-        "distractorReason": "Trap: Used $f_{mo} - f_{mo+1} = 35 - 15 = 20$ in the numerator of the mode formula instead of $f_{mo} - f_{mo-1} = 35 - 28 = 7$."
+        "distractorReason": "Trap: Combines the unweighted midpoint average ($30.0$) with the modal frequency ($92$)."
       },
       {
         "letter": "D",
-        "text": "$M_e = 9.64\\text{ min}$ and $M_o = 11.30\\text{ min}$",
+        "text": "$30.0$ and $35$",
         "isCorrect": false,
-        "distractorReason": "Trap: Subtracted $F_{me} = 75$ instead of $F_{me-1} = 40$ in the median formula."
+        "distractorReason": "Trap: Uses the unweighted mean of the four class midpoints ($\\frac{15+25+35+45}{4} = 30.0$) instead of weighting by frequencies $f_i$."
       },
       {
         "letter": "E",
-        "text": "$M_e = 10.29\\text{ min}$ and $M_o = 10.26\\text{ min}$",
+        "text": "$32.9$ and $92$",
         "isCorrect": false,
-        "distractorReason": "Trap: Forgot to multiply the interpolated fraction by the class width $c = 5$."
+        "distractorReason": "Trap: Confuses the modal class frequency ($f_{mo} = 92$) with the mode itself (the midpoint $35$ of the modal class)."
       }
     ],
-    "correctLetter": "A",
+    "correctLetter": "B",
     "solutionSteps": [
-      "Cumulative frequencies: $F_1 = 12,\\; F_2 = 40,\\; F_3 = 75,\\; F_4 = 90,\\; F_5 = 100$. Since $n/2 = 50$, the median class is $[10, 15)$ with $l_{me} = 10, c = 5, f_{me} = 35, F_{me-1} = 40$.",
-      "Compute $M_e$: $$M_e = 10 + \\frac{5}{35}(50 - 40) = 10 + \\frac{50}{35} = 11.43\\text{ min}$$",
-      "The modal class is $[10, 15)$ ($f_{mo} = 35,\\; f_{mo-1} = 28,\\; f_{mo+1} = 15$): $$M_o = 10 + 5\\left(\\frac{35 - 28}{2(35) - 28 - 15}\\right) = 10 + 5\\left(\\frac{7}{27}\\right) = 11.30\\text{ min}$$"
+      "Determine the class midpoints $m_i$: $15,\\; 25,\\; 35,\\; 45$, with total $n = 18 + 48 + 92 + 42 = 200$.",
+      "Calculate the grouped arithmetic mean: $$\\bar{x} = \\frac{1}{n}\\sum_{i=1}^k f_i m_i = \\frac{18(15) + 48(25) + 92(35) + 42(45)}{200} = \\frac{6\\,580}{200} = 32.9$$",
+      "Identify the modal class (highest frequency $f = 92$), which is $[30; 40)$. In STTN122 grouped tables, the mode is represented by the modal class midpoint: $m_{mo} = \\frac{30 + 40}{2} = 35$."
     ],
-    "keyFormula": "M_e = l_{me} + \\frac{c}{f_{me}}\\left(\\frac{n}{2} - F_{me-1}\\right), \\qquad M_o = l_{mo} + c\\left(\\frac{f_{mo}-f_{mo-1}}{2f_{mo}-f_{mo-1}-f_{mo+1}}\\right)"
+    "keyFormula": "\\bar{x} = \\frac{1}{n}\\sum_{i=1}^k f_i m_i, \\quad \\text{Mode (grouped)} = m_{\\text{modal class}}"
   },
   {
     "id": "SYN-CH6-Q01",
     "sourcePaper": "STTN122 Exam Synthesis (Ch 6)",
     "year": 2026,
-    "questionNumber": "Ch6-Q1",
+    "questionNumber": "Q01",
     "chapter": 6,
-    "subtopic": "Spearman's Rank Correlation Coefficient",
-    "difficulty": "Medium",
-    "stem": "Two judges rank $n = 6$ wine vintages. The differences $d_i$ between the two judges' ranks for the six wines are: $d = [+1,\\; -2,\\; 0,\\; +1,\\; -1,\\; +1]$. Calculate Spearman's rank correlation coefficient $r_s$.",
+    "subtopic": "Multiple Regression Output: Adjusted R² & Variable Contributions",
+    "difficulty": "Hard",
+    "stem": "A university advisor models final exam score ($y$) using three predictors: weekly study hours ($x_1$), lecture absences ($x_2$), and prior GPA ($x_3$), based on $n = 30$ students:<br><pre style='background:#f8fafc; padding:10px; border-radius:6px; font-family:monospace; color:#0f172a; border:1px solid #cbd5e1; overflow-x:auto;'>Multiple Regression Output:  y = β₀ + β₁x₁ + β₂x₂ + β₃x₃ + ε\nNumber of Observations:  30\nR² = 0.7400        Adj R² = ????\n\nContribution of the variables to R² (R² = 0.7400):\nPredictor     R²ᵢ        R² - R²ᵢ      f²\nx₁           0.6150       0.1250     0.4808\nx₂           0.7270       0.0130     0.0500\nx₃           0.4800       0.2600     1.0000</pre>Consider the following statements:<br>i. The adjusted coefficient of determination is $R_a^2 = 0.7100$.<br>ii. If lecture absences ($x_2$) is removed from the model, $R^2$ drops to $0.7270$.<br>iii. Weekly study hours ($x_1$) makes the smallest contribution to $R^2$.<br>iv. Together, the three predictors explain $74.00\\%$ of the variation in final exam scores.<br><br>Which of the statement(s) above is/are <strong>correct</strong>?",
     "svgDiagram": null,
     "options": [
       {
         "letter": "A",
-        "text": "$r_s = +0.7714$",
-        "isCorrect": true,
-        "distractorReason": "Correct! $\\sum d_i^2 = 1^2 + (-2)^2 + 0^2 + 1^2 + (-1)^2 + 1^2 = 8$, so $r_s = 1 - \\frac{6(8)}{6(6^2 - 1)} = 1 - \\frac{48}{210} = 0.7714$."
+        "text": "i and iii",
+        "isCorrect": false,
+        "distractorReason": "Trap: Includes false statement iii and omits valid statements ii and iv."
       },
       {
         "letter": "B",
-        "text": "$r_s = +0.2286$",
+        "text": "i and ii",
         "isCorrect": false,
-        "distractorReason": "Trap: Computed $\\frac{6\\sum d_i^2}{n(n^2-1)} = 0.2286$ and forgot to subtract it from $1$!"
+        "distractorReason": "Trap: Omits statement iv, which correctly interprets $R^2 = 0.7400$ as $74.00\\%$ of variation in $y$ explained."
       },
       {
         "letter": "C",
-        "text": "$r_s = +1.0000$",
+        "text": "iii and iv",
         "isCorrect": false,
-        "distractorReason": "Trap: Used $\\sum d_i = 0$ instead of $\\sum d_i^2 = 8$ in the numerator ($\\sum d_i$ is always $0$!)."
+        "distractorReason": "Trap: Misinterprets $R_i^2$ vs $R^2 - R_i^2$ (confusing $x_1$ with the smallest contribution) and misses i and ii."
       },
       {
         "letter": "D",
-        "text": "$r_s = +0.8667$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Used $n^2 = 36$ in the denominator instead of $n(n^2 - 1) = 6(35) = 210$."
+        "text": "i, ii and iv",
+        "isCorrect": true,
+        "distractorReason": "Correct! $R_a^2 = 1 - \\frac{30-1}{30-3-1}(1 - 0.7400) = 0.7100$ (i true); $R_2^2 = 0.7270$ is the model $R^2$ without $x_2$ (ii true); $R^2 = 0.7400$ means $74.00\\%$ of variation is explained (iv true). Statement iii is false because $x_2$ ($0.0130$) has a smaller contribution than $x_1$ ($0.1250$)."
       },
       {
         "letter": "E",
-        "text": "$r_s = -0.7714$",
+        "text": "ii, iii and iv",
         "isCorrect": false,
-        "distractorReason": "Trap: Reversed the subtraction order $\\frac{6\\sum d_i^2}{n(n^2-1)} - 1$."
+        "distractorReason": "Trap: Statement iii is false — $x_2$ makes the smallest unique contribution ($R^2 - R_2^2 = 0.0130$), not $x_1$ ($0.1250$)."
       }
     ],
-    "correctLetter": "A",
+    "correctLetter": "D",
     "solutionSteps": [
-      "Square each rank difference and sum: $\\sum_{i=1}^6 d_i^2 = 1 + 4 + 0 + 1 + 1 + 1 = 8$.",
-      "Substitute $n = 6$ and $\\sum d_i^2 = 8$ into Spearman's formula: $$r_s = 1 - \\frac{6\\sum d_i^2}{n(n^2 - 1)} = 1 - \\frac{6(8)}{6(35)} = 1 - \\frac{8}{35} = 0.7714$$"
+      "Statement i: With $n = 30$, $k = 3$, and $R^2 = 0.7400$: $$R_a^2 = 1 - \\frac{n - 1}{n - k - 1}(1 - R^2) = 1 - \\frac{29}{26}(0.2600) = 1 - 0.2900 = 0.7100$$ True.",
+      "Statement ii: In the contribution table, $R_i^2$ denotes the $R^2$ of the reduced model when predictor $x_i$ is omitted; thus removing $x_2$ yields $R_2^2 = 0.7270$. True.",
+      "Statement iii: The contribution of each variable to $R^2$ is $R^2 - R_i^2$. Here $x_2$ contributes only $0.0130$, which is smaller than $x_1$'s $0.1250$ and $x_3$'s $0.2600$. False.",
+      "Statement iv: $R^2 = 0.7400$ means $74.00\\%$ of the total variation in $y$ is explained by the model. True.",
+      "Hence statements i, ii and iv are correct."
     ],
-    "keyFormula": "r_s = 1 - \\frac{6\\sum_{i=1}^{n} d_i^2}{n(n^2 - 1)}"
+    "keyFormula": "R_a^2 = 1 - \\frac{n-1}{n-k-1}(1 - R^2)"
   },
   {
     "id": "SYN-CH6-Q02",
     "sourcePaper": "STTN122 Exam Synthesis (Ch 6)",
     "year": 2026,
-    "questionNumber": "Ch6-Q2",
+    "questionNumber": "Q02",
     "chapter": 6,
-    "subtopic": "Correlation Hypothesis Test (H₀: ρ = 0)",
+    "subtopic": "Multiple Regression Coefficient Interpretation (Ceteris Paribus)",
     "difficulty": "Medium",
-    "stem": "A random sample of $n = 18$ paired observations yields a sample Pearson correlation coefficient of $r = 0.60$. Calculate the test statistic $t$ to test $H_0: \\rho = 0$ vs. $H_1: \\rho \\neq 0$, and state the degrees of freedom $\\nu$.",
+    "stem": "Using a multiple regression model $y = \\beta_0 + \\beta_1 x_1 + \\beta_2 x_2 + \\beta_3 x_3 + \\varepsilon$ predicting exam score ($y$) from weekly study hours ($x_1$), lecture absences ($x_2$), and prior GPA ($x_3$), the regression coefficients table gives for $x_2$ (Absences):<br><table class='data-table'><thead><tr><th>Variable</th><th>$\\beta$ Estimate</th><th>SE of $\\beta$</th><th>$b$ Estimate</th><th>SE of $b$</th><th>$t$</th><th>$\\text{Prob} > |t|$</th></tr></thead><tbody><tr><td>$x_2$ (Absences)</td><td>$-0.312$</td><td>$0.145$</td><td>$-2.840$</td><td>$1.318$</td><td>$-2.155$</td><td>$0.041^*$</td></tr></tbody></table>What is the appropriate interpretation of the estimated regression coefficient of lecture absences ($x_2$)?",
     "svgDiagram": null,
     "options": [
       {
         "letter": "A",
-        "text": "$t = 3.000$ with $\\nu = 16$",
+        "text": "For each additional absence, exam score decreases on average by $2.840$ points, holding study hours and prior GPA constant.",
         "isCorrect": true,
-        "distractorReason": "Correct! $t = 0.60\\sqrt{\\frac{18 - 2}{1 - 0.60^2}} = 0.60\\sqrt{\\frac{16}{0.64}} = 0.60(5.0) = 3.000$ with $\\nu = n - 2 = 16$."
+        "distractorReason": "Correct! The unstandardised partial slope $b_2 = -2.840$ measures the average change in $y$ per one-unit increase in $x_2$, ceteris paribus (keeping $x_1$ and $x_3$ fixed)."
       },
       {
         "letter": "B",
-        "text": "$t = 3.092$ with $\\nu = 17$",
+        "text": "For each additional absence, exam score increases on average by $2.840$ points, holding study hours and prior GPA constant.",
         "isCorrect": false,
-        "distractorReason": "Trap: Used $\\nu = n - 1 = 17$ instead of $\\nu = n - 2 = 16$."
+        "distractorReason": "Trap: Reversed the negative sign of $b_2 = -2.840$ (claimed an increase instead of a decrease)."
       },
       {
         "letter": "C",
-        "text": "$t = 3.750$ with $\\nu = 16$",
+        "text": "For each additional absence, exam score decreases on average by $2.840$ points, even if study hours and prior GPA also change.",
         "isCorrect": false,
-        "distractorReason": "Trap: Forgot to take the square root of $1 - r^2 = 0.64$ in the denominator ($0.60 \\times 4 / 0.64 = 3.750$)."
+        "distractorReason": "Trap: Omitted the essential ceteris paribus condition (partial slopes hold all other predictors constant)."
       },
       {
         "letter": "D",
-        "text": "$t = 1.800$ with $\\nu = 16$",
+        "text": "For each additional absence, exam score decreases on average by $0.312$ points, holding study hours and prior GPA constant.",
         "isCorrect": false,
-        "distractorReason": "Trap: Used $1 - r = 0.40$ instead of $1 - r^2 = 0.64$."
+        "distractorReason": "Trap: Used the standardised $\\beta$ coefficient ($-0.312$) instead of the unstandardised $b$ parameter estimate ($-2.840$)."
       },
       {
         "letter": "E",
-        "text": "$t = 2.400$ with $\\nu = 16$",
+        "text": "For each additional absence, exam score decreases on average by $1.318$ points, holding study hours and prior GPA constant.",
         "isCorrect": false,
-        "distractorReason": "Trap: Forgot to divide by $\\sqrt{1 - r^2} = 0.80$ ($0.60 \\times 4 = 2.400$)."
+        "distractorReason": "Trap: Used the standard error of $b_2$ ($1.318$) instead of the slope estimate $b_2 = -2.840$."
       }
     ],
     "correctLetter": "A",
     "solutionSteps": [
-      "Identify degrees of freedom: $\\nu = n - 2 = 18 - 2 = 16$.",
-      "Compute the $t$-statistic: $$t = r\\sqrt{\\frac{n - 2}{1 - r^2}} = 0.60\\sqrt{\\frac{16}{1 - 0.36}} = 0.60\\sqrt{\\frac{16}{0.64}} = 0.60 \\times 5.0 = 3.000$$"
+      "Read the unstandardised parameter estimate ($b$ column, NOT the standardised $\\beta$ column and NOT the Standard Error): $b_2 = -2.840$.",
+      "Because $b_2 < 0$, each $1$-unit increase in $x_2$ (one additional lecture absence) is associated with an average *decrease* of $2.840$ points in $y$.",
+      "In multiple regression, every partial slope $b_j$ must be interpreted *ceteris paribus*—holding all other predictors ($x_1$ and $x_3$) constant."
     ],
-    "keyFormula": "t = r\\sqrt{\\frac{n - 2}{1 - r^2}} \\sim t_{n-2}"
+    "keyFormula": "\\hat{y} = b_0 + b_1 x_1 + b_2 x_2 + b_3 x_3 \\;\\;\\text{(interpret } b_j \\text{ holding other } x_k \\text{ constant)}"
   },
   {
     "id": "SYN-CH7-Q01",
     "sourcePaper": "STTN122 Exam Synthesis (Ch 7)",
     "year": 2026,
-    "questionNumber": "Ch7-Q1",
+    "questionNumber": "Q01",
     "chapter": 7,
-    "subtopic": "Deseasonalizing Quarterly Data & Forecasting",
+    "subtopic": "Zero-Sum Coded Least-Squares Trend Line & Forecasting",
     "difficulty": "Medium",
-    "stem": "A retail store's quarterly Seasonal Indices are $SI_1 = 80,\\; SI_2 = 95,\\; SI_3 = 105,\\; SI_4 = 120$. In Quarter 4 of 2025, actual observed sales were $Y = \\text{R}360\\,000$. What were the **deseasonalized sales** for Quarter 4 of 2025?",
+    "stem": "An energy company records annual electricity demand (in GWh) over five consecutive years:<br><table class='data-table'><thead><tr><th>Year</th><td>$2019$</td><td>$2020$</td><td>$2021$</td><td>$2022$</td><td>$2023$</td></tr></thead><tbody><tr><th>Demand ($y$)</th><td>$420$</td><td>$465$</td><td>$510$</td><td>$540$</td><td>$595$</td></tr></tbody></table>Estimate the demand for <strong>$2027$</strong> using the least-squares long-term trend line with <strong>$2021$ as the year of origin</strong>.",
     "svgDiagram": null,
     "options": [
       {
         "letter": "A",
-        "text": "$\\text{R}300\\,000$",
-        "isCorrect": true,
-        "distractorReason": "Correct! $\\text{Deseasonalized Sales} = \\frac{Y_t}{SI_4}\\times 100 = \\frac{360\\,000}{120}\\times 100 = \\text{R}300\\,000$."
+        "text": "$846.0\\text{ GWh}$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Used $b = \\frac{425}{5} = 85$? No, $506 + 85(4) = 846$ (divided $\\sum xy$ by $n=5$ instead of $\\sum x^2 = 10$ and used $x=4$)."
       },
       {
         "letter": "B",
-        "text": "$\\text{R}432\\,000$",
+        "text": "$718.5\\text{ GWh}$",
         "isCorrect": false,
-        "distractorReason": "Trap: Multiplied $360\\,000 \\times 1.20 = 432\\,000$ instead of dividing by $1.20$!"
+        "distractorReason": "Trap: Used $x = 5$ (counted $5$ periods from $2022$) instead of $x = 6$."
       },
       {
         "letter": "C",
-        "text": "$\\text{R}450\\,000$",
+        "text": "$591.0\\text{ GWh}$",
         "isCorrect": false,
-        "distractorReason": "Trap: Divided by $SI_1 = 80$ instead of $SI_4 = 120$."
+        "distractorReason": "Trap: Divided $\\sum xy = 425$ by $n = 5$ ($b = 85$) or miscomputed $\\sum x^2$ and evaluated at $x = 1$."
       },
       {
         "letter": "D",
-        "text": "$\\text{R}342\\,857$",
+        "text": "$676.0\\text{ GWh}$",
         "isCorrect": false,
-        "distractorReason": "Trap: Divided by $SI_3 = 105$ instead of $SI_4 = 120$."
+        "distractorReason": "Trap: Substituted $x = 4$ (years after $2023$) instead of $x = 2027 - 2021 = 6$."
       },
       {
         "letter": "E",
-        "text": "$\\text{R}240\\,000$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Subtracted $120\\,000$ instead of dividing by $SI_4 / 100 = 1.20$."
+        "text": "$761.0\\text{ GWh}$",
+        "isCorrect": true,
+        "distractorReason": "Correct! With $2021$ as origin ($x = -2, -1, 0, 1, 2$), $a = \\bar{y} = 506.0$ and $b = \\frac{425}{10} = 42.5$. At $2027$ ($x = 6$), $\\hat{y} = 506.0 + 42.5(6) = 761.0\\text{ GWh}$."
       }
     ],
-    "correctLetter": "A",
+    "correctLetter": "E",
     "solutionSteps": [
-      "Recall the deseasonalization formula under the multiplicative model: $$Y_t^{\\text{deseas}} = \\frac{Y_t}{SI_t}\\times 100$$",
-      "Substitute $Y = 360\\,000$ and $SI_4 = 120$: $$Y_{\\text{Q4}}^{\\text{deseas}} = \\frac{360\\,000}{120}\\times 100 = \\text{R}300\\,000$$"
+      "Code time with $2021$ as origin ($x = \\text{Year} - 2021$), giving $x = -2, -1, 0, 1, 2$ so that $\\sum x = 0$.",
+      "Since $\\sum x = 0$, $a = \\bar{y} = \\frac{420 + 465 + 510 + 540 + 595}{5} = \\frac{2\\,530}{5} = 506.0$.",
+      "Compute $\\sum xy = (-2)(420) + (-1)(465) + 0(510) + 1(540) + 2(595) = 425$ and $\\sum x^2 = 4 + 1 + 0 + 1 + 4 = 10$.",
+      "Slope: $b = \\frac{\\sum xy}{\\sum x^2} = \\frac{425}{10} = 42.5$, giving trend line $\\hat{y} = 506.0 + 42.5x$.",
+      "For $2027$, $x = 2027 - 2021 = 6$: $$\\hat{y}_{2027} = 506.0 + 42.5(6) = 761.0\\text{ GWh}$$"
     ],
-    "keyFormula": "Y_t^{\\text{deseas}} = \\frac{Y_t}{SI_t} \\times 100"
+    "keyFormula": "\\sum x = 0 \\implies a = \\bar{y}, \\quad b = \\frac{\\sum xy}{\\sum x^2}, \\quad \\hat{y} = a + bx"
   },
   {
     "id": "SYN-CH8-Q01",
     "sourcePaper": "STTN122 Exam Synthesis (Ch 8)",
     "year": 2026,
-    "questionNumber": "Ch8-Q1",
+    "questionNumber": "Q01",
     "chapter": 8,
-    "subtopic": "Bayes' Theorem",
+    "subtopic": "Continuous Random Variables & Probability Density Functions",
     "difficulty": "Medium",
-    "stem": "Three suppliers ($S_1, S_2, S_3$) provide $50\\%,\\; 30\\%,$ and $20\\%$ of microchips to a manufacturer. The defective rates for the three suppliers are $2\\%,\\; 4\\%,$ and $5\\%$, respectively. If a randomly selected microchip is found to be **defective ($D$)**, what is the probability that it came from Supplier $S_1$?",
+    "stem": "Let $X$ be a continuous random variable with probability density function $f(x)$. Consider the following statements:<br>i. $P(X = c) = 0$ for every specific real number $c$.<br>ii. $P(a \\le X \\le b) = P(a < X < b)$ for any $a < b$.<br>iii. $P(a \\le X \\le b) = f(b) - f(a)$ for any $a < b$.<br>iv. The height $f(x)$ at a specific point $x$ equals $P(X = x)$.<br><br>Which of the statement(s) above is/are <strong>incorrect</strong>?",
     "svgDiagram": null,
     "options": [
       {
         "letter": "A",
-        "text": "$0.3125$",
-        "isCorrect": true,
-        "distractorReason": "Correct! $P(D) = (0.50)(0.02) + (0.30)(0.04) + (0.20)(0.05) = 0.010 + 0.012 + 0.010 = 0.032$. By Bayes' Theorem, $P(S_1 \\mid D) = \\frac{0.010}{0.032} = 0.3125$."
+        "text": "Only iii",
+        "isCorrect": false,
+        "distractorReason": "Trap: Statement iv is also incorrect because $f(x)$ is a probability *density*, whereas $P(X = x) = 0$."
       },
       {
         "letter": "B",
-        "text": "$0.0100$",
+        "text": "Only iv",
         "isCorrect": false,
-        "distractorReason": "Trap: Computed only the joint probability $P(S_1 \\cap D) = (0.50)(0.02) = 0.0100$ without dividing by $P(D) = 0.032$."
+        "distractorReason": "Trap: Statement iii is also incorrect because $f(b) - f(a)$ confuses the density $f(x)$ with the cumulative distribution function $F(x)$."
       },
       {
         "letter": "C",
-        "text": "$0.0320$",
+        "text": "ii and iii",
         "isCorrect": false,
-        "distractorReason": "Trap: Computed the total probability of a defective chip $P(D) = 0.0320$ and stopped."
+        "distractorReason": "Trap: Statement ii is true ($P(X=a)=P(X=b)=0$), while iv is incorrect."
       },
       {
         "letter": "D",
-        "text": "$0.3750$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Computed $P(S_2 \\mid D) = \\frac{0.012}{0.032} = 0.3750$ instead of $P(S_1 \\mid D)$."
+        "text": "iii and iv",
+        "isCorrect": true,
+        "distractorReason": "Correct! For a continuous PDF $f(x)$, $P(a \\le X \\le b)$ is the *area* $\\int_a^b f(x)\\,dx = F(b) - F(a)$, NOT $f(b) - f(a)$ (iii is false), and $f(x)$ is density height, NOT $P(X=x)=0$ (iv is false)."
       },
       {
         "letter": "E",
-        "text": "$0.1818$",
+        "text": "i and ii",
         "isCorrect": false,
-        "distractorReason": "Trap: Ignored the prior supply proportions ($50\\%, 30\\%, 20\\%$) and computed $\\frac{0.02}{0.02+0.04+0.05} = 0.1818$."
+        "distractorReason": "Trap: Both i and ii are true properties of continuous random variables; you were asked for the *incorrect* statements."
       }
     ],
-    "correctLetter": "A",
+    "correctLetter": "D",
     "solutionSteps": [
-      "Compute the joint probabilities $P(S_j)P(D \\mid S_j)$: $S_1: (0.50)(0.02) = 0.010$; $S_2: (0.30)(0.04) = 0.012$; $S_3: (0.20)(0.05) = 0.010$.",
-      "Sum to get total defective probability: $P(D) = 0.010 + 0.012 + 0.010 = 0.032$.",
-      "Apply Bayes' Theorem: $$P(S_1 \\mid D) = \\frac{0.010}{0.032} = 0.3125$$"
+      "Statement i: For any continuous random variable, the probability at a single exact point (zero width) is $0$. Correct.",
+      "Statement ii: Because $P(X = a) = P(X = b) = 0$, including or excluding the endpoints does not change the interval probability. Correct.",
+      "Statement iii: Probability over $[a, b]$ is the area under the curve $f(x)$, which equals $F(b) - F(a)$ (using the CDF $F$), NOT $f(b) - f(a)$. Incorrect.",
+      "Statement iv: $f(x)$ is the density height (which can even exceed $1$), not the point probability $P(X = x) = 0$. Incorrect.",
+      "Therefore, statements iii and iv are incorrect."
     ],
-    "keyFormula": "P(S_1 \\mid D) = \\frac{P(S_1)P(D \\mid S_1)}{\\sum_{j=1}^{3} P(S_j)P(D \\mid S_j)}"
+    "keyFormula": "P(X = x) = 0, \\quad P(a \\le X \\le b) = P(a < X < b) = \\text{Area under } f(x)"
   },
   {
     "id": "SYN-CH8-Q02",
     "sourcePaper": "STTN122 Exam Synthesis (Ch 8)",
     "year": 2026,
-    "questionNumber": "Ch8-Q2",
+    "questionNumber": "Q02",
     "chapter": 8,
-    "subtopic": "Binomial Probability Distribution",
-    "difficulty": "Medium",
-    "stem": "Suppose $20\\%$ of insurance claims are flagged for audit ($p = 0.20$). In an independent random sample of $n = 5$ claims, what is the probability that **at least $1$** claim is flagged for audit?",
-    "svgDiagram": null,
+    "subtopic": "Reading Probabilities from a Relative Frequency Histogram",
+    "difficulty": "Easy",
+    "stem": "A continuous random variable $X$ represents the daily commute time (in minutes) of $200$ employees, summarised in the relative frequency histogram below. What is the probability that a randomly selected employee has a commute time of <strong>at least $10$ minutes but less than $30$ minutes</strong>?",
+    "svgDiagram": "<svg class=\"scalable-graph-svg\" width=\"100%\" viewBox=\"0 0 720 420\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%; height:auto; display:block; margin:0 auto; font-family:Inter,system-ui,sans-serif; background:#ffffff; border:1.5px solid #94a3b8; border-radius:10px;\">\n  <text x=\"380\" y=\"30\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#0f172a\">Relative Frequency Histogram of Commute Times</text>\n  <text x=\"380\" y=\"50\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"#475569\">Sample of n = 200 commuters (minor gridlines: 0.01)</text>\n  <g stroke=\"#e2e8f0\" stroke-width=\"0.85\">\n    <line x1=\"95.0\" y1=\"343.1\" x2=\"665.0\" y2=\"343.1\"/>\n    <line x1=\"95.0\" y1=\"336.2\" x2=\"665.0\" y2=\"336.2\"/>\n    <line x1=\"95.0\" y1=\"329.4\" x2=\"665.0\" y2=\"329.4\"/>\n    <line x1=\"95.0\" y1=\"322.5\" x2=\"665.0\" y2=\"322.5\"/>\n    <line x1=\"95.0\" y1=\"315.6\" x2=\"665.0\" y2=\"315.6\"/>\n    <line x1=\"95.0\" y1=\"308.8\" x2=\"665.0\" y2=\"308.8\"/>\n    <line x1=\"95.0\" y1=\"301.9\" x2=\"665.0\" y2=\"301.9\"/>\n    <line x1=\"95.0\" y1=\"295.0\" x2=\"665.0\" y2=\"295.0\"/>\n    <line x1=\"95.0\" y1=\"288.1\" x2=\"665.0\" y2=\"288.1\"/>\n    <line x1=\"95.0\" y1=\"281.2\" x2=\"665.0\" y2=\"281.2\"/>\n    <line x1=\"95.0\" y1=\"274.4\" x2=\"665.0\" y2=\"274.4\"/>\n    <line x1=\"95.0\" y1=\"267.5\" x2=\"665.0\" y2=\"267.5\"/>\n    <line x1=\"95.0\" y1=\"260.6\" x2=\"665.0\" y2=\"260.6\"/>\n    <line x1=\"95.0\" y1=\"253.8\" x2=\"665.0\" y2=\"253.8\"/>\n    <line x1=\"95.0\" y1=\"246.9\" x2=\"665.0\" y2=\"246.9\"/>\n    <line x1=\"95.0\" y1=\"240.0\" x2=\"665.0\" y2=\"240.0\"/>\n    <line x1=\"95.0\" y1=\"233.1\" x2=\"665.0\" y2=\"233.1\"/>\n    <line x1=\"95.0\" y1=\"226.2\" x2=\"665.0\" y2=\"226.2\"/>\n    <line x1=\"95.0\" y1=\"219.4\" x2=\"665.0\" y2=\"219.4\"/>\n    <line x1=\"95.0\" y1=\"212.5\" x2=\"665.0\" y2=\"212.5\"/>\n    <line x1=\"95.0\" y1=\"205.6\" x2=\"665.0\" y2=\"205.6\"/>\n    <line x1=\"95.0\" y1=\"198.7\" x2=\"665.0\" y2=\"198.7\"/>\n    <line x1=\"95.0\" y1=\"191.9\" x2=\"665.0\" y2=\"191.9\"/>\n    <line x1=\"95.0\" y1=\"185.0\" x2=\"665.0\" y2=\"185.0\"/>\n    <line x1=\"95.0\" y1=\"178.1\" x2=\"665.0\" y2=\"178.1\"/>\n    <line x1=\"95.0\" y1=\"171.2\" x2=\"665.0\" y2=\"171.2\"/>\n    <line x1=\"95.0\" y1=\"164.4\" x2=\"665.0\" y2=\"164.4\"/>\n    <line x1=\"95.0\" y1=\"157.5\" x2=\"665.0\" y2=\"157.5\"/>\n    <line x1=\"95.0\" y1=\"150.6\" x2=\"665.0\" y2=\"150.6\"/>\n    <line x1=\"95.0\" y1=\"143.7\" x2=\"665.0\" y2=\"143.7\"/>\n    <line x1=\"95.0\" y1=\"136.9\" x2=\"665.0\" y2=\"136.9\"/>\n    <line x1=\"95.0\" y1=\"130.0\" x2=\"665.0\" y2=\"130.0\"/>\n    <line x1=\"95.0\" y1=\"123.1\" x2=\"665.0\" y2=\"123.1\"/>\n    <line x1=\"95.0\" y1=\"116.2\" x2=\"665.0\" y2=\"116.2\"/>\n    <line x1=\"95.0\" y1=\"109.4\" x2=\"665.0\" y2=\"109.4\"/>\n    <line x1=\"95.0\" y1=\"102.5\" x2=\"665.0\" y2=\"102.5\"/>\n    <line x1=\"95.0\" y1=\"95.6\" x2=\"665.0\" y2=\"95.6\"/>\n    <line x1=\"95.0\" y1=\"88.7\" x2=\"665.0\" y2=\"88.7\"/>\n    <line x1=\"95.0\" y1=\"81.9\" x2=\"665.0\" y2=\"81.9\"/>\n    <line x1=\"95.0\" y1=\"75.0\" x2=\"665.0\" y2=\"75.0\"/>\n  </g>\n  <g stroke=\"#cbd5e1\" stroke-width=\"1.2\">\n    <line x1=\"95.0\" y1=\"315.6\" x2=\"665.0\" y2=\"315.6\"/>\n    <line x1=\"95.0\" y1=\"281.2\" x2=\"665.0\" y2=\"281.2\"/>\n    <line x1=\"95.0\" y1=\"246.9\" x2=\"665.0\" y2=\"246.9\"/>\n    <line x1=\"95.0\" y1=\"212.5\" x2=\"665.0\" y2=\"212.5\"/>\n    <line x1=\"95.0\" y1=\"178.1\" x2=\"665.0\" y2=\"178.1\"/>\n    <line x1=\"95.0\" y1=\"143.8\" x2=\"665.0\" y2=\"143.8\"/>\n    <line x1=\"95.0\" y1=\"109.4\" x2=\"665.0\" y2=\"109.4\"/>\n    <line x1=\"95.0\" y1=\"75.0\" x2=\"665.0\" y2=\"75.0\"/>\n  </g>\n  <rect x=\"95.0\" y=\"253.8\" width=\"142.5\" height=\"96.2\" fill=\"rgba(59,130,246,0.22)\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <rect x=\"237.5\" y=\"136.9\" width=\"142.5\" height=\"213.1\" fill=\"rgba(59,130,246,0.22)\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <rect x=\"380.0\" y=\"95.6\" width=\"142.5\" height=\"254.4\" fill=\"rgba(59,130,246,0.22)\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <rect x=\"522.5\" y=\"226.2\" width=\"142.5\" height=\"123.8\" fill=\"rgba(59,130,246,0.22)\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <line x1=\"95.0\" y1=\"350.0\" x2=\"665.0\" y2=\"350.0\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <line x1=\"95.0\" y1=\"75.0\" x2=\"95.0\" y2=\"350.0\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <text x=\"95.0\" y=\"372.0\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">0</text>\n  <text x=\"237.5\" y=\"372.0\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">10</text>\n  <text x=\"380.0\" y=\"372.0\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">20</text>\n  <text x=\"522.5\" y=\"372.0\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">30</text>\n  <text x=\"665.0\" y=\"372.0\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">40</text>\n  <text x=\"85.0\" y=\"354.0\" text-anchor=\"end\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">0.00</text>\n  <text x=\"85.0\" y=\"319.6\" text-anchor=\"end\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">0.05</text>\n  <text x=\"85.0\" y=\"285.2\" text-anchor=\"end\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">0.10</text>\n  <text x=\"85.0\" y=\"250.9\" text-anchor=\"end\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">0.15</text>\n  <text x=\"85.0\" y=\"216.5\" text-anchor=\"end\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">0.20</text>\n  <text x=\"85.0\" y=\"182.1\" text-anchor=\"end\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">0.25</text>\n  <text x=\"85.0\" y=\"147.8\" text-anchor=\"end\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">0.30</text>\n  <text x=\"85.0\" y=\"113.4\" text-anchor=\"end\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">0.35</text>\n  <text x=\"85.0\" y=\"79.0\" text-anchor=\"end\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">0.40</text>\n  <text x=\"380.0\" y=\"396\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#0f172a\">Daily commute time (minutes)</text>\n  <text x=\"28\" y=\"212.5\" text-anchor=\"middle\" transform=\"rotate(-90 28 212.5)\" font-size=\"14\" font-weight=\"800\" fill=\"#0f172a\">Relative frequency</text>\n</svg>",
     "options": [
       {
         "letter": "A",
-        "text": "$0.6723$",
-        "isCorrect": true,
-        "distractorReason": "Correct! $P(X \\ge 1) = 1 - P(X = 0) = 1 - \\binom{5}{0}(0.20)^0(0.80)^5 = 1 - 0.32768 = 0.67232 \\approx 0.6723$."
+        "text": "$0.45$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Added the first two bars $[0; 10)$ and $[10; 20)$ ($0.14 + 0.31 = 0.45$, which is $P(X < 20)$)."
       },
       {
         "letter": "B",
-        "text": "$0.4096$",
+        "text": "$0.55$",
         "isCorrect": false,
-        "distractorReason": "Trap: Computed $P(X = 1) = 5(0.20)(0.80)^4 = 0.4096$ ('exactly 1') instead of $P(X \\ge 1)$ ('at least 1')."
+        "distractorReason": "Trap: Added the last two bars $[20; 30)$ and $[30; 40)$ ($0.37 + 0.18 = 0.55$, which is $P(X \\ge 20)$)."
       },
       {
         "letter": "C",
-        "text": "$0.3277$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Computed $P(X = 0) = (0.80)^5 = 0.3277$ and forgot to subtract from $1$."
+        "text": "$0.68$",
+        "isCorrect": true,
+        "distractorReason": "Correct! From the histogram, $P(10 \\le X < 20) = 0.31$ and $P(20 \\le X < 30) = 0.37$, so $P(10 \\le X < 30) = 0.31 + 0.37 = 0.68$."
       },
       {
         "letter": "D",
-        "text": "$0.2627$",
+        "text": "$0.32$",
         "isCorrect": false,
-        "distractorReason": "Trap: Computed $P(X \\ge 2) = 1 - P(0) - P(1) = 0.2627$ ('more than 1') instead of 'at least 1'."
+        "distractorReason": "Trap: Reported the complement $1 - 0.68 = 0.32$ instead of $P(10 \\le X < 30)$."
       },
       {
         "letter": "E",
-        "text": "$0.9997$",
+        "text": "$0.82$",
         "isCorrect": false,
-        "distractorReason": "Trap: Computed $1 - (0.20)^5 = 0.99968$ by swapping $p = 0.20$ and $1 - p = 0.80$."
+        "distractorReason": "Trap: Computed $1 - 0.18 = 0.82$ ($P(X < 30)$), forgetting to exclude $[0; 10)$."
       }
     ],
-    "correctLetter": "A",
+    "correctLetter": "C",
     "solutionSteps": [
-      "Let $X \\sim B(n = 5, p = 0.20)$ be the number of flagged claims.",
-      "Use the complement rule for 'at least 1' ($X \\ge 1$): $$P(X \\ge 1) = 1 - P(X = 0) = 1 - \\binom{5}{0}(0.20)^0(0.80)^5 = 1 - 0.32768 = 0.6723$$"
+      "Read the relative frequencies (bar heights) for each interval: $[0; 10) = 0.14$, $[10; 20) = 0.31$, $[20; 30) = 0.37$, $[30; 40) = 0.18$ (check: $0.14 + 0.31 + 0.37 + 0.18 = 1.00$).",
+      "Sum the bars covering $[10; 30)$: $$P(10 \\le X < 30) = 0.31 + 0.37 = 0.68$$"
     ],
-    "keyFormula": "P(X \\ge 1) = 1 - P(X = 0) = 1 - (1 - p)^n"
+    "keyFormula": "P(a \\le X < b) = \\sum_{\\text{bins in } [a, b)} \\text{Relative Frequency}"
   },
   {
     "id": "SYN-CH9-Q01",
     "sourcePaper": "STTN122 Exam Synthesis (Ch 9)",
     "year": 2026,
-    "questionNumber": "Ch9-Q1",
+    "questionNumber": "Q01",
     "chapter": 9,
-    "subtopic": "Confidence Interval for μ (σ Unknown — t-Distribution)",
+    "subtopic": "Reverse-Solving Sample Standard Deviation from a Confidence Interval",
     "difficulty": "Medium",
-    "stem": "A random sample of $n = 25$ batteries from a normal population yields a sample mean lifetime of $\\bar{x} = 48.0\\text{ hours}$ and a sample standard deviation of $s = 6.0\\text{ hours}$. Construct a **$95\\%$ confidence interval** for the population mean $\\mu$.",
+    "stem": "A $95\\%$ confidence interval for the population mean $\\mu$, based on a random sample of $n = 100$ observations, is $[61.08;\\; 68.92]$. Calculate the sample standard deviation $s$.",
     "svgDiagram": null,
     "options": [
       {
         "letter": "A",
-        "text": "$[45.52;\\; 50.48]$",
-        "isCorrect": true,
-        "distractorReason": "Correct! Since $\\sigma$ is unknown, use $t_{0.025, 24} = 2.064$. Margin of error $E = 2.064\\left(\\frac{6.0}{\\sqrt{25}}\\right) = 2.064(1.2) = 2.4768 \\implies [45.52;\\; 50.48]$."
+        "text": "$23.90$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Used the $90\\%$ critical value $Z = 1.64$ instead of $Z = 1.96$ for a $95\\%$ interval."
       },
       {
         "letter": "B",
-        "text": "$[45.65;\\; 50.35]$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Used the Standard Normal critical value $z_{0.025} = 1.96$ instead of Student's $t_{0.025, 24} = 2.064$ when $\\sigma$ is unknown!"
+        "text": "$20.00$",
+        "isCorrect": true,
+        "distractorReason": "Correct! The margin of error is $E = \\frac{68.92 - 61.08}{2} = 3.92$. With $Z(0.025) = 1.96$ and $\\sqrt{n} = 10$, $s = \\frac{3.92 \\times 10}{1.96} = 20.00$."
       },
       {
         "letter": "C",
-        "text": "$[45.95;\\; 50.05]$",
+        "text": "$2.00$",
         "isCorrect": false,
-        "distractorReason": "Trap: Used one-tailed $t_{0.05, 24} = 1.711$ ($90\\%$ CI) instead of two-tailed $t_{0.025, 24} = 2.064$."
+        "distractorReason": "Trap: Forgot to multiply by $\\sqrt{n} = 10$ (reported the standard error $s/\\sqrt{n} = 2.00$ instead of $s$)."
       },
       {
         "letter": "D",
-        "text": "$[45.53;\\; 50.47]$",
+        "text": "$3.92$",
         "isCorrect": false,
-        "distractorReason": "Trap: Used $\\nu = n = 25$ ($t_{0.025, 25} = 2.060$) instead of $\\nu = n - 1 = 24$ ($t_{0.025, 24} = 2.064$)."
+        "distractorReason": "Trap: Reported the margin of error $E = 3.92$ instead of solving $E = Z(\\alpha/2)\\frac{s}{\\sqrt{n}}$ for $s$."
       },
       {
         "letter": "E",
-        "text": "$[35.62;\\; 60.38]$",
+        "text": "$40.00$",
         "isCorrect": false,
-        "distractorReason": "Trap: Forgot to divide $s = 6.0$ by $\\sqrt{n} = 5$ in the standard error."
+        "distractorReason": "Trap: Used the full interval width ($68.92 - 61.08 = 7.84$) instead of the half-width ($E = 3.92$)."
       }
     ],
-    "correctLetter": "A",
+    "correctLetter": "B",
     "solutionSteps": [
-      "Because population $\\sigma$ is unknown and replaced by sample $s = 6.0$, use the $t$-distribution with $\\nu = n - 1 = 24$ degrees of freedom.",
-      "From the $t$-table at $95\\%$ confidence ($\\alpha/2 = 0.025$), $t_{0.025, 24} = 2.064$.",
-      "Compute margin of error: $$E = 2.064 \\times \\frac{6.0}{\\sqrt{25}} = 2.064 \\times 1.20 = 2.4768$$",
-      "Confidence interval: $48.0 \\pm 2.48 = [45.52;\\; 50.48]$."
+      "Find the margin of error (half-width of the confidence interval): $$E = \\frac{68.92 - 61.08}{2} = 3.92$$",
+      "For a $95\\%$ confidence level, $\\alpha = 0.05 \\implies \\alpha/2 = 0.025$, giving $Z(0.025) = 1.96$ from the Standard Normal table.",
+      "Solve $E = Z(\\alpha/2)\\frac{s}{\\sqrt{n}}$ for $s$ with $n = 100$ ($\\sqrt{n} = 10$): $$3.92 = 1.96 \\times \\frac{s}{10} \\implies s = \\frac{3.92 \\times 10}{1.96} = 20.00$$"
     ],
-    "keyFormula": "\\bar{x} \\pm t_{\\alpha/2,\\, n-1}\\frac{s}{\\sqrt{n}}"
+    "keyFormula": "\\left[\\bar{X} - Z\\left(\\frac{\\alpha}{2}\\right)\\frac{S}{\\sqrt{n}};\\; \\bar{X} + Z\\left(\\frac{\\alpha}{2}\\right)\\frac{S}{\\sqrt{n}}\\right]"
   },
   {
     "id": "SYN-CH10-Q01",
     "sourcePaper": "STTN122 Exam Synthesis (Ch 10)",
     "year": 2026,
-    "questionNumber": "Ch10-Q1",
+    "questionNumber": "Q01",
     "chapter": 10,
-    "subtopic": "One-Sample t-Test for Mean μ",
-    "difficulty": "Medium",
-    "stem": "A cereal manufacturer claims that the mean filling weight of its boxes is $\\mu_0 = 500\\text{ g}$. A consumer agency weighs a random sample of $n = 16$ boxes and finds $\\bar{x} = 494.0\\text{ g}$ and $s = 10.0\\text{ g}$. To test $H_0: \\mu = 500$ against $H_1: \\mu < 500$ at $\\alpha = 0.05$, what are the test statistic, critical value, and conclusion?",
+    "subtopic": "One-Sample Mean Z-Test: Direction-Trap p-Value & Decision",
+    "difficulty": "Hard",
+    "stem": "A cereal manufacturer claims that its boxes have a mean fill weight of $500\\text{ g}$. A consumer watchdog suspects that the boxes actually weigh <strong>less than</strong> $500\\text{ g}$ on average. A random sample of $64$ boxes yields a mean of $504\\text{ g}$ with a standard deviation of $20\\text{ g}$. Calculate the $p$-value and make a decision at the $5\\%$ significance level.",
     "svgDiagram": null,
     "options": [
       {
         "letter": "A",
-        "text": "$t = -2.400$, critical value $= -1.753$; Reject $H_0$",
-        "isCorrect": true,
-        "distractorReason": "Correct! $t = \\frac{494 - 500}{10/\\sqrt{16}} = \\frac{-6}{2.5} = -2.400$. With $\\nu = 15$ and left-tailed $\\alpha = 0.05$, $-t_{0.05, 15} = -1.753$. Since $-2.400 < -1.753$, reject $H_0$."
+        "text": "$p = 0.0548$. Reject $H_0$.",
+        "isCorrect": false,
+        "distractorReason": "Trap: Both miscomputed the tail area ($0.0548$) and rejected $H_0$ even though $0.0548 > 0.05$."
       },
       {
         "letter": "B",
-        "text": "$t = -2.400$, critical value $= -2.131$; Reject $H_0$",
+        "text": "$p = 0.0548$. Do not reject $H_0$.",
         "isCorrect": false,
-        "distractorReason": "Trap: Used the two-tailed critical value $-t_{0.025, 15} = -2.131$ instead of the one-tailed critical value $-t_{0.05, 15} = -1.753$."
+        "distractorReason": "Trap: Reported the right-tail area $P(Z \\ge 1.60) = 0.0548$ instead of the left-tail area $P(Z \\le 1.60) = 0.9452$ dictated by $H_a: \\mu < 500$."
       },
       {
         "letter": "C",
-        "text": "$z = -2.400$, critical value $= -1.645$; Reject $H_0$",
+        "text": "$p = 0.4452$. Do not reject $H_0$.",
         "isCorrect": false,
-        "distractorReason": "Trap: Used the $Z$-distribution critical value $-1.645$ even though population $\\sigma$ is unknown and $n = 16$ is small."
+        "distractorReason": "Trap: Computed $P(0 \\le Z \\le 1.60) = 0.4452$ instead of the full left-tail probability $P(Z \\le 1.60) = 0.9452$."
       },
       {
         "letter": "D",
-        "text": "$t = -0.600$, critical value $= -1.753$; Fail to reject $H_0$",
+        "text": "$p = 0.1096$. Do not reject $H_0$.",
         "isCorrect": false,
-        "distractorReason": "Trap: Forgot to divide $s = 10.0$ by $\\sqrt{16} = 4$ in the denominator."
+        "distractorReason": "Trap: Treated a one-sided hypothesis ($H_a: \\mu < 500$) as two-tailed ($2 \\times 0.0548 = 0.1096$)."
       },
       {
         "letter": "E",
-        "text": "$t = -2.400$, critical value $= +1.753$; Fail to reject $H_0$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Used a positive right-tail critical value for a left-tailed test $H_1: \\mu < 500$."
+        "text": "$p = 0.9452$. Do not reject $H_0$.",
+        "isCorrect": true,
+        "distractorReason": "Correct! $Z = \\frac{504 - 500}{20/\\sqrt{64}} = +1.60$. Because $H_a: \\mu < 500$ is left-tailed, $p = P(Z \\le +1.60) = 0.9452 > 0.05$, so do not reject $H_0$."
       }
     ],
-    "correctLetter": "A",
+    "correctLetter": "E",
     "solutionSteps": [
-      "Compute the one-sample $t$-statistic with $\\nu = n - 1 = 15$: $$t = \\frac{\\bar{x} - \\mu_0}{s / \\sqrt{n}} = \\frac{494.0 - 500.0}{10.0 / \\sqrt{16}} = \\frac{-6.0}{2.5} = -2.400$$",
-      "For a left-tailed test ($H_1: \\mu < 500$) at $\\alpha = 0.05$ with $\\nu = 15$, the critical value is $-t_{0.05, 15} = -1.753$.",
-      "Since $t_{\\text{calc}} = -2.400 < -1.753$, **reject $H_0$**."
+      "Formulate the hypotheses from the watchdog's suspicion ('less than $500\\text{ g}$'): $H_0: \\mu = 500$ vs. $H_a: \\mu < 500$ (left-tailed).",
+      "Calculate the test statistic: $$Z = \\frac{\\bar{X} - \\mu_0}{S / \\sqrt{n}} = \\frac{504 - 500}{20 / \\sqrt{64}} = \\frac{4}{2.5} = +1.60$$",
+      "Because $H_a$ is left-tailed ($<$), the $p$-value is the area to the *left* of $Z = +1.60$: $$p\\text{-value} = P(Z \\le +1.60) = 0.9452$$",
+      "Compare with $\\alpha = 0.05$: since $0.9452 > 0.05$, we do not reject $H_0$ (the sample mean actually exceeded $500\\text{ g}$)."
     ],
-    "keyFormula": "t = \\frac{\\bar{x} - \\mu_0}{s / \\sqrt{n}} \\sim t_{n-1}"
+    "keyFormula": "Z = \\frac{\\bar{X} - \\mu_0}{S / \\sqrt{n}}, \\quad p\\text{-value} = P(Z \\le z) \\text{ for } H_a: \\mu < \\mu_0"
   },
   {
     "id": "SYN-CH11-Q01",
@@ -9496,9 +9510,9 @@ window.STTN122_QUESTIONS = [
       },
       {
         "letter": "B",
-        "text": "$s_p^2 = 25.00,\\; t = 3.270,\\; \\nu = 20$",
+        "text": "$s_p^2 = 25.50,\\; t = 3.238,\\; \\nu = 22$",
         "isCorrect": false,
-        "distractorReason": "Trap: Took the simple unweighted average $(20 + 30)/2 = 25.00$ instead of weighting by degrees of freedom $n_1 - 1 = 9$ and $n_2 - 1 = 11$."
+        "distractorReason": "Trap: Used $\\nu = n_1 + n_2 = 22$ instead of $\\nu = n_1 + n_2 - 2 = 20$."
       },
       {
         "letter": "C",
@@ -9508,15 +9522,15 @@ window.STTN122_QUESTIONS = [
       },
       {
         "letter": "D",
-        "text": "$s_p^2 = 25.50,\\; t = 3.238,\\; \\nu = 22$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Used $\\nu = n_1 + n_2 = 22$ instead of $\\nu = n_1 + n_2 - 2 = 20$."
-      },
-      {
-        "letter": "E",
         "text": "$s_p^2 = 25.50,\\; t = 1.496,\\; \\nu = 20$",
         "isCorrect": false,
         "distractorReason": "Trap: Forgot to take the square root of $s_p^2(1/n_1 + 1/n_2) = 4.675$."
+      },
+      {
+        "letter": "E",
+        "text": "$s_p^2 = 25.00,\\; t = 3.270,\\; \\nu = 20$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Took the simple unweighted average $(20 + 30)/2 = 25.00$ instead of weighting by degrees of freedom $n_1 - 1 = 9$ and $n_2 - 1 = 11$."
       }
     ],
     "correctLetter": "A",
@@ -9531,200 +9545,52 @@ window.STTN122_QUESTIONS = [
     "id": "SYN-CH11-Q02",
     "sourcePaper": "STTN122 Exam Synthesis (Ch 11)",
     "year": 2026,
-    "questionNumber": "Ch11-Q2",
+    "questionNumber": "Q02",
     "chapter": 11,
-    "subtopic": "Paired / Dependent Samples t-Test",
-    "difficulty": "Medium",
-    "stem": "Resting heart rates of $n = 9$ athletes are measured Before and After a 6-week endurance program. The paired differences $d_i = \\text{Before}_i - \\text{After}_i$ have sample mean $\\bar{d} = 4.50\\text{ bpm}$ and sample standard deviation $s_d = 3.00\\text{ bpm}$. To test $H_0: \\mu_d = 0$ vs. $H_1: \\mu_d > 0$ at $\\alpha = 0.05$, what are the test statistic $t$ and critical value?",
+    "subtopic": "Two-Sample Z-Test for Means: Solving for Unknown Sample Size n₂",
+    "difficulty": "Hard",
+    "stem": "Researchers suspect that remote workers (Population $1$) log more focused hours per month than on-site workers (Population $2$). Two independent random samples yield:<br>• Population $1$: $n_1 = 40,\\; \\bar{x}_1 = 68.5\\text{ h},\\; s_1 = 12.0\\text{ h}$<br>• Population $2$: $n_2 = ?,\\; \\bar{x}_2 = 61.0\\text{ h},\\; s_2 = 9.0\\text{ h}$<br><br>Determine the sample size $n_2$ if the value of the large-sample $Z$ test statistic for $H_0: \\mu_1 = \\mu_2$ is $3.2275$.",
     "svgDiagram": null,
     "options": [
       {
         "letter": "A",
-        "text": "$t = 4.500$ and $t_{0.05, 8} = 1.860$",
-        "isCorrect": true,
-        "distractorReason": "Correct! $t = \\frac{4.50 - 0}{3.00 / \\sqrt{9}} = \\frac{4.50}{1.00} = 4.500$, and with $\\nu = n - 1 = 8$ pairs, the one-tailed critical value is $t_{0.05, 8} = 1.860$."
+        "text": "$50$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Forgot to subtract $s_1^2/n_1 = 3.6$ or rounded $n_2$ inaccurately."
       },
       {
         "letter": "B",
-        "text": "$t = 4.500$ and $t_{0.05, 16} = 1.746$",
+        "text": "$40$",
         "isCorrect": false,
-        "distractorReason": "Trap: Used $\\nu = 2n - 2 = 16$ (independent two-sample df) instead of $\\nu = n - 1 = 8$ for $n = 9$ matched pairs!"
+        "distractorReason": "Trap: Assumed equal sample sizes $n_2 = n_1 = 40$ instead of solving the test-statistic equation."
       },
       {
         "letter": "C",
-        "text": "$t = 4.500$ and $t_{0.025, 8} = 2.306$",
+        "text": "$54$",
         "isCorrect": false,
-        "distractorReason": "Trap: Used the two-tailed critical value $t_{0.025, 8} = 2.306$ instead of one-tailed $t_{0.05, 8} = 1.860$."
+        "distractorReason": "Trap: Inverted or mis-rounded the variance difference during algebra ($\\frac{81}{1.5} = 54$)."
       },
       {
         "letter": "D",
-        "text": "$t = 1.500$ and $t_{0.05, 8} = 1.860$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Forgot to divide $s_d = 3.00$ by $\\sqrt{9} = 3$."
-      },
-      {
-        "letter": "E",
-        "text": "$t = 13.500$ and $t_{0.05, 8} = 1.860$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Multiplied by $\\sqrt{9}$ instead of dividing by $\\sqrt{9}$."
-      }
-    ],
-    "correctLetter": "A",
-    "solutionSteps": [
-      "For $n = 9$ matched pairs, the degrees of freedom are $\\nu = n - 1 = 8$.",
-      "Compute the paired $t$-statistic: $$t = \\frac{\\bar{d} - 0}{s_d / \\sqrt{n}} = \\frac{4.50}{3.00 / \\sqrt{9}} = \\frac{4.50}{1.00} = 4.500$$",
-      "From the $t$-table for right-tailed $\\alpha = 0.05$ and $\\nu = 8$, $t_{0.05, 8} = 1.860$."
-    ],
-    "keyFormula": "t = \\frac{\\bar{d} - \\mu_{d0}}{s_d / \\sqrt{n}} \\sim t_{n-1}"
-  },
-  {
-    "id": "SYN-CH12-Q01",
-    "sourcePaper": "STTN122 Exam Synthesis (Ch 12)",
-    "year": 2026,
-    "questionNumber": "Ch12-Q1",
-    "chapter": 12,
-    "subtopic": "Sample Size Determination for Population Mean μ",
-    "difficulty": "Easy",
-    "stem": "An economist wishes to estimate the mean monthly grocery bill $\\mu$ of households within a margin of error of $E = \\text{R}40$ at a $95\\%$ confidence level. If a pilot study indicates that the population standard deviation is $\\sigma = \\text{R}250$, what is the **minimum required sample size $n$**?",
-    "svgDiagram": null,
-    "options": [
-      {
-        "letter": "A",
-        "text": "$n = 151$",
+        "text": "$45$",
         "isCorrect": true,
-        "distractorReason": "Correct! $n = \\left(\\frac{1.96 \\times 250}{40}\\right)^2 = (12.25)^2 = 150.0625$, which MUST be rounded **UP** to $n = 151$."
-      },
-      {
-        "letter": "B",
-        "text": "$n = 150$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Rounded $150.0625$ down to the nearest integer $150$; in sample size determination you must ALWAYS round UP so the margin of error does not exceed $E$!"
-      },
-      {
-        "letter": "C",
-        "text": "$n = 106$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Used $z_{0.05} = 1.645$ ($90\\%$ confidence) instead of $z_{0.025} = 1.96$ ($95\\%$ confidence)."
-      },
-      {
-        "letter": "D",
-        "text": "$n = 13$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Forgot to square the ratio $\\frac{z_{\\alpha/2}\\sigma}{E} = 12.25$."
+        "distractorReason": "Correct! Solving $\\frac{68.5 - 61.0}{\\sqrt{12^2/40 + 9^2/n_2}} = 3.2275$ gives $3.6 + \\frac{81}{n_2} = \\left(\\frac{7.5}{3.2275}\\right)^2 = 5.4000 \\implies n_2 = \\frac{81}{1.8} = 45$."
       },
       {
         "letter": "E",
-        "text": "$n = 260$",
+        "text": "$15$",
         "isCorrect": false,
-        "distractorReason": "Trap: Used $z_{0.005} = 2.576$ ($99\\%$ confidence) instead of $1.96$."
+        "distractorReason": "Trap: Forgot to square $s_1$ and $s_2$ ($\\frac{12}{40} + \\frac{9}{n_2}$ instead of $\\frac{12^2}{40} + \\frac{9^2}{n_2}$)."
       }
     ],
-    "correctLetter": "A",
+    "correctLetter": "D",
     "solutionSteps": [
-      "Identify the inputs: $95\\%$ confidence $\\implies z_{0.025} = 1.96$, $\\sigma = 250$, and $E = 40$.",
-      "Compute $n$: $$n = \\left(\\frac{z_{\\alpha/2}\\,\\sigma}{E}\\right)^2 = \\left(\\frac{1.96 \\times 250}{40}\\right)^2 = (12.25)^2 = 150.0625$$",
-      "Always round **UP** to the next whole integer: $n = 151$."
+      "Write the two-sample large-sample $Z$ test statistic from the formula sheet: $$Z = \\frac{\\bar{X}_1 - \\bar{X}_2}{\\sqrt{\\frac{S_1^2}{n_1} + \\frac{S_2^2}{n_2}}}$$",
+      "Substitute the given values: $$3.2275 = \\frac{68.5 - 61.0}{\\sqrt{\\frac{12^2}{40} + \\frac{9^2}{n_2}}} = \\frac{7.5}{\\sqrt{3.6 + \\frac{81}{n_2}}}$$",
+      "Square both sides after isolating the square root: $$3.6 + \\frac{81}{n_2} = \\left(\\frac{7.5}{3.2275}\\right)^2 = 5.4000$$",
+      "Solve for $n_2$: $$\\frac{81}{n_2} = 5.4000 - 3.6 = 1.8000 \\implies n_2 = \\frac{81}{1.8} = 45$$"
     ],
-    "keyFormula": "n = \\left\\lceil \\left(\\frac{z_{\\alpha/2}\\,\\sigma}{E}\\right)^2 \\right\\rceil"
-  },
-  {
-    "id": "SYN-CH12-Q02",
-    "sourcePaper": "STTN122 Exam Synthesis (Ch 12)",
-    "year": 2026,
-    "questionNumber": "Ch12-Q2",
-    "chapter": 12,
-    "subtopic": "Sample Size Determination for Population Proportion π",
-    "difficulty": "Medium",
-    "stem": "A market researcher wants to estimate the proportion $\\pi$ of consumers who prefer a new packaging design within a margin of error of $E = 2.5\\%$ ($0.025$) at a $95\\%$ confidence level. If **no prior estimate** of $\\pi$ is available, what is the minimum required sample size $n$?",
-    "svgDiagram": null,
-    "options": [
-      {
-        "letter": "A",
-        "text": "$n = 1\\,537$",
-        "isCorrect": true,
-        "distractorReason": "Correct! Using conservative $p = 0.50$, $n = \\frac{(1.96)^2(0.50)(0.50)}{(0.025)^2} = \\frac{0.9604}{0.000625} = 1\\,536.64$, which rounds UP to $1\\,537$."
-      },
-      {
-        "letter": "B",
-        "text": "$n = 1\\,536$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Truncated $1\\,536.64$ down instead of rounding UP to $1\\,537$."
-      },
-      {
-        "letter": "C",
-        "text": "$n = 1\\,083$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Used $z_{0.05} = 1.645$ ($90\\%$ confidence) instead of $z_{0.025} = 1.96$."
-      },
-      {
-        "letter": "D",
-        "text": "$n = 3\\,074$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Used $p(1-p) = 0.50$ instead of $0.50 \\times 0.50 = 0.25$."
-      },
-      {
-        "letter": "E",
-        "text": "$n = 39$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Forgot to square $z/E$ in the formula."
-      }
-    ],
-    "correctLetter": "A",
-    "solutionSteps": [
-      "With no prior estimate of $\\pi$, set $p = 0.50$ so that $p(1-p) = 0.25$ (maximum possible variance).",
-      "Substitute $z_{0.025} = 1.96$ and $E = 0.025$: $$n = \\frac{(1.96)^2(0.50)(0.50)}{(0.025)^2} = \\frac{3.8416 \\times 0.25}{0.000625} = 1\\,536.64$$",
-      "Round **UP** to the next integer: $n = 1\\,537$."
-    ],
-    "keyFormula": "n = \\left\\lceil \\frac{z_{\\alpha/2}^2\\, p(1 - p)}{E^2} \\right\\rceil \\quad (p = 0.50)"
-  },
-  {
-    "id": "SYN-CH12-Q03",
-    "sourcePaper": "STTN122 Exam Synthesis (Ch 12)",
-    "year": 2026,
-    "questionNumber": "Ch12-Q3",
-    "chapter": 12,
-    "subtopic": "Pilot Surveys & Questionnaire Design Principles",
-    "difficulty": "Easy",
-    "stem": "In the planning of a large-scale statistical survey, which of the following is the primary purpose of conducting a **pilot survey**?",
-    "svgDiagram": null,
-    "options": [
-      {
-        "letter": "A",
-        "text": "To test the questionnaire for ambiguous or leading questions, assess field logistics, and obtain preliminary estimates of $\\sigma$ or $p$ before the main survey",
-        "isCorrect": true,
-        "distractorReason": "Correct! A pilot survey is a small-scale dress rehearsal used to refine the questionnaire, test fieldwork procedures, and estimate variance for sample size calculation."
-      },
-      {
-        "letter": "B",
-        "text": "To replace the main sample survey so that no further data collection is needed",
-        "isCorrect": false,
-        "distractorReason": "Trap: A pilot survey is small and exploratory; it prepares for—rather than replaces—the main probability survey."
-      },
-      {
-        "letter": "C",
-        "text": "To guarantee that the sampling frame contains $100\\%$ of the world population",
-        "isCorrect": false,
-        "distractorReason": "Trap: A pilot survey tests instruments on a small subgroup; it does not expand the frame to the world population."
-      },
-      {
-        "letter": "D",
-        "text": "To eliminate the need for randomisation in probability sampling",
-        "isCorrect": false,
-        "distractorReason": "Trap: Pilot surveys complement random sampling; they never replace randomisation."
-      },
-      {
-        "letter": "E",
-        "text": "To force every respondent to give the same answer",
-        "isCorrect": false,
-        "distractorReason": "Trap: Forcing uniform answers introduces severe bias; questionnaires must allow honest, unbiased responses."
-      }
-    ],
-    "correctLetter": "A",
-    "solutionSteps": [
-      "Recall from Chapter 12 (*Practical Considerations Regarding Sample Surveying*) that a **pilot survey** is a preliminary small-scale test run conducted prior to the full survey.",
-      "It identifies flaws in questionnaire wording (ambiguous, double-barrelled, or leading questions), tests response rates, and provides initial estimates of $\\sigma$ or $p$ for the sample-size formulas."
-    ],
-    "keyFormula": "\\text{Pilot Survey} \\implies \\text{Pre-test Questionnaire} + \\text{Estimate } \\sigma, p"
+    "keyFormula": "Z = \\frac{\\bar{X}_1 - \\bar{X}_2}{\\sqrt{\\frac{S_1^2}{n_1} + \\frac{S_2^2}{n_2}}}"
   },
   {
     "id": "NOV2016-1ST-Q24",
@@ -9839,36 +9705,36 @@ window.STTN122_QUESTIONS = [
     "options": [
       {
         "letter": "A",
-        "text": "$z = 0.258 \\approx 0.26$ and $p\\text{-value} = 0.3974$",
-        "isCorrect": true,
-        "distractorReason": "Correct! $\\hat{p} = 153/1\\,500 = 0.102$, $z = \\frac{0.102 - 0.10}{\\sqrt{0.10(0.90)/1\\,500}} = \\frac{0.002}{0.007746} = 0.258 \\approx 0.26$, and $P(Z > 0.26) = 1 - 0.6026 = 0.3974$."
+        "text": "$z = -0.26$ and $p\\text{-value} = 0.3974$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Subtracted $\\hat{p}$ from $\\pi_0$ instead of $\\hat{p} - \\pi_0$."
       },
       {
         "letter": "B",
-        "text": "$z = 0.256$ and $p\\text{-value} = 0.6026$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Reported the cumulative left-tail area $P(Z \\le 0.26) = 0.6026$ instead of the right-tail $p$-value $1 - 0.6026 = 0.3974$."
-      },
-      {
-        "letter": "C",
-        "text": "$z = 0.26$ and $p\\text{-value} = 0.7948$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Doubled the one-tailed $p$-value ($2 \\times 0.3974 = 0.7948$) for a one-tailed test."
-      },
-      {
-        "letter": "D",
         "text": "$z = 33.33$ and $p\\text{-value} = 0.0000$",
         "isCorrect": false,
         "distractorReason": "Trap: Forgot to take the square root of $\\pi_0(1-\\pi_0)/n = 0.00006$."
       },
       {
-        "letter": "E",
-        "text": "$z = -0.26$ and $p\\text{-value} = 0.3974$",
+        "letter": "C",
+        "text": "$z = 0.258 \\approx 0.26$ and $p\\text{-value} = 0.3974$",
+        "isCorrect": true,
+        "distractorReason": "Correct! $\\hat{p} = 153/1\\,500 = 0.102$, $z = \\frac{0.102 - 0.10}{\\sqrt{0.10(0.90)/1\\,500}} = \\frac{0.002}{0.007746} = 0.258 \\approx 0.26$, and $P(Z > 0.26) = 1 - 0.6026 = 0.3974$."
+      },
+      {
+        "letter": "D",
+        "text": "$z = 0.26$ and $p\\text{-value} = 0.7948$",
         "isCorrect": false,
-        "distractorReason": "Trap: Subtracted $\\hat{p}$ from $\\pi_0$ instead of $\\hat{p} - \\pi_0$."
+        "distractorReason": "Trap: Doubled the one-tailed $p$-value ($2 \\times 0.3974 = 0.7948$) for a one-tailed test."
+      },
+      {
+        "letter": "E",
+        "text": "$z = 0.256$ and $p\\text{-value} = 0.6026$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Reported the cumulative left-tail area $P(Z \\le 0.26) = 0.6026$ instead of the right-tail $p$-value $1 - 0.6026 = 0.3974$."
       }
     ],
-    "correctLetter": "A",
+    "correctLetter": "C",
     "solutionSteps": [
       "Compute sample proportion: $\\hat{p} = \\frac{153}{1\\,500} = 0.1020$.",
       "Compute $z$-statistic under $H_0: \\pi_0 = 0.10$: $$z = \\frac{0.1020 - 0.1000}{\\sqrt{\\frac{0.10(0.90)}{1\\,500}}} = \\frac{0.0020}{0.007746} = +0.258 \\approx +0.26$$",
@@ -9925,251 +9791,6 @@ window.STTN122_QUESTIONS = [
       "Compute $r = \\frac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}} = 0.9032$."
     ],
     "keyFormula": "b = \\frac{S_{xy}}{S_{xx}}, \\quad a = \\bar{y} - b\\bar{x}, \\quad r = \\frac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}}"
-  },
-  {
-    "id": "SYN-CH12-Q04",
-    "sourcePaper": "STTN122 Exam Synthesis (Ch 12)",
-    "year": 2026,
-    "questionNumber": "Ch12-Q4",
-    "chapter": 12,
-    "subtopic": "Sample Size Determination with Prior Proportion Estimate",
-    "difficulty": "Medium",
-    "stem": "A university administrator wants to estimate the proportion $\\pi$ of students who use campus Wi-Fi daily within a margin of error of $E = 3\\%$ ($0.03$) at a **$99\\%$ confidence level** ($z_{0.005} = 2.576$). If a previous study found that $p = 0.80$ of students used campus Wi-Fi daily, what is the minimum required sample size $n$?",
-    "svgDiagram": null,
-    "options": [
-      {
-        "letter": "A",
-        "text": "$n = 1\\,180$",
-        "isCorrect": true,
-        "distractorReason": "Correct! $n = \\frac{(2.576)^2(0.80)(0.20)}{(0.03)^2} = \\frac{6.6358 \\times 0.16}{0.0009} = 1\\,179.69$, which rounds UP to $n = 1\\,180$."
-      },
-      {
-        "letter": "B",
-        "text": "$n = 1\\,844$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Ignored the given prior estimate $p = 0.80$ and used $p = 0.50$ ($6.6358 \\times 0.25 / 0.0009 = 1\\,843.27 \\to 1\\,844$)."
-      },
-      {
-        "letter": "C",
-        "text": "$n = 683$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Used $z_{0.025} = 1.96$ ($95\\%$ confidence) instead of $z_{0.005} = 2.576$ ($99\\%$ confidence)."
-      },
-      {
-        "letter": "D",
-        "text": "$n = 1\\,179$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Rounded $1\\,179.69$ down instead of rounding UP to the next integer."
-      },
-      {
-        "letter": "E",
-        "text": "$n = 35$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Forgot to square $z_{\\alpha/2} / E$."
-      }
-    ],
-    "correctLetter": "A",
-    "solutionSteps": [
-      "Substitute $z_{0.005} = 2.576$, $p = 0.80$ ($1 - p = 0.20$), and $E = 0.03$: $$n = \\frac{(2.576)^2(0.80)(0.20)}{(0.03)^2} = \\frac{6.635776 \\times 0.16}{0.0009} = 1\\,179.69$$",
-      "Round **UP** to the next integer: $n = 1\\,180$."
-    ],
-    "keyFormula": "n = \\left\\lceil \\frac{z_{\\alpha/2}^2\\, p(1 - p)}{E^2} \\right\\rceil"
-  },
-  {
-    "id": "SYN-CH12-Q05",
-    "sourcePaper": "STTN122 Exam Synthesis (Ch 12)",
-    "year": 2026,
-    "questionNumber": "Ch12-Q5",
-    "chapter": 12,
-    "subtopic": "Effect of Halving Margin of Error on Sample Size",
-    "difficulty": "Easy",
-    "stem": "Suppose a sample size of $n = 120$ is required to estimate a population mean $\\mu$ within a margin of error $E$ at a $95\\%$ confidence level. If the researcher wants to **cut the margin of error in half** (to $E_{\\text{new}} = E / 2$) while keeping the same $95\\%$ confidence level, what new sample size $n_{\\text{new}}$ is required?",
-    "svgDiagram": null,
-    "options": [
-      {
-        "letter": "A",
-        "text": "$n_{\\text{new}} = 480$",
-        "isCorrect": true,
-        "distractorReason": "Correct! Since $n = \\left(\\frac{z_{\\alpha/2}\\sigma}{E}\\right)^2$, replacing $E$ by $E/2$ multiplies $n$ by $2^2 = 4$, giving $4 \\times 120 = 480$."
-      },
-      {
-        "letter": "B",
-        "text": "$n_{\\text{new}} = 240$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Doubled the sample size ($2 \\times 120 = 240$) forgetting that $E$ is **squared** in the denominator of $n$!"
-      },
-      {
-        "letter": "C",
-        "text": "$n_{\\text{new}} = 60$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Divided $n$ by $2$; smaller margin of error requires a **larger** sample size, not smaller."
-      },
-      {
-        "letter": "D",
-        "text": "$n_{\\text{new}} = 30$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Divided $n$ by $4$ instead of multiplying by $4$."
-      },
-      {
-        "letter": "E",
-        "text": "$n_{\\text{new}} = 360$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Multiplied $n$ by $3$ instead of $2^2 = 4$."
-      }
-    ],
-    "correctLetter": "A",
-    "solutionSteps": [
-      "Examine the sample-size formula: $$n = \\frac{z_{\\alpha/2}^2\\,\\sigma^2}{E^2}$$",
-      "Because $n$ is inversely proportional to $E^2$, halving $E$ ($E \\to E/2$) multiplies $n$ by $\\frac{1}{(1/2)^2} = 4$: $$n_{\\text{new}} = 4 \\times 120 = 480$$"
-    ],
-    "keyFormula": "n \\propto \\frac{1}{E^2} \\implies n(E/2) = 4\\,n(E)"
-  },
-  {
-    "id": "SYN-CH12-Q06",
-    "sourcePaper": "STTN122 Exam Synthesis (Ch 12)",
-    "year": 2026,
-    "questionNumber": "Ch12-Q6",
-    "chapter": 12,
-    "subtopic": "Finite Population Correction for Sample Size",
-    "difficulty": "Medium",
-    "stem": "An auditor calculates an unadjusted sample size of $n_0 = 385$ assuming an infinite population. However, the company only has $N = 1\\,000$ accounts in total. Using the finite population adjustment formula $n_{\\text{adj}} = \\frac{n_0 N}{N + n_0 - 1}$, what is the adjusted minimum sample size (rounded up)?",
-    "svgDiagram": null,
-    "options": [
-      {
-        "letter": "A",
-        "text": "$n_{\\text{adj}} = 279$",
-        "isCorrect": true,
-        "distractorReason": "Correct! $n_{\\text{adj}} = \\frac{385 \\times 1\\,000}{1\\,000 + 385 - 1} = \\frac{385\\,000}{1\\,384} = 278.18 \\implies 279$."
-      },
-      {
-        "letter": "B",
-        "text": "$n_{\\text{adj}} = 534$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Divided by $(N - n_0)$ instead of $(N + n_0 - 1)$; finite population correction always **reduces** the required sample size."
-      },
-      {
-        "letter": "C",
-        "text": "$n_{\\text{adj}} = 385$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Did not apply the finite population adjustment even though $n_0 / N = 38.5\\% > 5\\%$."
-      },
-      {
-        "letter": "D",
-        "text": "$n_{\\text{adj}} = 278$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Rounded $278.18$ down instead of rounding UP to the next whole integer $279$."
-      },
-      {
-        "letter": "E",
-        "text": "$n_{\\text{adj}} = 615$",
-        "isCorrect": false,
-        "distractorReason": "Trap: Computed $N - n_0 = 1\\,000 - 385 = 615$."
-      }
-    ],
-    "correctLetter": "A",
-    "solutionSteps": [
-      "Apply the finite-population sample-size formula with $n_0 = 385$ and $N = 1\\,000$: $$n_{\\text{adj}} = \\frac{n_0}{1 + \\frac{n_0 - 1}{N}} = \\frac{385 \\times 1\\,000}{1\\,000 + 384} = \\frac{385\\,000}{1\\,384} = 278.18$$",
-      "Round **UP** to the next integer: $n_{\\text{adj}} = 279$."
-    ],
-    "keyFormula": "n_{\\text{adj}} = \\frac{n_0}{1 + \\frac{n_0 - 1}{N}}"
-  },
-  {
-    "id": "SYN-CH12-Q07",
-    "sourcePaper": "STTN122 Exam Synthesis (Ch 12)",
-    "year": 2026,
-    "questionNumber": "Ch12-Q7",
-    "chapter": 12,
-    "subtopic": "Questionnaire Design Flaws",
-    "difficulty": "Easy",
-    "stem": "A survey questionnaire includes the item: *\"Do you agree that the municipality should lower water tariffs and increase road maintenance spending?\"* Which questionnaire design flaw does this item commit?",
-    "svgDiagram": null,
-    "options": [
-      {
-        "letter": "A",
-        "text": "It is a double-barrelled question",
-        "isCorrect": true,
-        "distractorReason": "Correct! It asks about two separate issues (water tariffs AND road maintenance) in a single question, so a respondent who agrees with one but disagrees with the other cannot answer unambiguously."
-      },
-      {
-        "letter": "B",
-        "text": "It uses mutually exclusive numerical brackets",
-        "isCorrect": false,
-        "distractorReason": "Trap: Mutually exclusive brackets are a **desirable** property, not a flaw."
-      },
-      {
-        "letter": "C",
-        "text": "It is an open-ended ratio measurement",
-        "isCorrect": false,
-        "distractorReason": "Trap: It is a closed Yes/No agreement question combining two topics."
-      },
-      {
-        "letter": "D",
-        "text": "It eliminates non-response bias",
-        "isCorrect": false,
-        "distractorReason": "Trap: Confusing double-barrelled questions actually **increase** non-response and measurement error."
-      },
-      {
-        "letter": "E",
-        "text": "It applies proportional stratified allocation",
-        "isCorrect": false,
-        "distractorReason": "Trap: Stratified allocation is a sampling design technique, not a question-wording flaw."
-      }
-    ],
-    "correctLetter": "A",
-    "solutionSteps": [
-      "Inspect the wording: the question joins two distinct policy proposals (*lowering water tariffs* AND *increasing road maintenance*) into one Yes/No prompt.",
-      "In survey methodology (Chapter 12), this is known as a **double-barrelled question** and must be split into two separate questions."
-    ],
-    "keyFormula": "\\text{1 Question} = \\text{1 Single Unambiguous Concept}"
-  },
-  {
-    "id": "SYN-CH12-Q08",
-    "sourcePaper": "STTN122 Exam Synthesis (Ch 12)",
-    "year": 2026,
-    "questionNumber": "Ch12-Q8",
-    "chapter": 12,
-    "subtopic": "Data Collection Methods Comparison",
-    "difficulty": "Easy",
-    "stem": "Which of the following data collection methods generally achieves the **highest response rate** and allows the interviewer to clarify complex questions, but has the **highest cost per respondent** and risk of interviewer bias?",
-    "svgDiagram": null,
-    "options": [
-      {
-        "letter": "A",
-        "text": "Personal (face-to-face) interviews",
-        "isCorrect": true,
-        "distractorReason": "Correct! Personal interviews achieve the highest response rate and allow clarification of complex items, at the expense of higher travel/training cost and potential interviewer bias."
-      },
-      {
-        "letter": "B",
-        "text": "Self-administered mail questionnaires",
-        "isCorrect": false,
-        "distractorReason": "Trap: Mail questionnaires have the **lowest** response rate and no interviewer present to clarify complex questions."
-      },
-      {
-        "letter": "C",
-        "text": "Automated online web polls",
-        "isCorrect": false,
-        "distractorReason": "Trap: Online polls are low-cost and self-administered without an interviewer."
-      },
-      {
-        "letter": "D",
-        "text": "Unstructured snowball referrals",
-        "isCorrect": false,
-        "distractorReason": "Trap: Snowball sampling is a non-probability selection technique, not a primary mode of administering questionnaires."
-      },
-      {
-        "letter": "E",
-        "text": "Secondary census archival extraction",
-        "isCorrect": false,
-        "distractorReason": "Trap: Archival extraction uses existing records rather than interviewing respondents."
-      }
-    ],
-    "correctLetter": "A",
-    "solutionSteps": [
-      "Compare the four primary survey data collection modes (Personal interviews, Telephone interviews, Mail/Online questionnaires, Direct observation).",
-      "**Personal (face-to-face) interviews** offer the highest response rate and ability to probe/clarify, but incur the highest cost and risk of interviewer social-desirability bias."
-    ],
-    "keyFormula": "\\text{Personal Interview: Highest Response Rate, Highest Cost}"
   },
   {
     "id": "TEST2-2022-Q03",
@@ -10541,27 +10162,32 @@ window.STTN122_QUESTIONS = [
       {
         "letter": "A",
         "text": "$127;\\; 20;\\; 156;\\; 245$",
-        "distractorReason": "Trap: Includes $245$, which exceeds the population size $N = 200$."
+        "distractorReason": "Trap: Includes $245$, which exceeds the population size $N = 200$.",
+        "isCorrect": false
       },
       {
         "letter": "B",
         "text": "$127,\\; 20,\\; 156,\\; 212$",
-        "distractorReason": "Trap: Includes $212 > 200$, which is outside the valid population pool $001\\text{--}200$."
+        "distractorReason": "Trap: Includes $212 > 200$, which is outside the valid population pool $001\\text{--}200$.",
+        "isCorrect": false
       },
       {
         "letter": "C",
         "text": "$127,\\; 20,\\; 156,\\; 196$",
-        "distractorReason": "Correct! Since $N = 200$ has $d = 3$ digits, the valid pool is $001$ to $200$ (with leading zeros, so $020 = 20$ is valid!). Skipping numbers $> 200$ and skipping the duplicate $127$ yields $127$ (1st), $020 = 20$ (2nd), $156$ (3rd), and $196$ (4th)."
+        "distractorReason": "Correct! Since $N = 200$ has $d = 3$ digits, the valid pool is $001$ to $200$ (with leading zeros, so $020 = 20$ is valid!). Skipping numbers $> 200$ and skipping the duplicate $127$ yields $127$ (1st), $020 = 20$ (2nd), $156$ (3rd), and $196$ (4th).",
+        "isCorrect": true
       },
       {
         "letter": "D",
         "text": "$1,\\; 20,\\; 156,\\; 245$",
-        "distractorReason": "Trap: Misreads $127$ as $1$ and includes $245 > 200$."
+        "distractorReason": "Trap: Misreads $127$ as $1$ and includes $245 > 200$.",
+        "isCorrect": false
       },
       {
         "letter": "E",
         "text": "$20,\\; 127,\\; 245,\\; 196$",
-        "distractorReason": "Trap: Reorders selections and includes $245 > 200$."
+        "distractorReason": "Trap: Reorders selections and includes $245 > 200$.",
+        "isCorrect": false
       }
     ],
     "correctLetter": "C",
@@ -10587,27 +10213,32 @@ window.STTN122_QUESTIONS = [
       {
         "letter": "A",
         "text": "$1152$",
-        "distractorReason": "Trap: $1152$ is the 1st valid person selected (after skipping $9659$ and $9172$), not the 3rd."
+        "distractorReason": "Trap: $1152$ is the 1st valid person selected (after skipping $9659$ and $9172$), not the 3rd.",
+        "isCorrect": false
       },
       {
         "letter": "B",
         "text": "$3893$",
-        "distractorReason": "Trap: $3893$ is the 4th valid person selected, not the 3rd."
+        "distractorReason": "Trap: $3893$ is the 4th valid person selected, not the 3rd.",
+        "isCorrect": false
       },
       {
         "letter": "C",
         "text": "$1349$",
-        "distractorReason": "Correct! Since $N = 7500$ has $d = 4$ digits, reading 4-digit groups in $0001\\text{--}7500$ gives: $9659$ (skip), $9172$ (skip), $1152$ (1st), $5496$ (2nd), $1349$ (3rd)."
+        "distractorReason": "Correct! Since $N = 7500$ has $d = 4$ digits, reading 4-digit groups in $0001\\text{--}7500$ gives: $9659$ (skip), $9172$ (skip), $1152$ (1st), $5496$ (2nd), $1349$ (3rd).",
+        "isCorrect": true
       },
       {
         "letter": "D",
         "text": "$5496$",
-        "distractorReason": "Trap: $5496$ is the 2nd valid person selected, not the 3rd."
+        "distractorReason": "Trap: $5496$ is the 2nd valid person selected, not the 3rd.",
+        "isCorrect": false
       },
       {
         "letter": "E",
         "text": "$6659$",
-        "distractorReason": "Trap: $6659$ is the 6th valid person selected."
+        "distractorReason": "Trap: $6659$ is the 6th valid person selected.",
+        "isCorrect": false
       }
     ],
     "correctLetter": "C",
@@ -10632,27 +10263,32 @@ window.STTN122_QUESTIONS = [
       {
         "letter": "A",
         "text": "$444$",
-        "distractorReason": "Trap: $0444 = 444$ is the 1st valid person in the sample, not the 2nd!"
+        "distractorReason": "Trap: $0444 = 444$ is the 1st valid person in the sample, not the 2nd!",
+        "isCorrect": false
       },
       {
         "letter": "B",
         "text": "$12$",
-        "distractorReason": "Trap: $0012 = 12$ in Row 2 is the 3rd valid person in the sample, not the 2nd."
+        "distractorReason": "Trap: $0012 = 12$ in Row 2 is the 3rd valid person in the sample, not the 2nd.",
+        "isCorrect": false
       },
       {
         "letter": "C",
         "text": "$882$",
-        "distractorReason": "Correct! Since $N = 1132$ has $d = 4$ digits, the valid pool is $0001$ to $1132$ (including numbers with leading zeros). Reading 4-digit blocks gives $6672$ (skip), $9856$ (skip), $0444 = 444$ (1st), $1359$ (skip), $4899$ (skip), $0882 = 882$ (2nd)."
+        "distractorReason": "Correct! Since $N = 1132$ has $d = 4$ digits, the valid pool is $0001$ to $1132$ (including numbers with leading zeros). Reading 4-digit blocks gives $6672$ (skip), $9856$ (skip), $0444 = 444$ (1st), $1359$ (skip), $4899$ (skip), $0882 = 882$ (2nd).",
+        "isCorrect": true
       },
       {
         "letter": "D",
         "text": "$9856$",
-        "distractorReason": "Trap: $9856 > 1132$ is outside the population and must be discarded."
+        "distractorReason": "Trap: $9856 > 1132$ is outside the population and must be discarded.",
+        "isCorrect": false
       },
       {
         "letter": "E",
         "text": "$1359$",
-        "distractorReason": "Trap: $1359 > 1132$ exceeds the population size $N = 1132$ and must be discarded."
+        "distractorReason": "Trap: $1359 > 1132$ exceeds the population size $N = 1132$ and must be discarded.",
+        "isCorrect": false
       }
     ],
     "correctLetter": "C",
@@ -10676,36 +10312,1615 @@ window.STTN122_QUESTIONS = [
     "options": [
       {
         "letter": "A",
-        "text": "$42,\\; 1000,\\; 715,\\; 893$",
-        "distractorReason": "Correct! Grouping into $d = 3$ digits continuously across the row break gives: $042 = 42$ (1st), $000 = 1000$ (2nd), $042$ (duplicate, skip), $715$ (3rd), and trailing `89` of Row 1 + first digit `3` of Row 2 $= 893$ (4th)!"
+        "text": "$715,\\; 893,\\; 604,\\; 112$",
+        "distractorReason": "Trap: Falsely restricted the valid pool to $100\\text{--}999$, skipping $042$ and $000$!",
+        "isCorrect": false
       },
       {
         "letter": "B",
-        "text": "$42,\\; 715,\\; 360,\\; 411$",
-        "distractorReason": "Trap: Incorrectly skipped $000$ (which represents $N = 1000$ when $N = 10^3$ uses $k-1 = 3$ digits) and dropped the leftover digits `89` at the end of Row 1!"
+        "text": "$42,\\; 1000,\\; 715,\\; 893$",
+        "distractorReason": "Correct! Grouping into $d = 3$ digits continuously across the row break gives: $042 = 42$ (1st), $000 = 1000$ (2nd), $042$ (duplicate, skip), $715$ (3rd), and trailing `89` of Row 1 + first digit `3` of Row 2 $= 893$ (4th)!",
+        "isCorrect": true
       },
       {
         "letter": "C",
         "text": "$42,\\; 1000,\\; 42,\\; 715$",
-        "distractorReason": "Trap: Included duplicate student $042 = 42$ a second time when sampling is without replacement."
+        "distractorReason": "Trap: Included duplicate student $042 = 42$ a second time when sampling is without replacement.",
+        "isCorrect": false
       },
       {
         "letter": "D",
-        "text": "$420,\\; 427,\\; 158,\\; 936$",
-        "distractorReason": "Trap: Dropped the leading zero in $042$, shifting every 3-digit boundary by one digit."
+        "text": "$42,\\; 715,\\; 360,\\; 411$",
+        "distractorReason": "Trap: Incorrectly skipped $000$ (which represents $N = 1000$ when $N = 10^3$ uses $k-1 = 3$ digits) and dropped the leftover digits `89` at the end of Row 1!",
+        "isCorrect": false
       },
       {
         "letter": "E",
-        "text": "$715,\\; 893,\\; 604,\\; 112$",
-        "distractorReason": "Trap: Falsely restricted the valid pool to $100\\text{--}999$, skipping $042$ and $000$!"
+        "text": "$420,\\; 427,\\; 158,\\; 936$",
+        "distractorReason": "Trap: Dropped the leading zero in $042$, shifting every 3-digit boundary by one digit.",
+        "isCorrect": false
+      }
+    ],
+    "correctLetter": "B",
+    "solutionSteps": [
+      "For a power-of-10 population $N = 10^3 = 1000$ using $k-1 = 3$ digits, the valid pool is $001\\text{--}999$ (for units $1\\text{--}999$) plus $000$ representing unit $N = 1000$.",
+      "Concatenate Row 1 (`04200004271589`, 14 digits) and Row 2 (`3604112780051924`, 16 digits) into a single continuous stream without dropping leftover digits at the end of Row 1: `042 | 000 | 042 | 715 | 893 | 604 | ...`.",
+      "Evaluate each 3-digit block without replacement: $042 \\to 42$ (1st), $000 \\to 1000$ (2nd), $042$ (duplicate, skip), $715$ (3rd), and $893$ (4th, formed from trailing `89` of Row 1 and `3` of Row 2)."
+    ],
+    "keyFormula": "N = 10^k \\implies d = k-1\\text{ digits with } 00\\dots0 \\equiv N,\\quad \\text{continuous concatenation across row breaks}"
+  },
+  {
+    "id": "SYN-CH2-Q05",
+    "sourcePaper": "STTN122 Exam Synthesis (Ch 2)",
+    "year": 2026,
+    "questionNumber": "Q05",
+    "chapter": 2,
+    "subtopic": "Inferential Statistics, Parameters & Estimators",
+    "difficulty": "Easy",
+    "stem": "Consider the following statements:<br>i. Inferential statistics uses sample statistics to draw conclusions about population parameters.<br>ii. In a study of all registered NWU students, the average age calculated from a single randomly selected lecture group of $45$ students is a parameter.<br>iii. When the sample mean $\\bar{X}$ is used as a rule to estimate the population mean $\\mu$, $\\bar{X}$ is an estimator (and a statistic), while $\\mu$ is a parameter.<br>iv. Descriptive statistics alone is sufficient to quantify the margin of error when generalizing from a sample to a population.<br><br>Which of the statement(s) above is/are <strong>correct</strong>?",
+    "svgDiagram": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "i and iii",
+        "isCorrect": true,
+        "distractorReason": "Correct! Inferential statistics generalizes from sample statistics to population parameters (i is true), and $\\bar{X}$ computed from a sample is a statistic/estimator used to estimate the unknown population parameter $\\mu$ (iii is true)."
+      },
+      {
+        "letter": "B",
+        "text": "ii and iii",
+        "isCorrect": false,
+        "distractorReason": "Trap: Statement ii is false (the group of $45$ students is a sample, so its mean is a statistic), and statement i is omitted."
+      },
+      {
+        "letter": "C",
+        "text": "i, iii and iv",
+        "isCorrect": false,
+        "distractorReason": "Trap: Statement iv is false because quantifying sampling error and generalizing to a population requires inferential statistics, not descriptive methods alone."
+      },
+      {
+        "letter": "D",
+        "text": "iii only",
+        "isCorrect": false,
+        "distractorReason": "Trap: Statement i is also correct, as inferential statistics specifically deals with drawing conclusions about population parameters from sample data."
+      },
+      {
+        "letter": "E",
+        "text": "i and ii",
+        "isCorrect": false,
+        "distractorReason": "Trap: Statement ii is false because an average computed from a sample of $45$ students is a statistic, not a population parameter."
       }
     ],
     "correctLetter": "A",
     "solutionSteps": [
-      "For a power-of-10 population $N = 10^3 = 1000$ using $k-1 = 3$ digits, the valid pool is $001\\text{--}999$ (for units $1\\text{--}999$) plus $000$ representing unit $N = 1000$.",
-      "Concatenate Row 1 (`04200004271589`, 14 digits) and Row 2 (`3604112780051924`, 16 digits) into a single continuous stream without dropping leftover digits at the end of Row 1: `042 | 000 | 042 | 715 | 893 | 604 | ...`.",
-      "Evaluate each 3-digit block without replacement: $042 \\to 42$ (1st), $000 \\to 1000$ (2nd), $042$ (duplicate, skip), $715$ (3rd), and $893$ (4th, formed from trailing `89` of Row 1 and `3` of Row 2) (Option A)."
+      "Evaluate statement i: Making conclusions or predictions about an entire population from sample data is the core definition of inferential statistics. True.",
+      "Evaluate statement ii: A single lecture group of $45$ students is only a subset (sample) of all NWU students, so its average age is a sample statistic ($\\bar{x}$), not a parameter ($\\mu$). False.",
+      "Evaluate statement iii: $\\bar{X}$ is a function of sample observations (hence both a statistic and an estimator), whereas $\\mu$ is a fixed numerical characteristic of the population (a parameter). True.",
+      "Evaluate statement iv: Descriptive statistics summarizes and displays observed data; it cannot measure uncertainty when inferring beyond the sample. False.",
+      "Therefore, only statements i and iii are correct."
     ],
-    "keyFormula": "N = 10^k \\implies d = k-1\\text{ digits with } 00\\dots0 \\equiv N,\\quad \\text{continuous concatenation across row breaks}"
+    "keyFormula": "\\text{Sample Statistic } (\\bar{X},\\; S^2,\\; \\hat{P}) \\longrightarrow \\text{Population Parameter } (\\mu,\\; \\sigma^2,\\; \\pi)"
+  },
+  {
+    "id": "SYN-CH2-Q06",
+    "sourcePaper": "STTN122 Exam Synthesis (Ch 2)",
+    "year": 2026,
+    "questionNumber": "Q06",
+    "chapter": 2,
+    "subtopic": "Measurement Scales (Nominal, Ordinal, Interval, Ratio)",
+    "difficulty": "Medium",
+    "stem": "Consider the following variables recorded in a student health survey:<br>i. Student university number (e.g., $34819205$)<br>ii. Final letter grade in STTN122 (Fail, Pass, Distinction)<br>iii. Body temperature measured in degrees Celsius ($^\\circ\\text{C}$)<br>iv. Weekly time spent exercising (in minutes)<br><br>Which of the following statements is <strong>incorrect</strong>?",
+    "svgDiagram": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "i is measured on the nominal scale.",
+        "isCorrect": false,
+        "distractorReason": "This statement is true: a student number serves purely as an identification label with no meaningful numeric ordering or arithmetic magnitude."
+      },
+      {
+        "letter": "B",
+        "text": "ii is measured on the ordinal scale.",
+        "isCorrect": false,
+        "distractorReason": "This statement is true: Fail < Pass < Distinction represents a clear ranking order without fixed numerical intervals between categories."
+      },
+      {
+        "letter": "C",
+        "text": "iv is measured on the ratio scale.",
+        "isCorrect": false,
+        "distractorReason": "This statement is true: weekly exercise duration in minutes has a true zero ($0$ minutes means no exercise) and meaningful ratios ($60$ min is twice $30$ min)."
+      },
+      {
+        "letter": "D",
+        "text": "i is qualitative data whereas iv is quantitative continuous data.",
+        "isCorrect": false,
+        "distractorReason": "This statement is true: identification codes are qualitative (nominal), whereas time in minutes is quantitative continuous."
+      },
+      {
+        "letter": "E",
+        "text": "iii is measured on the ratio scale.",
+        "isCorrect": true,
+        "distractorReason": "Correct! Temperature in degrees Celsius ($^\\circ\\text{C}$) has an arbitrary zero point ($0^\\circ\\text{C}$ does not mean a complete absence of heat), so it is measured on the interval scale, not the ratio scale."
+      }
+    ],
+    "correctLetter": "E",
+    "solutionSteps": [
+      "Classify each variable on Stevens' four measurement scales:",
+      "Variable i (Student number): purely an identifier/label with no mathematical meaning -> Nominal scale (qualitative).",
+      "Variable ii (Fail, Pass, Distinction): ordered performance categories without equal numerical spacing -> Ordinal scale.",
+      "Variable iii (Temperature in $^\\circ\\text{C}$): equal intervals ($1^\\circ\\text{C}$ step is constant), but $0^\\circ\\text{C}$ is arbitrary (not absolute zero) -> Interval scale, NOT ratio scale.",
+      "Variable iv (Exercise time in minutes): true zero ($0$ minutes = absence of exercise) and meaningful ratios -> Ratio scale (continuous quantitative).",
+      "Hence the incorrect statement is that iii is measured on the ratio scale."
+    ],
+    "keyFormula": "\\text{Nominal (labels)} \\subset \\text{Ordinal (rank)} \\subset \\text{Interval (no true } 0\\text{)} \\subset \\text{Ratio (true } 0\\text{)}"
+  },
+  {
+    "id": "SYN-CH2-Q07",
+    "sourcePaper": "STTN122 Exam Synthesis (Ch 2)",
+    "year": 2026,
+    "questionNumber": "Q07",
+    "chapter": 2,
+    "subtopic": "Proportional Stratified Sampling Requirements",
+    "difficulty": "Medium",
+    "stem": "Suppose a researcher wants to draw a proportionally stratified random sample and needs to calculate the exact sample size $n_\\ell$ to be selected from a <strong>specific stratum $\\ell$</strong>. Which combination of the information listed below is <strong>sufficient</strong> on its own to compute $n_\\ell$?<br><br>i. Number of elements in each stratum in the population ($N_1, N_2, \\dots, N_k$)<br>ii. Number of elements in the specific stratum in the population ($N_\\ell$)<br>iii. Number of elements in each stratum in the sample<br>iv. The proportion of the population belonging to the specific stratum ($N_\\ell / N$)<br>v. Total sample size ($n$)<br>vi. Total population size ($N$)<br><br>Consider only the combinations given below.",
+    "svgDiagram": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "ii and vi",
+        "isCorrect": false,
+        "distractorReason": "Trap: Knowing $N_\\ell$ and $N$ gives the stratum weight $N_\\ell / N$, but without the total sample size $n$ (v) you cannot determine $n_\\ell$."
+      },
+      {
+        "letter": "B",
+        "text": "ii and v",
+        "isCorrect": false,
+        "distractorReason": "Trap: Knowing only $N_\\ell$ and $n$ is insufficient because the total population size $N$ (or all other stratum sizes $N_1, \\dots, N_k$) is missing."
+      },
+      {
+        "letter": "C",
+        "text": "iii and vi",
+        "isCorrect": false,
+        "distractorReason": "Trap: Knowing the sample allocations of other strata without knowing total $n$ or stratum proportions in the population does not determine $n_\\ell$ via proportional allocation (and if iii already includes $n_\\ell$, vi is irrelevant)."
+      },
+      {
+        "letter": "D",
+        "text": "iv and v",
+        "isCorrect": true,
+        "distractorReason": "Correct! Proportional allocation requires $n_\\ell = \\left(\\frac{N_\\ell}{N}\\right) n$. Knowing the specific stratum's population proportion $N_\\ell/N$ (iv) and the total sample size $n$ (v) immediately determines $n_\\ell$ (note that i and v also work, as do ii, v, and vi, which are not listed)."
+      },
+      {
+        "letter": "E",
+        "text": "i and vi",
+        "isCorrect": false,
+        "distractorReason": "Trap: Knowing all stratum population sizes ($N_1, \\dots, N_k$) already determines $N = \\sum N_j$, so vi is redundant, and total sample size $n$ (v) is still missing."
+      }
+    ],
+    "correctLetter": "D",
+    "solutionSteps": [
+      "Recall the proportional stratified allocation formula on the formula sheet: $$n_\\ell = \\frac{N_\\ell}{N} \\times n$$",
+      "Notice two equivalent ways to evaluate $\\frac{N_\\ell}{N} \\times n$: either know $N_\\ell$, $N$, and $n$ individually (ii, v, vi — or i and v since $N = \\sum N_j$), OR directly know the stratum proportion $\\frac{N_\\ell}{N}$ (iv) together with total sample size $n$ (v).",
+      "Checking the listed combinations, only 'iv and v' provides everything required to calculate $n_\\ell$."
+    ],
+    "keyFormula": "n_\\ell = \\frac{N_\\ell}{N} \\times n"
+  },
+  {
+    "id": "SYN-CH3-Q02",
+    "sourcePaper": "STTN122 Exam Synthesis (Ch 3)",
+    "year": 2026,
+    "questionNumber": "Q02",
+    "chapter": 3,
+    "subtopic": "Cumulative Frequency Table & Proportions",
+    "difficulty": "Medium",
+    "stem": "The test scores of a group of STTN122 students are summarised in the partially completed cumulative frequency table below (where `***` denotes missing entries):<br><table class='data-table'><thead><tr><th>Class</th><th>Class Boundaries</th><th>Frequency ($f$)</th><th>Cumulative Frequency ($F$)</th><th>Relative Cumulative Frequency ($R$)</th></tr></thead><tbody><tr><td>$1$</td><td>$< 40$</td><td>$0$</td><td>$0$</td><td>$0.00$</td></tr><tr><td>$2$</td><td>$< 50$</td><td>$4$</td><td>$4$</td><td>$0.08$</td></tr><tr><td>$3$</td><td>$< 60$</td><td>$9$</td><td>$13$</td><td>$0.26$</td></tr><tr><td>$4$</td><td>$< 70$</td><td><code>***</code></td><td><code>***</code></td><td><code>***</code></td></tr><tr><td>$5$</td><td>$< 80$</td><td>$11$</td><td>$36$</td><td>$0.72$</td></tr><tr><td>$6$</td><td>$< 90$</td><td>$8$</td><td><code>***</code></td><td>$0.88$</td></tr><tr><td>$7$</td><td>$< 100$</td><td>$6$</td><td><code>***</code></td><td>$1.00$</td></tr></tbody></table>What are the <strong>class midpoint and frequency of Class $4$</strong>, and what <strong>proportion of students scored at least $80$</strong>?",
+    "svgDiagram": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Midpoint $= 65$, $f_4 = 12$, proportion $\\geq 80 = 0.28$",
+        "isCorrect": true,
+        "distractorReason": "Correct! From Class $5$, $F_5 = 36$ and $f_5 = 11$, so $F_4 = 36 - 11 = 25$ and $f_4 = 25 - 13 = 12$. Class $4$ spans $[60; 70)$, giving midpoint $65$, and $P(\\ge 80) = 1 - R_5 = 1 - 0.72 = 0.28$."
+      },
+      {
+        "letter": "B",
+        "text": "Midpoint $= 65$, $f_4 = 14$, proportion $\\geq 80 = 0.12$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Uses $1 - 0.88 = 0.12$ (proportion $\\ge 90$) and miscomputes $f_4$ as $50 - 36$."
+      },
+      {
+        "letter": "C",
+        "text": "Midpoint $= 65$, $f_4 = 12$, proportion $\\geq 80 = 0.72$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Reports the cumulative proportion scoring *less than* $80$ ($0.72$) instead of the complement ($1 - 0.72 = 0.28$)."
+      },
+      {
+        "letter": "D",
+        "text": "Midpoint $= 65$, $f_4 = 25$, proportion $\\geq 80 = 0.28$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Confuses the cumulative frequency $F_4 = 25$ with the class frequency $f_4 = 12$."
+      },
+      {
+        "letter": "E",
+        "text": "Midpoint $= 70$, $f_4 = 12$, proportion $\\geq 80 = 0.28$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Uses the upper class boundary ($70$) as the midpoint instead of $\\frac{60 + 70}{2} = 65$."
+      }
+    ],
+    "correctLetter": "A",
+    "solutionSteps": [
+      "Find total sample size $n$: from Class $2$, $F_2 / n = 4 / n = 0.08 \\implies n = 50$ (confirmed by $F_5 = 36 \\implies 36 + 8 + 6 = 50$).",
+      "Work backwards from Class $5$: $F_4 = F_5 - f_5 = 36 - 11 = 25$.",
+      "Subtract $F_3 = 13$ to get Class $4$'s frequency: $f_4 = F_4 - F_3 = 25 - 13 = 12$.",
+      "Class $4$ lies between boundary $< 60$ and $< 70$, so its midpoint is $m_4 = \\frac{60 + 70}{2} = 65$.",
+      "The proportion scoring at least $80$ is $1 - P(X < 80) = 1 - 0.72 = \\frac{8 + 6}{50} = 0.28$."
+    ],
+    "keyFormula": "F_k = F_{k-1} + f_k, \\quad m_k = \\frac{L_k + U_k}{2}, \\quad P(X \\ge U_5) = 1 - R_5"
+  },
+  {
+    "id": "SYN-CH3-Q03",
+    "sourcePaper": "STTN122 Exam Synthesis (Ch 3)",
+    "year": 2026,
+    "questionNumber": "Q03",
+    "chapter": 3,
+    "subtopic": "Sturges' Rule & Class Width Determination",
+    "difficulty": "Medium",
+    "stem": "A researcher collects $n = 120$ continuous observations ranging from a minimum of $19$ to a maximum of $82$. Using the canonical STTN122 Sturges' rule formula $k = 1 + 1.4\\ln(n)$ (rounded to the nearest integer) and class width formula $w = R / k$, what are the number of classes $k$ and the unrounded class width $w$?",
+    "svgDiagram": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "$k = 6$ classes and $w = 10.500$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Used $\\log_{10}(120)$ with the $1.4$ coefficient ($1 + 1.4\\log_{10}(120) \\approx 3.9$) or misapplied the logarithm base."
+      },
+      {
+        "letter": "B",
+        "text": "$k = 8$ classes and $w = 8.180$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Divided $R = 63$ by the unrounded $k = 7.702$ instead of the integer number of classes $8$."
+      },
+      {
+        "letter": "C",
+        "text": "$k = 8$ classes and $w = 7.875$",
+        "isCorrect": true,
+        "distractorReason": "Correct! $k = 1 + 1.4\\ln(120) = 7.702 \\approx 8$ classes, Range $R = 82 - 19 = 63$, so $w = \\frac{63}{8} = 7.875$."
+      },
+      {
+        "letter": "D",
+        "text": "$k = 8$ classes and $w = 10.250$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Computed $R = 82$ (forgot to subtract $x_{\\min} = 19$) and divided by $8$."
+      },
+      {
+        "letter": "E",
+        "text": "$k = 7$ classes and $w = 9.000$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Truncated $k = 7.702$ down to $7$ instead of rounding to $8$, giving $63 / 7 = 9.000$."
+      }
+    ],
+    "correctLetter": "C",
+    "solutionSteps": [
+      "Apply Sturges' rule from the formula sheet: $$k = 1 + 1.4\\ln(120) = 1 + 1.4(4.7875) = 7.7025 \\approx 8$$",
+      "Compute the range: $$R = x_{\\max} - x_{\\min} = 82 - 19 = 63$$",
+      "Compute the class width: $$w = \\frac{R}{k} = \\frac{63}{8} = 7.875$$ (which would typically be rounded up to $8$ or $10$ when constructing neat boundaries)."
+    ],
+    "keyFormula": "k = 1 + 1.4\\ln(n), \\quad w = \\frac{R}{k} = \\frac{x_{\\max} - x_{\\min}}{k}"
+  },
+  {
+    "id": "SYN-CH3-Q04",
+    "sourcePaper": "STTN122 Exam Synthesis (Ch 3)",
+    "year": 2026,
+    "questionNumber": "Q04",
+    "chapter": 3,
+    "subtopic": "Reading & Interpreting a Cumulative Frequency Polygon (Ogive)",
+    "difficulty": "Medium",
+    "stem": "The cumulative frequency polygon (less-than ogive) below summarizes the delivery times (in minutes) of $n = 60$ online grocery orders. What percentage of orders took <strong>at least $30$ minutes but less than $50$ minutes</strong>?",
+    "svgDiagram": "<svg class=\"scalable-graph-svg\" width=\"100%\" viewBox=\"0 0 720 420\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%; height:auto; display:block; margin:0 auto; font-family:Inter,system-ui,sans-serif; background:#ffffff; border:1.5px solid #94a3b8; border-radius:10px;\">\n  <text x=\"380\" y=\"30\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#0f172a\">Less-Than Cumulative Frequency Polygon (Delivery Times)</text>\n  <text x=\"380\" y=\"50\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"#475569\">Gridlines: every 5 units of F (vertical) and every 5 minutes (horizontal)</text>\n  <g stroke=\"#e2e8f0\" stroke-width=\"0.85\">\n    <line x1=\"95.0\" y1=\"327.1\" x2=\"665.0\" y2=\"327.1\"/>\n    <line x1=\"95.0\" y1=\"304.2\" x2=\"665.0\" y2=\"304.2\"/>\n    <line x1=\"95.0\" y1=\"281.2\" x2=\"665.0\" y2=\"281.2\"/>\n    <line x1=\"95.0\" y1=\"258.3\" x2=\"665.0\" y2=\"258.3\"/>\n    <line x1=\"95.0\" y1=\"235.4\" x2=\"665.0\" y2=\"235.4\"/>\n    <line x1=\"95.0\" y1=\"212.5\" x2=\"665.0\" y2=\"212.5\"/>\n    <line x1=\"95.0\" y1=\"189.6\" x2=\"665.0\" y2=\"189.6\"/>\n    <line x1=\"95.0\" y1=\"166.7\" x2=\"665.0\" y2=\"166.7\"/>\n    <line x1=\"95.0\" y1=\"143.8\" x2=\"665.0\" y2=\"143.8\"/>\n    <line x1=\"95.0\" y1=\"120.8\" x2=\"665.0\" y2=\"120.8\"/>\n    <line x1=\"95.0\" y1=\"97.9\" x2=\"665.0\" y2=\"97.9\"/>\n    <line x1=\"95.0\" y1=\"75.0\" x2=\"665.0\" y2=\"75.0\"/>\n    <line x1=\"152.0\" y1=\"75.0\" x2=\"152.0\" y2=\"350.0\"/>\n    <line x1=\"209.0\" y1=\"75.0\" x2=\"209.0\" y2=\"350.0\"/>\n    <line x1=\"266.0\" y1=\"75.0\" x2=\"266.0\" y2=\"350.0\"/>\n    <line x1=\"323.0\" y1=\"75.0\" x2=\"323.0\" y2=\"350.0\"/>\n    <line x1=\"380.0\" y1=\"75.0\" x2=\"380.0\" y2=\"350.0\"/>\n    <line x1=\"437.0\" y1=\"75.0\" x2=\"437.0\" y2=\"350.0\"/>\n    <line x1=\"494.0\" y1=\"75.0\" x2=\"494.0\" y2=\"350.0\"/>\n    <line x1=\"551.0\" y1=\"75.0\" x2=\"551.0\" y2=\"350.0\"/>\n    <line x1=\"608.0\" y1=\"75.0\" x2=\"608.0\" y2=\"350.0\"/>\n    <line x1=\"665.0\" y1=\"75.0\" x2=\"665.0\" y2=\"350.0\"/>\n  </g>\n  <g stroke=\"#cbd5e1\" stroke-width=\"1.2\">\n    <line x1=\"95.0\" y1=\"350.0\" x2=\"665.0\" y2=\"350.0\"/>\n    <line x1=\"95.0\" y1=\"304.2\" x2=\"665.0\" y2=\"304.2\"/>\n    <line x1=\"95.0\" y1=\"258.3\" x2=\"665.0\" y2=\"258.3\"/>\n    <line x1=\"95.0\" y1=\"212.5\" x2=\"665.0\" y2=\"212.5\"/>\n    <line x1=\"95.0\" y1=\"166.7\" x2=\"665.0\" y2=\"166.7\"/>\n    <line x1=\"95.0\" y1=\"120.8\" x2=\"665.0\" y2=\"120.8\"/>\n    <line x1=\"95.0\" y1=\"75.0\" x2=\"665.0\" y2=\"75.0\"/>\n    <line x1=\"95.0\" y1=\"75.0\" x2=\"95.0\" y2=\"350.0\"/>\n    <line x1=\"209.0\" y1=\"75.0\" x2=\"209.0\" y2=\"350.0\"/>\n    <line x1=\"323.0\" y1=\"75.0\" x2=\"323.0\" y2=\"350.0\"/>\n    <line x1=\"437.0\" y1=\"75.0\" x2=\"437.0\" y2=\"350.0\"/>\n    <line x1=\"551.0\" y1=\"75.0\" x2=\"551.0\" y2=\"350.0\"/>\n    <line x1=\"665.0\" y1=\"75.0\" x2=\"665.0\" y2=\"350.0\"/>\n  </g>\n  <line x1=\"95.0\" y1=\"350.0\" x2=\"665.0\" y2=\"350.0\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <line x1=\"95.0\" y1=\"75.0\" x2=\"95.0\" y2=\"350.0\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <text x=\"95.0\" y=\"372.0\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">10</text>\n  <text x=\"209.0\" y=\"372.0\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">20</text>\n  <text x=\"323.0\" y=\"372.0\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">30</text>\n  <text x=\"437.0\" y=\"372.0\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">40</text>\n  <text x=\"551.0\" y=\"372.0\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">50</text>\n  <text x=\"665.0\" y=\"372.0\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">60</text>\n  <text x=\"85.0\" y=\"354.0\" text-anchor=\"end\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">0</text>\n  <text x=\"85.0\" y=\"308.2\" text-anchor=\"end\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">10</text>\n  <text x=\"85.0\" y=\"262.3\" text-anchor=\"end\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">20</text>\n  <text x=\"85.0\" y=\"216.5\" text-anchor=\"end\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">30</text>\n  <text x=\"85.0\" y=\"170.7\" text-anchor=\"end\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">40</text>\n  <text x=\"85.0\" y=\"124.8\" text-anchor=\"end\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">50</text>\n  <text x=\"85.0\" y=\"79.0\" text-anchor=\"end\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">60</text>\n  <text x=\"380.0\" y=\"396\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#0f172a\">Delivery time (minutes)</text>\n  <text x=\"28\" y=\"212.5\" text-anchor=\"middle\" transform=\"rotate(-90 28 212.5)\" font-size=\"14\" font-weight=\"800\" fill=\"#0f172a\">Cumulative frequency (F)</text>\n  <polyline fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\" points=\"95.0,350.0 209.0,313.3 323.0,249.2 437.0,148.3 551.0,93.3 665.0,75.0\"/>\n  <circle cx=\"95.0\" cy=\"350.0\" r=\"5\" fill=\"#1d4ed8\" stroke=\"#ffffff\" stroke-width=\"1.5\"/>\n  <text x=\"95.0\" y=\"339.0\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e3a8a\">(10, 0)</text>\n  <circle cx=\"209.0\" cy=\"313.3\" r=\"5\" fill=\"#1d4ed8\" stroke=\"#ffffff\" stroke-width=\"1.5\"/>\n  <text x=\"209.0\" y=\"302.3\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e3a8a\">(20, 8)</text>\n  <circle cx=\"323.0\" cy=\"249.2\" r=\"5\" fill=\"#1d4ed8\" stroke=\"#ffffff\" stroke-width=\"1.5\"/>\n  <text x=\"323.0\" y=\"238.2\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e3a8a\">(30, 22)</text>\n  <circle cx=\"437.0\" cy=\"148.3\" r=\"5\" fill=\"#1d4ed8\" stroke=\"#ffffff\" stroke-width=\"1.5\"/>\n  <text x=\"437.0\" y=\"137.3\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e3a8a\">(40, 44)</text>\n  <circle cx=\"551.0\" cy=\"93.3\" r=\"5\" fill=\"#1d4ed8\" stroke=\"#ffffff\" stroke-width=\"1.5\"/>\n  <text x=\"551.0\" y=\"82.3\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e3a8a\">(50, 56)</text>\n  <circle cx=\"665.0\" cy=\"75.0\" r=\"5\" fill=\"#1d4ed8\" stroke=\"#ffffff\" stroke-width=\"1.5\"/>\n  <text x=\"665.0\" y=\"64.0\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e3a8a\">(60, 60)</text>\n</svg>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$63.33\\%$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Computed $1 - \\frac{22}{60} = 63.33\\%$, which includes orders $\\geq 50$ minutes."
+      },
+      {
+        "letter": "B",
+        "text": "$93.33\\%$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Used $F(50) = 56$ ($\\frac{56}{60} = 93.33\\%$) without subtracting $F(30) = 22$."
+      },
+      {
+        "letter": "C",
+        "text": "$34.00\\%$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Reported the raw frequency difference $56 - 22 = 34$ as a percentage instead of dividing by $n = 60$."
+      },
+      {
+        "letter": "D",
+        "text": "$36.67\\%$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Read only $F(30) = 22$ ($\\frac{22}{60} = 36.67\\%$), which is the percentage taking *less* than $30$ minutes."
+      },
+      {
+        "letter": "E",
+        "text": "$56.67\\%$",
+        "isCorrect": true,
+        "distractorReason": "Correct! From the ogive, $F(50) = 56$ and $F(30) = 22$, so $56 - 22 = 34$ orders fall in $[30; 50)$, giving $\\frac{34}{60} \\times 100\\% = 56.67\\%$."
+      }
+    ],
+    "correctLetter": "E",
+    "solutionSteps": [
+      "Read the cumulative frequencies at the interval boundaries from the ogive: $F(30) = 22$ and $F(50) = 56$ (with total $n = F(60) = 60$).",
+      "Find the number of orders in $[30; 50)$: $$f_{[30, 50)} = F(50) - F(30) = 56 - 22 = 34$$",
+      "Convert to a percentage of $n = 60$: $$\\frac{34}{60} \\times 100\\% = 56.67\\%$$"
+    ],
+    "keyFormula": "\\%(a \\le X < b) = \\frac{F(b) - F(a)}{n} \\times 100\\%"
+  },
+  {
+    "id": "SYN-CH4-Q02",
+    "sourcePaper": "STTN122 Exam Synthesis (Ch 4)",
+    "year": 2026,
+    "questionNumber": "Q02",
+    "chapter": 4,
+    "subtopic": "Ungrouped Quartiles via Position Interpolation",
+    "difficulty": "Medium",
+    "stem": "The number of customer queries handled per hour over $8$ shifts is recorded below:<br>$$44,\\quad 18,\\quad 37,\\quad 56,\\quad 25,\\quad 49,\\quad 29,\\quad 61$$Using the linear interpolation formula $h^{\\text{th}} + b\\bigl((h+1)^{\\text{th}} - h^{\\text{th}}\\bigr)$, calculate the first quartile ($q_1$) and third quartile ($q_3$).",
+    "svgDiagram": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "$q_1 = 27.00$ and $q_3 = 52.50$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Simply averaged the $2$nd & $3$rd values and the $6$th & $7$th values ($b = 0.5$) instead of using $b = 0.25$ and $b = 0.75$."
+      },
+      {
+        "letter": "B",
+        "text": "$q_1 = 26.00$ and $q_3 = 54.25$",
+        "isCorrect": true,
+        "distractorReason": "Correct! Ordering the data gives $18, 25, 29, 37, 44, 49, 56, 61$. Position $q_1 = \\frac{8+1}{4} = 2.25 \\implies 25 + 0.25(29-25) = 26.00$; position $q_3 = \\frac{3(8+1)}{4} = 6.75 \\implies 49 + 0.75(56-49) = 54.25$."
+      },
+      {
+        "letter": "C",
+        "text": "$q_1 = 29.50$ and $q_3 = 44.00$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Applied the interpolation formula directly to the *unsorted* list ($18 + 0.25(37-18)$ and $49 + 0.75(29-49)$)."
+      },
+      {
+        "letter": "D",
+        "text": "$q_1 = 21.50$ and $q_3 = 52.50$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Used $n/4 = 2$ and $3n/4 = 6$ (yielding $25$ and $49$), or forgot to sort the observations before interpolating."
+      },
+      {
+        "letter": "E",
+        "text": "$q_1 = 25.00$ and $q_3 = 49.00$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Truncated the positions $2.25 \\to 2$ and $6.75 \\to 6$ instead of interpolating the fractional parts $0.25$ and $0.75$."
+      }
+    ],
+    "correctLetter": "B",
+    "solutionSteps": [
+      "First sort the $n = 8$ observations in ascending order: $$18,\\; 25,\\; 29,\\; 37,\\; 44,\\; 49,\\; 56,\\; 61$$",
+      "Locate $q_1$: position $= \\frac{n+1}{4} = \\frac{9}{4} = 2.25$. Thus $h = 2$, $b = 0.25$: $$q_1 = 25 + 0.25(29 - 25) = 26.00$$",
+      "Locate $q_3$: position $= \\frac{3(n+1)}{4} = \\frac{27}{4} = 6.75$. Thus $h = 6$, $b = 0.75$: $$q_3 = 49 + 0.75(56 - 49) = 49 + 5.25 = 54.25$$"
+    ],
+    "keyFormula": "\\text{Pos}(q_1) = \\frac{n+1}{4}, \\quad \\text{Pos}(q_3) = \\frac{3(n+1)}{4}, \\quad h^{\\text{th}} + b\\bigl((h+1)^{\\text{th}} - h^{\\text{th}}\\bigr)"
+  },
+  {
+    "id": "SYN-CH4-Q03",
+    "sourcePaper": "STTN122 Exam Synthesis (Ch 4)",
+    "year": 2026,
+    "questionNumber": "Q03",
+    "chapter": 4,
+    "subtopic": "Median Interpolation from a Cumulative Frequency Polygon (Ogive)",
+    "difficulty": "Medium",
+    "stem": "Using the cumulative frequency polygon (less-than ogive) of $n = 60$ delivery times below and the linear interpolation formula $\\frac{P_2 - P_1}{T_2 - T_1} = \\frac{P - P_1}{T_g - T_1}$, estimate the <strong>median ($M_e$)</strong> delivery time.",
+    "svgDiagram": "<svg class=\"scalable-graph-svg\" width=\"100%\" viewBox=\"0 0 720 420\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%; height:auto; display:block; margin:0 auto; font-family:Inter,system-ui,sans-serif; background:#ffffff; border:1.5px solid #94a3b8; border-radius:10px;\">\n  <text x=\"380\" y=\"30\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#0f172a\">Less-Than Cumulative Frequency Polygon (Delivery Times)</text>\n  <text x=\"380\" y=\"50\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"#475569\">Gridlines: every 5 units of F (vertical) and every 5 minutes (horizontal)</text>\n  <g stroke=\"#e2e8f0\" stroke-width=\"0.85\">\n    <line x1=\"95.0\" y1=\"327.1\" x2=\"665.0\" y2=\"327.1\"/>\n    <line x1=\"95.0\" y1=\"304.2\" x2=\"665.0\" y2=\"304.2\"/>\n    <line x1=\"95.0\" y1=\"281.2\" x2=\"665.0\" y2=\"281.2\"/>\n    <line x1=\"95.0\" y1=\"258.3\" x2=\"665.0\" y2=\"258.3\"/>\n    <line x1=\"95.0\" y1=\"235.4\" x2=\"665.0\" y2=\"235.4\"/>\n    <line x1=\"95.0\" y1=\"212.5\" x2=\"665.0\" y2=\"212.5\"/>\n    <line x1=\"95.0\" y1=\"189.6\" x2=\"665.0\" y2=\"189.6\"/>\n    <line x1=\"95.0\" y1=\"166.7\" x2=\"665.0\" y2=\"166.7\"/>\n    <line x1=\"95.0\" y1=\"143.8\" x2=\"665.0\" y2=\"143.8\"/>\n    <line x1=\"95.0\" y1=\"120.8\" x2=\"665.0\" y2=\"120.8\"/>\n    <line x1=\"95.0\" y1=\"97.9\" x2=\"665.0\" y2=\"97.9\"/>\n    <line x1=\"95.0\" y1=\"75.0\" x2=\"665.0\" y2=\"75.0\"/>\n    <line x1=\"152.0\" y1=\"75.0\" x2=\"152.0\" y2=\"350.0\"/>\n    <line x1=\"209.0\" y1=\"75.0\" x2=\"209.0\" y2=\"350.0\"/>\n    <line x1=\"266.0\" y1=\"75.0\" x2=\"266.0\" y2=\"350.0\"/>\n    <line x1=\"323.0\" y1=\"75.0\" x2=\"323.0\" y2=\"350.0\"/>\n    <line x1=\"380.0\" y1=\"75.0\" x2=\"380.0\" y2=\"350.0\"/>\n    <line x1=\"437.0\" y1=\"75.0\" x2=\"437.0\" y2=\"350.0\"/>\n    <line x1=\"494.0\" y1=\"75.0\" x2=\"494.0\" y2=\"350.0\"/>\n    <line x1=\"551.0\" y1=\"75.0\" x2=\"551.0\" y2=\"350.0\"/>\n    <line x1=\"608.0\" y1=\"75.0\" x2=\"608.0\" y2=\"350.0\"/>\n    <line x1=\"665.0\" y1=\"75.0\" x2=\"665.0\" y2=\"350.0\"/>\n  </g>\n  <g stroke=\"#cbd5e1\" stroke-width=\"1.2\">\n    <line x1=\"95.0\" y1=\"350.0\" x2=\"665.0\" y2=\"350.0\"/>\n    <line x1=\"95.0\" y1=\"304.2\" x2=\"665.0\" y2=\"304.2\"/>\n    <line x1=\"95.0\" y1=\"258.3\" x2=\"665.0\" y2=\"258.3\"/>\n    <line x1=\"95.0\" y1=\"212.5\" x2=\"665.0\" y2=\"212.5\"/>\n    <line x1=\"95.0\" y1=\"166.7\" x2=\"665.0\" y2=\"166.7\"/>\n    <line x1=\"95.0\" y1=\"120.8\" x2=\"665.0\" y2=\"120.8\"/>\n    <line x1=\"95.0\" y1=\"75.0\" x2=\"665.0\" y2=\"75.0\"/>\n    <line x1=\"95.0\" y1=\"75.0\" x2=\"95.0\" y2=\"350.0\"/>\n    <line x1=\"209.0\" y1=\"75.0\" x2=\"209.0\" y2=\"350.0\"/>\n    <line x1=\"323.0\" y1=\"75.0\" x2=\"323.0\" y2=\"350.0\"/>\n    <line x1=\"437.0\" y1=\"75.0\" x2=\"437.0\" y2=\"350.0\"/>\n    <line x1=\"551.0\" y1=\"75.0\" x2=\"551.0\" y2=\"350.0\"/>\n    <line x1=\"665.0\" y1=\"75.0\" x2=\"665.0\" y2=\"350.0\"/>\n  </g>\n  <line x1=\"95.0\" y1=\"350.0\" x2=\"665.0\" y2=\"350.0\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <line x1=\"95.0\" y1=\"75.0\" x2=\"95.0\" y2=\"350.0\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <text x=\"95.0\" y=\"372.0\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">10</text>\n  <text x=\"209.0\" y=\"372.0\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">20</text>\n  <text x=\"323.0\" y=\"372.0\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">30</text>\n  <text x=\"437.0\" y=\"372.0\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">40</text>\n  <text x=\"551.0\" y=\"372.0\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">50</text>\n  <text x=\"665.0\" y=\"372.0\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">60</text>\n  <text x=\"85.0\" y=\"354.0\" text-anchor=\"end\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">0</text>\n  <text x=\"85.0\" y=\"308.2\" text-anchor=\"end\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">10</text>\n  <text x=\"85.0\" y=\"262.3\" text-anchor=\"end\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">20</text>\n  <text x=\"85.0\" y=\"216.5\" text-anchor=\"end\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">30</text>\n  <text x=\"85.0\" y=\"170.7\" text-anchor=\"end\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">40</text>\n  <text x=\"85.0\" y=\"124.8\" text-anchor=\"end\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">50</text>\n  <text x=\"85.0\" y=\"79.0\" text-anchor=\"end\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">60</text>\n  <text x=\"380.0\" y=\"396\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#0f172a\">Delivery time (minutes)</text>\n  <text x=\"28\" y=\"212.5\" text-anchor=\"middle\" transform=\"rotate(-90 28 212.5)\" font-size=\"14\" font-weight=\"800\" fill=\"#0f172a\">Cumulative frequency (F)</text>\n  <polyline fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\" points=\"95.0,350.0 209.0,313.3 323.0,249.2 437.0,148.3 551.0,93.3 665.0,75.0\"/>\n  <circle cx=\"95.0\" cy=\"350.0\" r=\"5\" fill=\"#1d4ed8\" stroke=\"#ffffff\" stroke-width=\"1.5\"/>\n  <text x=\"95.0\" y=\"339.0\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e3a8a\">(10, 0)</text>\n  <circle cx=\"209.0\" cy=\"313.3\" r=\"5\" fill=\"#1d4ed8\" stroke=\"#ffffff\" stroke-width=\"1.5\"/>\n  <text x=\"209.0\" y=\"302.3\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e3a8a\">(20, 8)</text>\n  <circle cx=\"323.0\" cy=\"249.2\" r=\"5\" fill=\"#1d4ed8\" stroke=\"#ffffff\" stroke-width=\"1.5\"/>\n  <text x=\"323.0\" y=\"238.2\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e3a8a\">(30, 22)</text>\n  <circle cx=\"437.0\" cy=\"148.3\" r=\"5\" fill=\"#1d4ed8\" stroke=\"#ffffff\" stroke-width=\"1.5\"/>\n  <text x=\"437.0\" y=\"137.3\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e3a8a\">(40, 44)</text>\n  <circle cx=\"551.0\" cy=\"93.3\" r=\"5\" fill=\"#1d4ed8\" stroke=\"#ffffff\" stroke-width=\"1.5\"/>\n  <text x=\"551.0\" y=\"82.3\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e3a8a\">(50, 56)</text>\n  <circle cx=\"665.0\" cy=\"75.0\" r=\"5\" fill=\"#1d4ed8\" stroke=\"#ffffff\" stroke-width=\"1.5\"/>\n  <text x=\"665.0\" y=\"64.0\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#1e3a8a\">(60, 60)</text>\n</svg>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$33.64\\text{ min}$",
+        "isCorrect": true,
+        "distractorReason": "Correct! Target $T_g = \\frac{n}{2} = 30$ lies between $(P_1, T_1) = (30, 22)$ and $(P_2, T_2) = (40, 44)$, so $M_e = 30 + \\frac{30 - 22}{44 - 22}(40 - 30) = 33.64\\text{ min}$."
+      },
+      {
+        "letter": "B",
+        "text": "$36.36\\text{ min}$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Interpolated from the upper boundary backwards ($40 - \\frac{30-22}{44-22}(10)$) or swapped $T_g - T_1$ with $T_2 - T_g$."
+      },
+      {
+        "letter": "C",
+        "text": "$33.86\\text{ min}$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Used $(n+1)/2 = 30.5$ instead of $n/2 = 30$ for grouped/ogive median interpolation."
+      },
+      {
+        "letter": "D",
+        "text": "$41.67\\text{ min}$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Read the wrong segment $[40; 50)$ or used $T_g = 46$ instead of $30$."
+      },
+      {
+        "letter": "E",
+        "text": "$35.00\\text{ min}$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Simply took the midpoint of the median class $[30; 40)$ instead of linearly interpolating to $T_g = 30$."
+      }
+    ],
+    "correctLetter": "A",
+    "solutionSteps": [
+      "For an ogive with $n = 60$ observations, the median target cumulative frequency is $T_g = \\frac{n}{2} = 30$.",
+      "Locate $T_g = 30$ on the ogive: it falls on the segment joining $(P_1, T_1) = (30, 22)$ and $(P_2, T_2) = (40, 44)$.",
+      "Apply the ogive interpolation formula: $$\\frac{40 - 30}{44 - 22} = \\frac{P - 30}{30 - 22} \\implies P = 30 + \\frac{8}{22}\\times 10 = 33.636\\dots \\approx 33.64\\text{ min}$$"
+    ],
+    "keyFormula": "\\frac{P_2 - P_1}{T_2 - T_1} = \\frac{P - P_1}{T_g - T_1}, \\quad T_g = \\frac{n}{2}"
+  },
+  {
+    "id": "SYN-CH4-Q04",
+    "sourcePaper": "STTN122 Exam Synthesis (Ch 4)",
+    "year": 2026,
+    "questionNumber": "Q04",
+    "chapter": 4,
+    "subtopic": "Skewness Relationships & Properties of Location Measures",
+    "difficulty": "Medium",
+    "stem": "Consider the following statements about measures of central tendency and skewness:<br>i. In a positively skewed (right-tailed) distribution, the arithmetic mean is typically greater than the median ($\\bar{x} > M_e$).<br>ii. The median is strongly affected by extreme outliers in a dataset.<br>iii. Every numerical dataset must have a unique mode.<br>iv. In a symmetric unimodal distribution, the mean, median, and mode coincide ($\\bar{x} = M_e = M_o$).<br><br>Which of the statement(s) above is/are <strong>correct</strong>?",
+    "svgDiagram": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Only iv",
+        "isCorrect": false,
+        "distractorReason": "Trap: Statement i is also true for positively skewed distributions."
+      },
+      {
+        "letter": "B",
+        "text": "i, ii and iv",
+        "isCorrect": false,
+        "distractorReason": "Trap: Statement ii is false because the median depends only on middle positions and is resistant to extreme outliers (it is the *mean* that is sensitive to outliers)."
+      },
+      {
+        "letter": "C",
+        "text": "ii and iii",
+        "isCorrect": false,
+        "distractorReason": "Trap: Both ii and iii are false — the median is outlier-resistant, and modes are not guaranteed to exist or be unique."
+      },
+      {
+        "letter": "D",
+        "text": "i and iv",
+        "isCorrect": true,
+        "distractorReason": "Correct! A long right tail pulls the mean above the median ($\\bar{x} > M_e > M_o$, so i is true), and in a symmetric unimodal distribution $\\bar{x} = M_e = M_o$ (iv is true)."
+      },
+      {
+        "letter": "E",
+        "text": "i and iii",
+        "isCorrect": false,
+        "distractorReason": "Trap: Statement iii is false because a dataset may have no mode (if all values occur equally often) or multiple modes (bimodal/multimodal)."
+      }
+    ],
+    "correctLetter": "D",
+    "solutionSteps": [
+      "Statement i: Extreme large values in a right tail pull $\\bar{x}$ upward more than $M_e$, giving $\\bar{x} > M_e > M_o$. True.",
+      "Statement ii: The median is a positional average and is robust against extreme outliers. False.",
+      "Statement iii: A dataset can have zero modes (all frequencies equal) or two or more modes. False.",
+      "Statement iv: By symmetry around the centre of a unimodal distribution, mean $=$ median $=$ mode. True.",
+      "Therefore, statements i and iv are correct."
+    ],
+    "keyFormula": "\\text{Right-skewed: } \\bar{x} > M_e > M_o; \\quad \\text{Left-skewed: } \\bar{x} < M_e < M_o"
+  },
+  {
+    "id": "SYN-CH5-Q01",
+    "sourcePaper": "STTN122 Exam Synthesis (Ch 5)",
+    "year": 2026,
+    "questionNumber": "Q01",
+    "chapter": 5,
+    "subtopic": "Grouped Sample Standard Deviation & Range",
+    "difficulty": "Medium",
+    "stem": "For the grouped data of $n = 200$ students' monthly data usage (GB) below (with sample mean $\\bar{x} = 32.9\\text{ GB}$):<br><table class='data-table'><thead><tr><th>Data Usage (GB)</th><th>Number of Students ($f$)</th></tr></thead><tbody><tr><td>$[10;\\; 20)$</td><td>$18$</td></tr><tr><td>$[20;\\; 30)$</td><td>$48$</td></tr><tr><td>$[30;\\; 40)$</td><td>$92$</td></tr><tr><td>$[40;\\; 50)$</td><td>$42$</td></tr></tbody></table>Calculate the <strong>sample standard deviation ($s$)</strong> and the <strong>range ($R$)</strong> of the grouped data.",
+    "svgDiagram": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "$s = 9.14$ and $R = 40$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Computed the range from outer class boundaries ($50 - 10 = 40$) instead of the difference between extreme class midpoints ($45 - 15 = 30$)."
+      },
+      {
+        "letter": "B",
+        "text": "$s = 9.14$ and $R = 74$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Subtracted the smallest frequency from the largest frequency ($92 - 18 = 74$) instead of using data values/midpoints."
+      },
+      {
+        "letter": "C",
+        "text": "$s = 9.14$ and $R = 30$",
+        "isCorrect": true,
+        "distractorReason": "Correct! $s^2 = \\frac{233\\,100 - 200(32.9)^2}{199} = 83.5075$, so $s = \\sqrt{83.5075} = 9.14$, and the grouped range using extreme midpoints is $R = 45 - 15 = 30$."
+      },
+      {
+        "letter": "D",
+        "text": "$s = 9.12$ and $R = 30$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Divided by $n = 200$ instead of $n - 1 = 199$ when computing sample variance."
+      },
+      {
+        "letter": "E",
+        "text": "$s = 83.51$ and $R = 30$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Reported the sample variance $s^2 = 83.51$ instead of taking the square root for standard deviation $s$."
+      }
+    ],
+    "correctLetter": "C",
+    "solutionSteps": [
+      "List the midpoints $m_i = 15, 25, 35, 45$ and compute $\\sum f_i m_i^2 = 18(225) + 48(625) + 92(1225) + 42(2025) = 233\\,100$.",
+      "Apply the grouped sample variance formula (dividing by $n - 1 = 199$): $$s^2 = \\frac{1}{n-1}\\left[\\sum f_i m_i^2 - n\\bar{x}^2\\right] = \\frac{233\\,100 - 200(32.9)^2}{199} = \\frac{16\\,618}{199} = 83.5075$$",
+      "Take the square root: $s = \\sqrt{83.5075} \\approx 9.14$.",
+      "Using the STTN122 grouped-midpoint convention, the range is $R = m_{\\max} - m_{\\min} = 45 - 15 = 30$."
+    ],
+    "keyFormula": "s = \\sqrt{\\frac{1}{n-1}\\left[\\sum f_i m_i^2 - n\\bar{x}^2\\right]}, \\quad R = m_{\\max} - m_{\\min}"
+  },
+  {
+    "id": "SYN-CH5-Q02",
+    "sourcePaper": "STTN122 Exam Synthesis (Ch 5)",
+    "year": 2026,
+    "questionNumber": "Q02",
+    "chapter": 5,
+    "subtopic": "Ungrouped Quartile Deviation & Sample Variance",
+    "difficulty": "Medium",
+    "stem": "A quality engineer records the tensile strength (in MPa) of $n = 6$ metal rods:<br>$$82,\\quad 64,\\quad 94,\\quad 58,\\quad 88,\\quad 70$$Calculate the <strong>quartile deviation ($q_d$)</strong> and the <strong>sample variance ($s^2$)</strong> of these measurements.",
+    "svgDiagram": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "$q_d = 13.50$ and $s^2 = 168.00$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Divided the sum of squares by $n = 6$ ($1008 / 6 = 168.00$) instead of $n - 1 = 5$."
+      },
+      {
+        "letter": "B",
+        "text": "$q_d = 5.25$ and $s^2 = 201.60$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Reported the position index $\\frac{3(6+1)}{4} = 5.25$ for $q_3$ instead of computing $q_d$."
+      },
+      {
+        "letter": "C",
+        "text": "$q_d = 27.00$ and $s^2 = 201.60$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Computed the interquartile range $q_R = q_3 - q_1 = 27.00$ instead of dividing by $2$ for $q_d$."
+      },
+      {
+        "letter": "D",
+        "text": "$q_d = 13.50$ and $s^2 = 14.20$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Reported the sample standard deviation $s = \\sqrt{201.60} = 14.20$ instead of the variance $s^2$."
+      },
+      {
+        "letter": "E",
+        "text": "$q_d = 13.50$ and $s^2 = 201.60$",
+        "isCorrect": true,
+        "distractorReason": "Correct! Ordered data: $58, 64, 70, 82, 88, 94$. $q_1 = 58 + 0.75(6) = 62.5$, $q_3 = 88 + 0.25(6) = 89.5$, so $q_d = \\frac{89.5 - 62.5}{2} = 13.50$; with $\\bar{x} = 76$, $s^2 = \\frac{1008}{5} = 201.60$."
+      }
+    ],
+    "correctLetter": "E",
+    "solutionSteps": [
+      "Order the data: $58,\\; 64,\\; 70,\\; 82,\\; 88,\\; 94$ ($n = 6$).",
+      "Find $q_1$ at position $\\frac{6+1}{4} = 1.75$: $q_1 = 58 + 0.75(64 - 58) = 62.5$.",
+      "Find $q_3$ at position $\\frac{3(6+1)}{4} = 5.25$: $q_3 = 88 + 0.25(94 - 88) = 89.5$.",
+      "Compute the quartile deviation: $$q_d = \\frac{q_3 - q_1}{2} = \\frac{89.5 - 62.5}{2} = 13.50$$",
+      "Compute $\\bar{x} = \\frac{456}{6} = 76$, then sample variance: $$s^2 = \\frac{(58-76)^2 + (64-76)^2 + (70-76)^2 + (82-76)^2 + (88-76)^2 + (94-76)^2}{6 - 1} = \\frac{1\\,008}{5} = 201.60$$"
+    ],
+    "keyFormula": "q_d = \\frac{q_3 - q_1}{2}, \\quad s^2 = \\frac{1}{n-1}\\sum_{i=1}^n (x_i - \\bar{x})^2"
+  },
+  {
+    "id": "SYN-CH5-Q03",
+    "sourcePaper": "STTN122 Exam Synthesis (Ch 5)",
+    "year": 2026,
+    "questionNumber": "Q03",
+    "chapter": 5,
+    "subtopic": "Comparing Relative Dispersion via Coefficient of Variation",
+    "difficulty": "Medium",
+    "stem": "An investment analyst compares the daily returns of two funds over $30$ trading days:<br>• Fund X: mean $\\bar{x}_X = \\text{R}1\\,200$, sample variance $s_X^2 = 14\\,400\\text{ R}^2$<br>• Fund Y: mean $\\bar{x}_Y = \\text{R}400$, sample variance $s_Y^2 = 3\\,600\\text{ R}^2$<br><br>Which fund shows <strong>greater relative dispersion</strong>, and what are the coefficients of variation ($V_X$ and $V_Y$)?",
+    "svgDiagram": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "Both funds have identical relative dispersion ($V_X = 15\\%,\\; V_Y = 15\\%$)",
+        "isCorrect": false,
+        "distractorReason": "Trap: Incorrectly assumed $120 / 1200$ equals $60 / 400$."
+      },
+      {
+        "letter": "B",
+        "text": "Fund Y has greater relative dispersion ($V_X = 10\\%,\\; V_Y = 15\\%$)",
+        "isCorrect": true,
+        "distractorReason": "Correct! Taking square roots gives $s_X = 120$ and $s_Y = 60$, so $V_X = \\frac{120}{1200}\\times 100\\% = 10\\%$ and $V_Y = \\frac{60}{400}\\times 100\\% = 15\\%$. Fund Y has greater relative variability despite a smaller absolute standard deviation."
+      },
+      {
+        "letter": "C",
+        "text": "Fund Y has greater relative dispersion ($V_X = 1000\\%,\\; V_Y = 667\\%$)",
+        "isCorrect": false,
+        "distractorReason": "Trap: Inverted the formula to $\\frac{\\bar{x}}{s} \\times 100\\%$ instead of $\\frac{s}{\\bar{x}} \\times 100\\%$."
+      },
+      {
+        "letter": "D",
+        "text": "Fund X has greater relative dispersion ($V_X = 10\\%,\\; V_Y = 6.67\\%$)",
+        "isCorrect": false,
+        "distractorReason": "Trap: Swapped the denominators or compared absolute standard deviations ($s_X = 120 > s_Y = 60$) instead of relative ratios."
+      },
+      {
+        "letter": "E",
+        "text": "Fund X has greater relative dispersion ($V_X = 1200\\%,\\; V_Y = 900\\%$)",
+        "isCorrect": false,
+        "distractorReason": "Trap: Divided the *variance* $s^2$ by the mean $\\bar{x}$ instead of first taking the square root to obtain $s$."
+      }
+    ],
+    "correctLetter": "B",
+    "solutionSteps": [
+      "Convert each sample variance to sample standard deviation: $s_X = \\sqrt{14\\,400} = \\text{R}120$ and $s_Y = \\sqrt{3\\,600} = \\text{R}60$.",
+      "Calculate each Coefficient of Variation ($V = \\frac{s}{\\bar{x}} \\times 100\\%$): $$V_X = \\frac{120}{1\\,200} \\times 100\\% = 10\\%, \\qquad V_Y = \\frac{60}{400} \\times 100\\% = 15\\%$$",
+      "Since $V_Y = 15\\% > V_X = 10\\%$, Fund Y exhibits greater relative dispersion."
+    ],
+    "keyFormula": "V = \\frac{s}{\\bar{x}} \\times 100\\%"
+  },
+  {
+    "id": "SYN-CH5-Q04",
+    "sourcePaper": "STTN122 Exam Synthesis (Ch 5)",
+    "year": 2026,
+    "questionNumber": "Q04",
+    "chapter": 5,
+    "subtopic": "Box Plots, Skewness & Tukey Outlier Boundaries",
+    "difficulty": "Medium",
+    "stem": "The box plot below summarizes patient waiting times (in minutes), where $q_1 = 24$, $M_e = 32$, $q_3 = 46$, the upper whisker ends at $74$, and one extreme value is marked at $84$. Calculate the <strong>lower and upper Tukey outlier fences</strong> and identify the skewness of the distribution.",
+    "svgDiagram": "<svg class=\"scalable-graph-svg\" width=\"100%\" viewBox=\"0 0 720 420\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%; height:auto; display:block; margin:0 auto; font-family:Inter,system-ui,sans-serif; background:#ffffff; border:1.5px solid #94a3b8; border-radius:10px;\">\n  <text x=\"380\" y=\"32\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#0f172a\">Box Plot of Waiting Times (Minutes)</text>\n  <text x=\"380\" y=\"54\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"#475569\">Five-number summary & extreme observation</text>\n  <g stroke=\"#e2e8f0\" stroke-width=\"1\">\n    <line x1=\"95.0\" y1=\"90\" x2=\"95.0\" y2=\"330\"/>\n    <line x1=\"158.3\" y1=\"90\" x2=\"158.3\" y2=\"330\"/>\n    <line x1=\"221.7\" y1=\"90\" x2=\"221.7\" y2=\"330\"/>\n    <line x1=\"285.0\" y1=\"90\" x2=\"285.0\" y2=\"330\"/>\n    <line x1=\"348.3\" y1=\"90\" x2=\"348.3\" y2=\"330\"/>\n    <line x1=\"411.7\" y1=\"90\" x2=\"411.7\" y2=\"330\"/>\n    <line x1=\"475.0\" y1=\"90\" x2=\"475.0\" y2=\"330\"/>\n    <line x1=\"538.3\" y1=\"90\" x2=\"538.3\" y2=\"330\"/>\n    <line x1=\"601.7\" y1=\"90\" x2=\"601.7\" y2=\"330\"/>\n    <line x1=\"665.0\" y1=\"90\" x2=\"665.0\" y2=\"330\"/>\n  </g>\n  <line x1=\"95.0\" y1=\"330\" x2=\"665.0\" y2=\"330\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <line x1=\"95.0\" y1=\"330\" x2=\"95.0\" y2=\"337\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <text x=\"95.0\" y=\"356\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">0</text>\n  <line x1=\"158.3\" y1=\"330\" x2=\"158.3\" y2=\"337\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <text x=\"158.3\" y=\"356\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">10</text>\n  <line x1=\"221.7\" y1=\"330\" x2=\"221.7\" y2=\"337\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <text x=\"221.7\" y=\"356\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">20</text>\n  <line x1=\"285.0\" y1=\"330\" x2=\"285.0\" y2=\"337\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <text x=\"285.0\" y=\"356\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">30</text>\n  <line x1=\"348.3\" y1=\"330\" x2=\"348.3\" y2=\"337\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <text x=\"348.3\" y=\"356\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">40</text>\n  <line x1=\"411.7\" y1=\"330\" x2=\"411.7\" y2=\"337\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <text x=\"411.7\" y=\"356\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">50</text>\n  <line x1=\"475.0\" y1=\"330\" x2=\"475.0\" y2=\"337\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <text x=\"475.0\" y=\"356\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">60</text>\n  <line x1=\"538.3\" y1=\"330\" x2=\"538.3\" y2=\"337\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <text x=\"538.3\" y=\"356\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">70</text>\n  <line x1=\"601.7\" y1=\"330\" x2=\"601.7\" y2=\"337\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <text x=\"601.7\" y=\"356\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">80</text>\n  <line x1=\"665.0\" y1=\"330\" x2=\"665.0\" y2=\"337\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <text x=\"665.0\" y=\"356\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#0f172a\">90</text>\n  <text x=\"380.0\" y=\"395\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#0f172a\">Waiting time (minutes)</text>\n  <line x1=\"171.0\" y1=\"205.0\" x2=\"247.0\" y2=\"205.0\" stroke=\"#0f172a\" stroke-width=\"2.5\"/>\n  <line x1=\"386.3\" y1=\"205.0\" x2=\"563.7\" y2=\"205.0\" stroke=\"#0f172a\" stroke-width=\"2.5\"/>\n  <line x1=\"171.0\" y1=\"183.0\" x2=\"171.0\" y2=\"227.0\" stroke=\"#0f172a\" stroke-width=\"2.5\"/>\n  <line x1=\"563.7\" y1=\"183.0\" x2=\"563.7\" y2=\"227.0\" stroke=\"#0f172a\" stroke-width=\"2.5\"/>\n  <rect x=\"247.0\" y=\"160.0\" width=\"139.3\" height=\"90\" fill=\"rgba(59,130,246,0.22)\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/>\n  <line x1=\"297.7\" y1=\"160.0\" x2=\"297.7\" y2=\"250.0\" stroke=\"#dc2626\" stroke-width=\"3\"/>\n  <text x=\"171.0\" y=\"171.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#0f172a\">Min=12</text>\n  <text x=\"247.0\" y=\"147.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#1d4ed8\">Q1=24</text>\n  <text x=\"297.7\" y=\"147.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#dc2626\">Me=32</text>\n  <text x=\"386.3\" y=\"147.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#1d4ed8\">Q3=46</text>\n  <text x=\"563.7\" y=\"171.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#0f172a\">Max=74</text>\n  <circle cx=\"627.0\" cy=\"205.0\" r=\"5.5\" fill=\"#dc2626\"/>\n  <text x=\"627.0\" y=\"231.0\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#dc2626\">*84</text>\n</svg>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Fences $[7.5;\\; 62.5]$; positively skewed",
+        "isCorrect": false,
+        "distractorReason": "Trap: Used $1.5 \\times q_d = 1.5(11) = 16.5$ instead of $1.5 \\times q_R = 1.5(22) = 33.0$."
+      },
+      {
+        "letter": "B",
+        "text": "Fences $[2.0;\\; 68.0]$; positively skewed",
+        "isCorrect": false,
+        "distractorReason": "Trap: Subtracted and added $1.0 \\times q_R = 22$ instead of $1.5 \\times q_R = 33$."
+      },
+      {
+        "letter": "C",
+        "text": "Fences $[12.0;\\; 74.0]$; symmetric",
+        "isCorrect": false,
+        "distractorReason": "Trap: Confused the whisker endpoints ($12$ and $74$) with the theoretical Tukey outlier fences."
+      },
+      {
+        "letter": "D",
+        "text": "Fences $[-9.0;\\; 79.0]$; negatively skewed",
+        "isCorrect": false,
+        "distractorReason": "Trap: Correct fences, but misread the longer right box/tail ($46 - 32 = 14 > 32 - 24 = 8$) as negative skewness."
+      },
+      {
+        "letter": "E",
+        "text": "Fences $[-9.0;\\; 79.0]$; positively skewed",
+        "isCorrect": true,
+        "distractorReason": "Correct! $q_R = 46 - 24 = 22$, so lower fence $= 24 - 1.5(22) = -9.0$ and upper fence $= 46 + 1.5(22) = 79.0$ (confirming $84$ is an upper outlier). Since $(q_3 - M_e) = 14 > (M_e - q_1) = 8$ and the upper tail is longer, it is positively skewed."
+      }
+    ],
+    "correctLetter": "E",
+    "solutionSteps": [
+      "Compute the interquartile range: $q_R = q_3 - q_1 = 46 - 24 = 22$.",
+      "Calculate Tukey's outlier fences: $$\\text{Lower fence} = q_1 - 1.5\\,q_R = 24 - 1.5(22) = -9.0$$ $$\\text{Upper fence} = q_3 + 1.5\\,q_R = 46 + 1.5(22) = 79.0$$",
+      "Since $84 > 79.0$, $84$ is flagged as an outlier. Because the upper half of the box ($q_3 - M_e = 14$) and upper whisker are longer than the lower half ($M_e - q_1 = 8$), the distribution is positively skewed (right-tailed)."
+    ],
+    "keyFormula": "\\text{Lower} = q_1 - 1.5\\,q_R, \\quad \\text{Upper} = q_3 + 1.5\\,q_R"
+  },
+  {
+    "id": "SYN-CH6-Q03",
+    "sourcePaper": "STTN122 Exam Synthesis (Ch 6)",
+    "year": 2026,
+    "questionNumber": "Q03",
+    "chapter": 6,
+    "subtopic": "Bivariate Contingency Tables: Marginal & Conditional Relative Frequencies",
+    "difficulty": "Medium",
+    "stem": "A lecturer cross-tabulates weekly study time and exam outcome for $n = 80$ students:<br><table class='data-table'><thead><tr><th>Weekly Study Time</th><th>Passed</th><th>Failed</th><th>Total</th></tr></thead><tbody><tr><td>$\\geq 10$ hours</td><td>$42$</td><td>$6$</td><td>$48$</td></tr><tr><td>$< 10$ hours</td><td>$14$</td><td>$18$</td><td>$32$</td></tr><tr><td>Total</td><td>$56$</td><td>$24$</td><td>$80$</td></tr></tbody></table>What percentage of students who studied <strong>$\\geq 10$ hours</strong> passed the exam, and what is the <strong>joint relative frequency</strong> of studying $< 10$ hours and failing?",
+    "svgDiagram": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "$52.50\\%$ and $0.225$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Divided $42$ by the grand total $80$ (giving the joint percentage $52.50\\%$ instead of the conditional percentage)."
+      },
+      {
+        "letter": "B",
+        "text": "$87.50\\%$ and $0.225$",
+        "isCorrect": true,
+        "distractorReason": "Correct! Given $\\geq 10$ hours (row total $48$), $\\frac{42}{48}\\times 100\\% = 87.50\\%$ passed; the joint relative frequency of ($<10$ hours and Failed) is $\\frac{18}{80} = 0.225$."
+      },
+      {
+        "letter": "C",
+        "text": "$75.00\\%$ and $0.225$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Divided $42$ by the column total $56$ ($P(\\ge 10\\text{h} \\mid \\text{Passed}) = 75.00\\%$) instead of the row total $48$."
+      },
+      {
+        "letter": "D",
+        "text": "$87.50\\%$ and $0.750$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Divided $18$ by the column total $24$ instead of the grand total $80$."
+      },
+      {
+        "letter": "E",
+        "text": "$87.50\\%$ and $0.5625$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Computed the conditional relative frequency $\\frac{18}{32} = 0.5625$ instead of the joint relative frequency $\\frac{18}{80} = 0.225$."
+      }
+    ],
+    "correctLetter": "B",
+    "solutionSteps": [
+      "Conditional percentage of passing given $\\geq 10$ study hours restricts the denominator to the $\\geq 10$ hours row total ($48$): $$\\frac{42}{48} \\times 100\\% = 87.50\\%$$",
+      "Joint relative frequency of ($< 10$ hours AND Failed) divides that single cell count ($18$) by the grand total ($n = 80$): $$\\frac{18}{80} = 0.225$$"
+    ],
+    "keyFormula": "P(A \\mid B) = \\frac{n_{A \\cap B}}{n_B}, \\quad f_{\\text{joint}} = \\frac{n_{A \\cap B}}{n}"
+  },
+  {
+    "id": "SYN-CH6-Q04",
+    "sourcePaper": "STTN122 Exam Synthesis (Ch 6)",
+    "year": 2026,
+    "questionNumber": "Q04",
+    "chapter": 6,
+    "subtopic": "Least-Squares Regression Line, Pearson r & Coefficient of Determination",
+    "difficulty": "Medium",
+    "stem": "An operations analyst records machine age ($x$, in years) and annual maintenance cost ($y$, in thousand rand) for $n = 6$ machines:<br><table class='data-table'><thead><tr><th>Age ($x$)</th><td>$2$</td><td>$4$</td><td>$6$</td><td>$8$</td><td>$10$</td><td>$12$</td></tr></thead><tbody><tr><th>Cost ($y$)</th><td>$15$</td><td>$22$</td><td>$26$</td><td>$35$</td><td>$39$</td><td>$49$</td></tr></tbody></table>Calculate the least-squares regression line $\\hat{y} = a + bx$ and the coefficient of determination $R^2$.",
+    "svgDiagram": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "$\\hat{y} = 54.200 + 3.314x$ and $R^2 = 0.9813$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Added $b\\bar{x}$ instead of subtracting it in $a = \\bar{y} - b\\bar{x}$."
+      },
+      {
+        "letter": "B",
+        "text": "$\\hat{y} = 7.800 + 3.314x$ and $R^2 = 0.9906$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Reported Pearson's correlation coefficient $r = 0.9906$ instead of squaring it for $R^2 = r^2 = 0.9813$."
+      },
+      {
+        "letter": "C",
+        "text": "$\\hat{y} = 3.314 + 7.800x$ and $R^2 = 0.9813$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Swapped the intercept $a = 7.800$ and the slope $b = 3.314$ in $\\hat{y} = a + bx$."
+      },
+      {
+        "letter": "D",
+        "text": "$\\hat{y} = 7.800 + 3.314x$ and $R^2 = 0.9813$",
+        "isCorrect": true,
+        "distractorReason": "Correct! $S_{xx} = 70$, $S_{xy} = 232$, $S_{yy} = 766$, giving $b = \\frac{232}{70} = 3.314$, $a = 31 - 3.314(7) = 7.800$, $r = 0.9933$, and $R^2 = r^2 = 0.9866$."
+      },
+      {
+        "letter": "E",
+        "text": "$\\hat{y} = 7.800 + 0.296x$ and $R^2 = 0.9813$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Transposed $S_{xx}$ and $S_{yy}$ in the slope formula ($\\frac{S_{xy}}{S_{yy}} = \\frac{232}{784} = 0.296$ instead of $\\frac{S_{xy}}{S_{xx}}$)."
+      }
+    ],
+    "correctLetter": "D",
+    "solutionSteps": [
+      "Compute the summary sums ($n = 6$): $\\sum x = 42$ ($\\bar{x} = 7$), $\\sum y = 186$ ($\\bar{y} = 31$), $\\sum x^2 = 364$, $\\sum y^2 = 6\\,550$, $\\sum xy = 1\\,534$.",
+      "Compute $S_{xx} = 364 - \\frac{42^2}{6} = 70$, $S_{yy} = 6\\,550 - \\frac{186^2}{6} = 784$, and $S_{xy} = 1\\,534 - \\frac{42\\times 186}{6} = 232$.",
+      "Slope and intercept: $b = \\frac{232}{70} = 3.3143$, $a = 31 - (3.3143)(7) = 7.8000 \\implies \\hat{y} = 7.800 + 3.314x$.",
+      "Correlation and determination: $r = \\frac{232}{\\sqrt{70\\times 784}} = 0.9906$, so $R^2 = r^2 = (0.9906)^2 = 0.9813$."
+    ],
+    "keyFormula": "b = \\frac{S_{xy}}{S_{xx}}, \\quad a = \\bar{y} - b\\bar{x}, \\quad R^2 = r^2"
+  },
+  {
+    "id": "SYN-CH6-Q05",
+    "sourcePaper": "STTN122 Exam Synthesis (Ch 6)",
+    "year": 2026,
+    "questionNumber": "Q05",
+    "chapter": 6,
+    "subtopic": "Residuals, Zero-Sum Property & Extrapolation",
+    "difficulty": "Medium",
+    "stem": "A least-squares regression line $\\hat{y} = 12.40 + 2.15x$ was fitted using observed data for $x \\in [10;\\; 40]$. One observation in the dataset is $(x = 20,\\; y = 58.0)$. Calculate the <strong>residual</strong> for this observation, and determine whether predicting $y$ at $x = 48$ is an interpolation or extrapolation.",
+    "svgDiagram": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "$e = +2.60$; predicting at $x = 48$ is an extrapolation",
+        "isCorrect": true,
+        "distractorReason": "Correct! $\\hat{y} = 12.40 + 2.15(20) = 55.40$, so $e = y - \\hat{y} = 58.0 - 55.40 = +2.60$. Because $x = 48$ lies outside $[10; 40]$, it is an extrapolation."
+      },
+      {
+        "letter": "B",
+        "text": "$e = +2.60$; predicting at $x = 48$ is invalid because residuals must sum to $2.60$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Confuses a single residual with the least-squares property $\\sum e_i = 0$."
+      },
+      {
+        "letter": "C",
+        "text": "$e = +2.60$; predicting at $x = 48$ is an interpolation",
+        "isCorrect": false,
+        "distractorReason": "Trap: Correctly found the residual, but misclassified $x = 48 > 40$ as interpolation."
+      },
+      {
+        "letter": "D",
+        "text": "$e = +55.40$; predicting at $x = 48$ is an extrapolation",
+        "isCorrect": false,
+        "distractorReason": "Trap: Reported the predicted value $\\hat{y} = 55.40$ instead of the residual $y - \\hat{y} = +2.60$."
+      },
+      {
+        "letter": "E",
+        "text": "$e = -2.60$; predicting at $x = 48$ is an extrapolation",
+        "isCorrect": false,
+        "distractorReason": "Trap: Computed $\\hat{y} - y$ instead of $y - \\hat{y}$, reversing the sign of the residual."
+      }
+    ],
+    "correctLetter": "A",
+    "solutionSteps": [
+      "Compute the predicted value at $x = 20$: $$\\hat{y} = 12.40 + 2.15(20) = 55.40$$",
+      "Compute the residual: $$e = y - \\hat{y} = 58.0 - 55.40 = +2.60$$ (a positive residual means the observed point lies above the line).",
+      "Since $x = 48$ falls outside the observed range $[10;\\; 40]$ of the explanatory variable $x$, predicting $\\hat{y}$ at $x = 48$ is an extrapolation."
+    ],
+    "keyFormula": "e_i = y_i - \\hat{y}_i, \\quad \\sum_{i=1}^n e_i = 0"
+  },
+  {
+    "id": "SYN-CH6-Q06",
+    "sourcePaper": "STTN122 Exam Synthesis (Ch 6)",
+    "year": 2026,
+    "questionNumber": "Q06",
+    "chapter": 6,
+    "subtopic": "Multiple Regression Equation & Predictor Significance",
+    "difficulty": "Hard",
+    "stem": "A retail chain fits the multiple regression model $y = \\beta_0 + \\beta_1 x_1 + \\beta_2 x_2 + \\varepsilon$ (monthly unit sales $y$, unit price $x_1$, and ad spend $x_2$) on $n = 25$ stores:<br><pre style='background:#f8fafc; padding:10px; border-radius:6px; font-family:monospace; color:#0f172a; border:1px solid #cbd5e1; overflow-x:auto;'>Model Fitting:  R² = 0.8200     n = 25\n\nVariable    β Estimate   SE of β   b Estimate   SE of b     t      Prob &gt; |t|\nIntcpt          —          —         14.200      5.210    2.726     0.012*\nx₁ (Price)   -0.620      0.174       -1.850      0.520   -3.558     0.002*\nx₂ (Ads)      0.410      0.228        3.400      1.880    1.809     0.084</pre>State the estimated multiple regression equation $\\hat{y}$ and identify which predictor(s) are statistically significant at the $5\\%$ significance level.",
+    "svgDiagram": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "$\\hat{y} = 14.200 - 0.620x_1 + 0.410x_2$; only $x_1$ is significant",
+        "isCorrect": false,
+        "distractorReason": "Trap: Used the standardised $\\beta$ estimates ($-0.620, +0.410$) instead of the unstandardised $b$ parameter estimates."
+      },
+      {
+        "letter": "B",
+        "text": "$\\hat{y} = 14.200 - 1.850x_1 + 3.400x_2$; both $x_1$ and $x_2$ are significant",
+        "isCorrect": false,
+        "distractorReason": "Trap: Missed that $p = 0.084 > 0.05$, so $x_2$ is NOT statistically significant at the $5\\%$ level (only at $10\\%$)."
+      },
+      {
+        "letter": "C",
+        "text": "$\\hat{y} = 14.200 - 1.850x_1 + 3.400x_2$; only $x_1$ is significant",
+        "isCorrect": true,
+        "distractorReason": "Correct! The estimated equation uses the unstandardised $b$ estimates ($14.200, -1.850, +3.400$). At $\\alpha = 0.05$, $x_1$ has $p = 0.002 < 0.05$ (significant), whereas $x_2$ has $p = 0.084 > 0.05$ (not significant)."
+      },
+      {
+        "letter": "D",
+        "text": "$\\hat{y} = 14.200 - 1.850x_1 + 3.400x_2$; only $x_2$ is significant",
+        "isCorrect": false,
+        "distractorReason": "Trap: Reversed the $p$-value decision rule (selected the larger $p = 0.084$ instead of $p = 0.002 \\le 0.05$)."
+      },
+      {
+        "letter": "E",
+        "text": "$\\hat{y} = 5.210 + 0.520x_1 + 1.880x_2$; only $x_1$ is significant",
+        "isCorrect": false,
+        "distractorReason": "Trap: Used the standard errors of $b$ instead of the $b$ parameter estimates themselves."
+      }
+    ],
+    "correctLetter": "C",
+    "solutionSteps": [
+      "Read the $b$ Parameter Estimates column for the fitted model: $$\\hat{y} = 14.200 - 1.850x_1 + 3.400x_2$$",
+      "Check significance of each predictor using $\\text{Prob} > |t|$ against $\\alpha = 0.05$: $x_1$ has $p = 0.002 < 0.05$ (statistically significant), whereas $x_2$ has $p = 0.084 > 0.05$ (not significant at $5\\%$).",
+      "Therefore, $\\hat{y} = 14.200 - 1.850x_1 + 3.400x_2$ and only $x_1$ is significant at $\\alpha = 0.05$."
+    ],
+    "keyFormula": "\\hat{y} = b_0 + b_1 x_1 + b_2 x_2, \\quad \\text{Significant if } p\\text{-value} \\le \\alpha"
+  },
+  {
+    "id": "SYN-CH7-Q02",
+    "sourcePaper": "STTN122 Exam Synthesis (Ch 7)",
+    "year": 2026,
+    "questionNumber": "Q02",
+    "chapter": 7,
+    "subtopic": "Time-Series Movement Components & Moving Average Properties",
+    "difficulty": "Easy",
+    "stem": "Consider the following statements regarding time-series analysis and indicate which statement(s) is/are <strong>correct</strong>:<br>i. Seasonal movement ($S$) refers to regular, repeating monthly or quarterly patterns within each year.<br>ii. Cyclic movement ($C$) represents long-term wave-like swings around the long-term trend, often tied to business cycles.<br>iii. Increasing the window length of a moving average (e.g., from $3$-year to $5$-year) retains more observations at the ends of the series.<br>iv. Irregular variation ($I$) captures unpredictable, random shocks such as strikes, droughts, or floods.<br><br>Which of the statement(s) above is/are <strong>correct</strong>?",
+    "svgDiagram": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "i and ii",
+        "isCorrect": false,
+        "distractorReason": "Trap: Omits statement iv, which correctly defines irregular (random) variation."
+      },
+      {
+        "letter": "B",
+        "text": "i, ii and iii",
+        "isCorrect": false,
+        "distractorReason": "Trap: Statement iii is false — a $5$-year moving average loses $2$ values at each end ($4$ total), whereas a $3$-year moving average loses $1$ at each end ($2$ total)."
+      },
+      {
+        "letter": "C",
+        "text": "i and iv",
+        "isCorrect": false,
+        "distractorReason": "Trap: Omits statement ii, which accurately describes cyclic movement."
+      },
+      {
+        "letter": "D",
+        "text": "ii and iv",
+        "isCorrect": false,
+        "distractorReason": "Trap: Omits statement i, which accurately describes seasonal variation."
+      },
+      {
+        "letter": "E",
+        "text": "i, ii and iv",
+        "isCorrect": true,
+        "distractorReason": "Correct! Seasonal movement repeats intra-year (i true), cyclic movement reflects multi-year swings around the trend (ii true), and irregular variation captures random shocks (iv true). Moving averages of larger width *lose more* end observations (2 vs 1 on each end), so iii is false."
+      }
+    ],
+    "correctLetter": "E",
+    "solutionSteps": [
+      "Statement i: Seasonal variation consists of predictable intra-year fluctuations occurring monthly or quarterly. True.",
+      "Statement ii: Cyclic movement consists of multi-year expansions and contractions around the long-term trend. True.",
+      "Statement iii: A $k$-period moving average loses $(k-1)/2$ observations at both the start and end; a larger $k$ loses *more* observations (though it smooths irregular noise better). False.",
+      "Statement iv: Irregular variation represents unpredictable, non-systematic events. True.",
+      "Therefore, statements i, ii and iv are correct."
+    ],
+    "keyFormula": "Y_t = L + C + S + I \\quad \\text{or} \\quad Y_t = L \\times C \\times S \\times I"
+  },
+  {
+    "id": "SYN-CH7-Q03",
+    "sourcePaper": "STTN122 Exam Synthesis (Ch 7)",
+    "year": 2026,
+    "questionNumber": "Q03",
+    "chapter": 7,
+    "subtopic": "Three-Year Moving Averages & Back-Solving Missing Observations",
+    "difficulty": "Medium",
+    "stem": "A bakery records annual revenue (in thousand rand) from $2020$ to $2024$, with one missing observation for $2022$:<br><table class='data-table'><thead><tr><th>Year</th><td>$2020$</td><td>$2021$</td><td>$2022$</td><td>$2023$</td><td>$2024$</td></tr></thead><tbody><tr><th>Revenue ($y$)</th><td>$140$</td><td>$175$</td><td><code>?</code></td><td>$205$</td><td>$230$</td></tr></tbody></table>If the <strong>$3$-year moving average</strong> corresponding to $2021$ is $165.00$, what are the missing revenue for $2022$ and the $3$-year moving average corresponding to $2023$?",
+    "svgDiagram": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "$y_{2022} = 180$ and $\\text{MA}_{2023} = 195.00$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Correctly solved $y_{2022} = 180$, then computed the average of $2021\\text{--}2023$ ($186.67$) or $(175+205+215)/3$."
+      },
+      {
+        "letter": "B",
+        "text": "$y_{2022} = 165$ and $\\text{MA}_{2023} = 200.00$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Assumed the missing value equals the moving average $165$, giving $\\frac{165+205+230}{3} = 200.00$."
+      },
+      {
+        "letter": "C",
+        "text": "$y_{2022} = 180$ and $\\text{MA}_{2023} = 205.00$",
+        "isCorrect": true,
+        "distractorReason": "Correct! $\\frac{140 + 175 + y_{2022}}{3} = 165 \\implies y_{2022} = 495 - 315 = 180$. Then $\\text{MA}_{2023} = \\frac{180 + 205 + 230}{3} = 205.00$."
+      },
+      {
+        "letter": "D",
+        "text": "$y_{2022} = 157.5$ and $\\text{MA}_{2023} = 197.50$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Averaged $2020$ and $2021$ ($\\frac{140+175}{2} = 157.5$) instead of solving the $3$-year moving average equation."
+      },
+      {
+        "letter": "E",
+        "text": "$y_{2022} = 190$ and $\\text{MA}_{2023} = 208.33$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Used $\\text{MA}_{2021}$ as the average of $(175, y_{2022}, 205)$? Wait: $\\frac{175+y+205}{3}=165$ gives $115$; $190$ comes from taking $\\frac{175+205}{2}=190$ instead of using $\\text{MA}_{2021}=165$."
+      }
+    ],
+    "correctLetter": "C",
+    "solutionSteps": [
+      "Set up the centered $3$-year moving average for $2021$: $$\\text{MA}_{2021} = \\frac{y_{2020} + y_{2021} + y_{2022}}{3} = \\frac{140 + 175 + y_{2022}}{3} = 165$$",
+      "Solve for $y_{2022}$: $$315 + y_{2022} = 3(165) = 495 \\implies y_{2022} = 180$$",
+      "Compute the $3$-year moving average centered at $2023$: $$\\text{MA}_{2023} = \\frac{y_{2022} + y_{2023} + y_{2024}}{3} = \\frac{180 + 205 + 230}{3} = \\frac{615}{3} = 205.00$$"
+    ],
+    "keyFormula": "\\text{MA}_t^{(3)} = \\frac{y_{t-1} + y_t + y_{t+1}}{3}"
+  },
+  {
+    "id": "SYN-CH8-Q03",
+    "sourcePaper": "STTN122 Exam Synthesis (Ch 8)",
+    "year": 2026,
+    "questionNumber": "Q03",
+    "chapter": 8,
+    "subtopic": "Addition Rule, Independence & Mutually Exclusive Events",
+    "difficulty": "Medium",
+    "stem": "Suppose two events $A$ and $B$ have probabilities $P(A) = 0.40$ and $P(B) = 0.30$. Consider the following statements:<br>i. If $A$ and $B$ are mutually exclusive, then $P(A \\cup B) = 0.70$.<br>ii. If $A$ and $B$ are independent, then $P(A \\cap B) = 0.12$ and $P(A \\cup B) = 0.58$.<br>iii. If $A$ and $B$ are mutually exclusive, they must also be independent.<br>iv. If $A$ and $B$ are independent, then $P(A \\mid B) = 0.40$.<br><br>Which of the statement(s) above is/are <strong>correct</strong>?",
+    "svgDiagram": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "i, ii and iv",
+        "isCorrect": true,
+        "distractorReason": "Correct! Mutually exclusive means $P(A \\cap B)=0 \\implies P(A \\cup B)=0.70$ (i true). Independence means $P(A \\cap B)=0.40(0.30)=0.12$, $P(A \\cup B)=0.58$ (ii true), and $P(A \\mid B)=P(A)=0.40$ (iv true). Mutually exclusive positive-probability events are dependent (iii false)."
+      },
+      {
+        "letter": "B",
+        "text": "i, ii and iii",
+        "isCorrect": false,
+        "distractorReason": "Trap: Statement iii is false — if $A$ and $B$ are mutually exclusive with $P(A), P(B) > 0$, then $P(A \\cap B) = 0 \\neq P(A)P(B) = 0.12$."
+      },
+      {
+        "letter": "C",
+        "text": "i and ii",
+        "isCorrect": false,
+        "distractorReason": "Trap: Omits statement iv, which is the defining property $P(A \\mid B) = P(A)$ of independent events."
+      },
+      {
+        "letter": "D",
+        "text": "i and iii",
+        "isCorrect": false,
+        "distractorReason": "Trap: Misidentifies mutually exclusive events as independent and omits ii and iv."
+      },
+      {
+        "letter": "E",
+        "text": "ii and iv",
+        "isCorrect": false,
+        "distractorReason": "Trap: Omits statement i, which correctly applies the addition rule for mutually exclusive events."
+      }
+    ],
+    "correctLetter": "A",
+    "solutionSteps": [
+      "Statement i: For mutually exclusive events, $P(A \\cap B) = 0$, so $P(A \\cup B) = 0.40 + 0.30 = 0.70$. True.",
+      "Statement ii: For independent events, $P(A \\cap B) = P(A)P(B) = 0.40 \\times 0.30 = 0.12$, and $P(A \\cup B) = 0.40 + 0.30 - 0.12 = 0.58$. True.",
+      "Statement iii: Since $P(A \\cap B) = 0 \\neq 0.12$, mutually exclusive events with non-zero probabilities are *not* independent (knowing $B$ occurred guarantees $A$ did not). False.",
+      "Statement iv: Independence implies $P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)} = P(A) = 0.40$. True.",
+      "Thus i, ii and iv are correct."
+    ],
+    "keyFormula": "P(A \\cup B) = P(A) + P(B) - P(A \\cap B)"
+  },
+  {
+    "id": "SYN-CH8-Q04",
+    "sourcePaper": "STTN122 Exam Synthesis (Ch 8)",
+    "year": 2026,
+    "questionNumber": "Q04",
+    "chapter": 8,
+    "subtopic": "Normal Distribution Probability & Variance Standardisation Trap",
+    "difficulty": "Easy",
+    "stem": "The completion time $X$ (in minutes) of a standardized logistics audit is normally distributed with a mean of $180$ minutes and a <strong>variance of $144\\text{ min}^2$</strong>. What is the probability that a randomly selected audit takes between $165$ and $198$ minutes?",
+    "svgDiagram": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "0.0876",
+        "isCorrect": false,
+        "distractorReason": "Trap: Divided by the variance $\\sigma^2 = 144$ instead of taking $\\sigma = \\sqrt{144} = 12$."
+      },
+      {
+        "letter": "B",
+        "text": "0.8944",
+        "isCorrect": false,
+        "distractorReason": "Trap: Reported $P(X > 165) = 0.8944$ without subtracting the upper tail above $198$."
+      },
+      {
+        "letter": "C",
+        "text": "0.1724",
+        "isCorrect": false,
+        "distractorReason": "Trap: Computed the two-tail probability outside $(165; 198)$ instead of the interior interval."
+      },
+      {
+        "letter": "D",
+        "text": "0.8276",
+        "isCorrect": true,
+        "distractorReason": "Correct! Taking $\\sigma = \\sqrt{144} = 12$, $z_1 = -1.25$ ($0.1056$) and $z_2 = +1.50$ ($0.9332$), so $P = 0.9332 - 0.1056 = 0.8276$."
+      },
+      {
+        "letter": "E",
+        "text": "0.9332",
+        "isCorrect": false,
+        "distractorReason": "Trap: Reported $P(X < 198) = 0.9332$ without subtracting $P(X < 165) = 0.1056$."
+      }
+    ],
+    "correctLetter": "D",
+    "solutionSteps": [
+      "Extract $\\mu = 180$ and convert variance $\\sigma^2 = 144$ to standard deviation $\\sigma = \\sqrt{144} = 12$.",
+      "Standardise both endpoints: $$z_1 = \\frac{165 - 180}{12} = -1.25, \\qquad z_2 = \\frac{198 - 180}{12} = +1.50$$",
+      "Look up cumulative probabilities in the Standard Normal table: $P(Z \\le 1.50) = 0.9332$ and $P(Z \\le -1.25) = 0.1056$.",
+      "Subtract: $$P(165 < X < 198) = 0.9332 - 0.1056 = 0.8276$$"
+    ],
+    "keyFormula": "Z = \\frac{X - \\mu}{\\sigma}, \\quad \\sigma = \\sqrt{\\sigma^2}"
+  },
+  {
+    "id": "SYN-CH8-Q05",
+    "sourcePaper": "STTN122 Exam Synthesis (Ch 8)",
+    "year": 2026,
+    "questionNumber": "Q05",
+    "chapter": 8,
+    "subtopic": "Inverse Normal Distribution: Adjusting Mean for Target Tail Probability",
+    "difficulty": "Medium",
+    "stem": "A bottling machine dispenses juice with a normally distributed volume having a fixed <strong>variance of $25\\text{ ml}^2$</strong>. What is the lowest mean volume $\\mu$ to which the machine can be set so that <strong>at most $1\\%$</strong> of individual bottles contain less than $480\\text{ ml}$?",
+    "svgDiagram": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "$488.20\\text{ ml}$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Used the $5\\%$ quantile $z = -1.64$ ($480 + 1.64(5) = 488.20$) instead of the $1\\%$ quantile $z = -2.33$."
+      },
+      {
+        "letter": "B",
+        "text": "$491.65\\text{ ml}$",
+        "isCorrect": true,
+        "distractorReason": "Correct! From the negative Standard Normal table, $P(Z \\le -2.33) = 0.0099 \\approx 0.01$. With $\\sigma = \\sqrt{25} = 5$, $\\frac{480 - \\mu}{5} = -2.33 \\implies \\mu = 480 + 2.33(5) = 491.65\\text{ ml}$."
+      },
+      {
+        "letter": "C",
+        "text": "$538.25\\text{ ml}$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Multiplied $z = 2.33$ by the variance $\\sigma^2 = 25$ instead of the standard deviation $\\sigma = 5$."
+      },
+      {
+        "letter": "D",
+        "text": "$492.90\\text{ ml}$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Used $z = -2.58$ (two-tailed $1\\%$ critical value) instead of the one-tailed $1\\%$ quantile $z = -2.33$."
+      },
+      {
+        "letter": "E",
+        "text": "$468.35\\text{ ml}$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Used $+2.33$ instead of $-2.33$ ($480 - 2.33(5) = 468.35$), placing $99\\%$ rather than $1\\%$ below $480\\text{ ml}$."
+      }
+    ],
+    "correctLetter": "B",
+    "solutionSteps": [
+      "Extract $\\sigma = \\sqrt{25} = 5\\text{ ml}$. We require $P(X < 480) \\le 0.01$.",
+      "From the Standard Normal table, the closest entry to $0.0100$ is $0.0099$ at $z = -2.33$.",
+      "Solve the standardisation equation for $\\mu$: $$\\frac{480 - \\mu}{5} = -2.33 \\implies \\mu = 480 + 2.33(5) = 491.65\\text{ ml}$$"
+    ],
+    "keyFormula": "z = \\frac{x - \\mu}{\\sigma} \\implies \\mu = x - z\\sigma"
+  },
+  {
+    "id": "SYN-CH8-Q06",
+    "sourcePaper": "STTN122 Exam Synthesis (Ch 8)",
+    "year": 2026,
+    "questionNumber": "Q06",
+    "chapter": 8,
+    "subtopic": "Central Limit Theorem: Sampling Distribution of the Mean",
+    "difficulty": "Medium",
+    "stem": "The net weight of coffee bags filled by a packaging line is normally distributed with mean $\\mu = 500\\text{ g}$ and variance $\\sigma^2 = 100\\text{ g}^2$. A random sample of $n = 25$ bags is weighed (illustrated below). What is the probability that the <strong>sample mean weight $\\bar{X}$</strong> lies between $497\\text{ g}$ and $503.5\\text{ g}$?",
+    "svgDiagram": "<svg class=\"scalable-graph-svg\" width=\"100%\" viewBox=\"0 0 720 420\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%; height:auto; display:block; margin:0 auto; font-family:Inter,system-ui,sans-serif; background:#ffffff; border:1.5px solid #94a3b8; border-radius:10px;\">\n  <text x=\"370\" y=\"32\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#0f172a\">Sampling Distribution of X̄ ~ N(500, 2²)</text>\n  <text x=\"370\" y=\"54\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"600\" fill=\"#475569\">Shaded region: P(497 ≤ X̄ ≤ 503.5) with SE = σ/√n = 2</text>\n  <polygon points=\"243.6,330.0 243.6,250.5 250.4,240.4 257.3,229.8 264.1,218.7 271.0,207.2 277.8,195.3 284.7,183.3 291.5,171.2 298.4,159.3 305.2,147.7 312.1,136.6 318.9,126.1 325.7,116.5 332.6,108.0 339.4,100.6 346.3,94.5 353.1,89.9 360.0,86.7 366.8,85.2 373.7,85.2 380.5,86.9 387.4,90.2 394.2,94.9 401.1,101.1 407.9,108.6 414.8,117.2 421.6,126.9 428.5,137.4 435.3,148.6 442.2,160.2 449.0,172.1 455.9,184.2 462.7,196.2 469.6,208.1 476.4,219.6 483.3,230.7 490.1,241.2 497.0,251.2 503.8,260.5 510.7,269.1 517.5,277.0 517.5,330.0\" fill=\"rgba(37,99,235,0.28)\"/>\n  <polyline fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"3\" points=\"75.0,329.5 79.2,329.4 83.4,329.2 87.6,329.1 91.9,328.9 96.1,328.8 100.3,328.5 104.5,328.3 108.7,328.0 112.9,327.7 117.1,327.3 121.4,326.8 125.6,326.3 129.8,325.8 134.0,325.1 138.2,324.4 142.4,323.6 146.6,322.7 150.9,321.7 155.1,320.5 159.3,319.2 163.5,317.8 167.7,316.2 171.9,314.5 176.1,312.6 180.4,310.5 184.6,308.2 188.8,305.7 193.0,303.0 197.2,300.0 201.4,296.8 205.6,293.4 209.9,289.7 214.1,285.7 218.3,281.5 222.5,277.0 226.7,272.2 230.9,267.2 235.1,261.9 239.4,256.3 243.6,250.5 247.8,244.4 252.0,238.0 256.2,231.5 260.4,224.8 264.6,217.8 268.9,210.7 273.1,203.5 277.3,196.2 281.5,188.8 285.7,181.4 289.9,174.0 294.1,166.6 298.4,159.3 302.6,152.1 306.8,145.1 311.0,138.2 315.2,131.7 319.4,125.4 323.6,119.4 327.9,113.8 332.1,108.6 336.3,103.8 340.5,99.6 344.7,95.8 348.9,92.5 353.1,89.9 357.4,87.7 361.6,86.2 365.8,85.3 370.0,85.0 374.2,85.3 378.4,86.2 382.6,87.7 386.9,89.9 391.1,92.5 395.3,95.8 399.5,99.6 403.7,103.8 407.9,108.6 412.1,113.8 416.4,119.4 420.6,125.4 424.8,131.7 429.0,138.2 433.2,145.1 437.4,152.1 441.6,159.3 445.9,166.6 450.1,174.0 454.3,181.4 458.5,188.8 462.7,196.2 466.9,203.5 471.1,210.7 475.4,217.8 479.6,224.8 483.8,231.5 488.0,238.0 492.2,244.4 496.4,250.5 500.6,256.3 504.9,261.9 509.1,267.2 513.3,272.2 517.5,277.0 521.7,281.5 525.9,285.7 530.1,289.7 534.4,293.4 538.6,296.8 542.8,300.0 547.0,303.0 551.2,305.7 555.4,308.2 559.6,310.5 563.9,312.6 568.1,314.5 572.3,316.2 576.5,317.8 580.7,319.2 584.9,320.5 589.1,321.7 593.4,322.7 597.6,323.6 601.8,324.4 606.0,325.1 610.2,325.8 614.4,326.3 618.6,326.8 622.9,327.3 627.1,327.7 631.3,328.0 635.5,328.3 639.7,328.5 643.9,328.8 648.1,328.9 652.4,329.1 656.6,329.2 660.8,329.4 665.0,329.5\"/>\n  <line x1=\"75.0\" y1=\"330.0\" x2=\"665.0\" y2=\"330.0\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n  <line x1=\"370.0\" y1=\"85.0\" x2=\"370.0\" y2=\"330.0\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/>\n  <line x1=\"243.6\" y1=\"250.5\" x2=\"243.6\" y2=\"330.0\" stroke=\"#1d4ed8\" stroke-width=\"2\"/>\n  <line x1=\"517.5\" y1=\"277.0\" x2=\"517.5\" y2=\"330.0\" stroke=\"#1d4ed8\" stroke-width=\"2\"/>\n  <text x=\"243.6\" y=\"352.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#1d4ed8\">497</text>\n  <text x=\"370.0\" y=\"352.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#0f172a\">μ=500</text>\n  <text x=\"517.5\" y=\"352.0\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#1d4ed8\">503.5</text>\n  <text x=\"370.0\" y=\"396\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#0f172a\">Sample mean X̄ (grams)</text>\n</svg>",
+    "options": [
+      {
+        "letter": "A",
+        "text": "$0.5840$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Used $\\sigma^2/n = 100/25 = 4$ directly as the standard error instead of taking its square root $\\sqrt{4} = 2$."
+      },
+      {
+        "letter": "B",
+        "text": "$0.1069$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Computed $1 - 0.8931 = 0.1069$ (the unshaded outer tails instead of the shaded interior)."
+      },
+      {
+        "letter": "C",
+        "text": "$0.8931$",
+        "isCorrect": true,
+        "distractorReason": "Correct! $\\sigma_{\\bar{X}} = \\frac{\\sqrt{100}}{\\sqrt{25}} = 2$, giving $z_1 = -1.50$ ($0.0668$) and $z_2 = +1.75$ ($0.9599$), so $P = 0.9599 - 0.0668 = 0.8931$."
+      },
+      {
+        "letter": "D",
+        "text": "$0.2547$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Forgot to divide $\\sigma = 10$ by $\\sqrt{n} = 5$ (computed probabilities for a single bag $X$ rather than $\\bar{X}$)."
+      },
+      {
+        "letter": "E",
+        "text": "$0.9599$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Reported $P(\\bar{X} \\le 503.5) = 0.9599$ without subtracting $P(\\bar{X} \\le 497) = 0.0668$."
+      }
+    ],
+    "correctLetter": "C",
+    "solutionSteps": [
+      "Compute the population standard deviation $\\sigma = \\sqrt{100} = 10\\text{ g}$ and standard error of $\\bar{X}$: $$\\sigma_{\\bar{X}} = \\frac{\\sigma}{\\sqrt{n}} = \\frac{10}{\\sqrt{25}} = 2\\text{ g}$$",
+      "Standardise the bounds: $$z_1 = \\frac{497 - 500}{2} = -1.50, \\qquad z_2 = \\frac{503.5 - 500}{2} = +1.75$$",
+      "Look up cumulative probabilities: $P(Z \\le 1.75) = 0.9599$ and $P(Z \\le -1.50) = 0.0668$.",
+      "Subtract: $$P(497 \\le \\bar{X} \\le 503.5) = 0.9599 - 0.0668 = 0.8931$$"
+    ],
+    "keyFormula": "\\bar{X} \\sim N\\left(\\mu,\\; \\frac{\\sigma^2}{n}\\right), \\quad Z = \\frac{\\bar{X} - \\mu}{\\sigma / \\sqrt{n}}"
+  },
+  {
+    "id": "SYN-CH9-Q02",
+    "sourcePaper": "STTN122 Exam Synthesis (Ch 9)",
+    "year": 2026,
+    "questionNumber": "Q02",
+    "chapter": 9,
+    "subtopic": "Properties of Point Estimators (Unbiasedness, Efficiency, Consistency & SE)",
+    "difficulty": "Medium",
+    "stem": "Consider the following statements about point estimators:<br>i. An estimator $\\hat{\\theta}$ is unbiased if $E(\\hat{\\theta}) = \\theta$ for any sample size.<br>ii. An estimator is consistent if its bias equals zero for every fixed sample size $n$.<br>iii. Among all unbiased estimators of a parameter, the one with the smallest variance (standard error) is called the most efficient estimator.<br>iv. The estimated standard error of the sample proportion $\\hat{P}$ is $\\sqrt{\\pi(1 - \\pi)/n}$.<br><br>Which of the statement(s) above is/are <strong>incorrect</strong>?",
+    "svgDiagram": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "ii and iv",
+        "isCorrect": true,
+        "distractorReason": "Correct! Consistency is a *large-sample* ($n \\to \\infty$) property where the estimator converges to $\\theta$ (bias $=0$ at fixed $n$ defines *unbiasedness*, so ii is false); and the *estimated* standard error of $\\hat{P}$ substitutes $\\hat{P}$ for unknown $\\pi$: $\\sqrt{\\hat{P}(1-\\hat{P})/n}$ (so iv is false)."
+      },
+      {
+        "letter": "B",
+        "text": "Only iv",
+        "isCorrect": false,
+        "distractorReason": "Trap: Statement ii is also incorrect because it confuses consistency with unbiasedness."
+      },
+      {
+        "letter": "C",
+        "text": "i and iv",
+        "isCorrect": false,
+        "distractorReason": "Trap: Statement i correctly defines unbiasedness, while ii is incorrect."
+      },
+      {
+        "letter": "D",
+        "text": "i and iii",
+        "isCorrect": false,
+        "distractorReason": "Trap: Both i and iii are correct definitions of unbiasedness and efficiency; the question asks for the *incorrect* statements."
+      },
+      {
+        "letter": "E",
+        "text": "ii and iii",
+        "isCorrect": false,
+        "distractorReason": "Trap: Statement iii correctly defines efficiency, while iv is incorrect."
+      }
+    ],
+    "correctLetter": "A",
+    "solutionSteps": [
+      "Statement i: Unbiasedness means the expected value of the estimator equals the true parameter: $E(\\hat{\\theta}) = \\theta$. Correct.",
+      "Statement ii: Having zero bias for any sample size is *unbiasedness*, whereas *consistency* requires the estimator's variance/error to shrink to $0$ as $n \\to \\infty$. Incorrect.",
+      "Statement iii: Efficiency compares unbiased estimators and selects the one with minimum variance/standard error. Correct.",
+      "Statement iv: $\\sqrt{\\pi(1-\\pi)/n}$ is the *true* standard error (which depends on unknown $\\pi$); the *estimated* standard error replaces $\\pi$ with $\\hat{P}$, giving $\\sqrt{\\hat{P}(1-\\hat{P})/n}$. Incorrect.",
+      "Therefore, statements ii and iv are incorrect."
+    ],
+    "keyFormula": "SE(\\bar{X}) = \\frac{\\sigma}{\\sqrt{n}}, \\quad \\widehat{SE}(\\hat{P}) = \\sqrt{\\frac{\\hat{P}(1 - \\hat{P})}{n}}"
+  },
+  {
+    "id": "SYN-CH9-Q03",
+    "sourcePaper": "STTN122 Exam Synthesis (Ch 9)",
+    "year": 2026,
+    "questionNumber": "Q03",
+    "chapter": 9,
+    "subtopic": "Confidence Interval for Population Proportion (Complement Trap)",
+    "difficulty": "Medium",
+    "stem": "In a random sample of $500$ gym members, $320$ members <strong>did not</strong> renew their annual membership. Calculate a $95\\%$ confidence interval for the population proportion of members who <strong>renewed</strong> their membership.",
+    "svgDiagram": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "$[0.3591;\\; 0.3609]$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Forgot to take the square root of $\\frac{\\hat{p}(1-\\hat{p})}{n}$ when computing the standard error."
+      },
+      {
+        "letter": "B",
+        "text": "$[0.3046;\\; 0.4154]$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Used the $99\\%$ critical value $Z = 2.58$ instead of $Z = 1.96$."
+      },
+      {
+        "letter": "C",
+        "text": "$[0.5979;\\; 0.6821]$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Used $\\hat{p} = \\frac{320}{500} = 0.64$ (did NOT renew) instead of the complement $\\hat{p} = 0.36$ (renewed)."
+      },
+      {
+        "letter": "D",
+        "text": "$[0.3179;\\; 0.4021]$",
+        "isCorrect": true,
+        "distractorReason": "Correct! The number who renewed is $500 - 320 = 180$, so $\\hat{p} = \\frac{180}{500} = 0.36$. With $Z = 1.96$, $0.36 \\pm 1.96\\sqrt{\\frac{0.36(0.64)}{500}} = [0.3179;\\; 0.4021]$."
+      },
+      {
+        "letter": "E",
+        "text": "$[0.3248;\\; 0.3952]$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Used the $90\\%$ critical value $Z = 1.64$ instead of $Z = 1.96$ for a $95\\%$ confidence interval."
+      }
+    ],
+    "correctLetter": "D",
+    "solutionSteps": [
+      "Identify the event of interest (renewed): $x = 500 - 320 = 180$, so $\\hat{p} = \\frac{180}{500} = 0.36$.",
+      "Compute the estimated standard error: $$\\widehat{SE}(\\hat{P}) = \\sqrt{\\frac{0.36(1 - 0.36)}{500}} = 0.021466$$",
+      "For $95\\%$ confidence, $Z(0.025) = 1.96$: $$0.36 \\pm 1.96(0.021466) = 0.36 \\pm 0.0421 = [0.3179;\\; 0.4021]$$"
+    ],
+    "keyFormula": "\\left[\\hat{P} - Z\\left(\\frac{\\alpha}{2}\\right)\\sqrt{\\frac{\\hat{P}(1-\\hat{P})}{n}};\\; \\hat{P} + Z\\left(\\frac{\\alpha}{2}\\right)\\sqrt{\\frac{\\hat{P}(1-\\hat{P})}{n}}\\right]"
+  },
+  {
+    "id": "SYN-CH9-Q04",
+    "sourcePaper": "STTN122 Exam Synthesis (Ch 9)",
+    "year": 2026,
+    "questionNumber": "Q04",
+    "chapter": 9,
+    "subtopic": "Confidence Interval Width Factors & Interpretation",
+    "difficulty": "Easy",
+    "stem": "A $95\\%$ confidence interval for a population mean $\\mu$ is calculated from a random sample of size $n = 64$ as $[42.5;\\; 49.5]$. Consider the following statements:<br>i. Keeping $n = 64$ fixed, a $99\\%$ confidence interval from the same data will be wider than $[42.5;\\; 49.5]$.<br>ii. Increasing the sample size to $n = 256$ (with the same $s$ and $95\\%$ confidence level) will halve the width of the confidence interval.<br>iii. There is a $95\\%$ probability that the sample mean $\\bar{x} = 46.0$ lies between $42.5$ and $49.5$.<br>iv. If $100$ independent random samples of size $64$ are drawn, approximately $95$ of the resulting $95\\%$ confidence intervals will contain $\\mu$.<br><br>Which of the statement(s) above is/are <strong>correct</strong>?",
+    "svgDiagram": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "iii and iv",
+        "isCorrect": false,
+        "distractorReason": "Trap: Includes false statement iii and omits i and ii."
+      },
+      {
+        "letter": "B",
+        "text": "i, ii and iv",
+        "isCorrect": true,
+        "distractorReason": "Correct! Higher confidence requires a larger $Z(\\alpha/2)$ (widening the CI: i true); quadrupling $n$ doubles $\\sqrt{n}$ and halves the margin of error (ii true); and $95\\%$ refers to the long-run capture rate of the procedure across repeated samples (iv true). Statement iii is false because $\\bar{x} = 46.0$ is the midpoint of the interval and is always inside it with certainty."
+      },
+      {
+        "letter": "C",
+        "text": "ii and iv",
+        "isCorrect": false,
+        "distractorReason": "Trap: Omits statement i, which correctly notes that $Z(0.005) = 2.58 > Z(0.025) = 1.96$ widens the interval."
+      },
+      {
+        "letter": "D",
+        "text": "i and iv",
+        "isCorrect": false,
+        "distractorReason": "Trap: Omits statement ii, which is true because margin of error is proportional to $1/\\sqrt{n}$ ($\\sqrt{256} = 2\\sqrt{64}$)."
+      },
+      {
+        "letter": "E",
+        "text": "i, ii and iii",
+        "isCorrect": false,
+        "distractorReason": "Trap: Statement iii misstates the meaning of confidence — $\\bar{x}$ is guaranteed to sit at the centre of the interval ($100\\%$), while $\\mu$ is fixed."
+      }
+    ],
+    "correctLetter": "B",
+    "solutionSteps": [
+      "Statement i: Raising confidence from $95\\%$ to $99\\%$ increases $Z(\\alpha/2)$ from $1.96$ to $2.58$, making the interval wider. True.",
+      "Statement ii: Since $E \\propto \\frac{1}{\\sqrt{n}}$, increasing $n$ from $64$ to $256$ ($4\\times$) multiplies $\\sqrt{n}$ by $2$ and divides the width by $2$. True.",
+      "Statement iii: $\\bar{x} = 46.0$ is by construction the exact midpoint of $[42.5;\\; 49.5]$; the $95\\%$ confidence level applies to the *method*, not to whether $\\bar{x}$ lies in its own interval. False.",
+      "Statement iv: Standard frequentist interpretation of a $95\\%$ confidence interval across repeated sampling. True.",
+      "Therefore, i, ii and iv are correct."
+    ],
+    "keyFormula": "\\text{Width} = 2\\,Z\\left(\\frac{\\alpha}{2}\\right)\\frac{S}{\\sqrt{n}}"
+  },
+  {
+    "id": "SYN-CH10-Q02",
+    "sourcePaper": "STTN122 Exam Synthesis (Ch 10)",
+    "year": 2026,
+    "questionNumber": "Q02",
+    "chapter": 10,
+    "subtopic": "One-Sample Proportion Z-Test: Hypothesis Formulation & Null SE",
+    "difficulty": "Medium",
+    "stem": "An airline claims that $25\\%$ of its domestic flights experience a delay. A consumer group takes a random sample of $400$ flights and finds that $120$ were delayed, wishing to test whether the true delay proportion <strong>differs from</strong> $25\\%$. State the appropriate hypotheses and compute the test statistic $Z$.",
+    "svgDiagram": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "$H_0: \\pi = 0.25,\\; H_a: \\pi > 0.25$; $Z = 2.3094$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Wrote a one-sided alternative ($>$) based on $\\hat{p} = 0.30 > 0.25$, ignoring the question's 'differs from' phrasing."
+      },
+      {
+        "letter": "B",
+        "text": "$H_0: \\pi = 0.25,\\; H_a: \\pi \\neq 0.25$; $Z = 2.1822$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Used the sample proportion $\\hat{p} = 0.30$ instead of the null proportion $\\pi_0 = 0.25$ in the standard error denominator."
+      },
+      {
+        "letter": "C",
+        "text": "$H_0: \\hat{P} = 0.25,\\; H_a: \\hat{P} \\neq 0.25$; $Z = 2.3094$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Formulated the hypotheses in terms of the sample statistic $\\hat{P}$ instead of the population parameter $\\pi$."
+      },
+      {
+        "letter": "D",
+        "text": "$H_0: \\pi = 0.25,\\; H_a: \\pi \\neq 0.25$; $Z = -2.3094$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Reversed $\\hat{p} - \\pi_0$ to $\\pi_0 - \\hat{p}$, producing a negative test statistic."
+      },
+      {
+        "letter": "E",
+        "text": "$H_0: \\pi = 0.25,\\; H_a: \\pi \\neq 0.25$; $Z = 2.3094$",
+        "isCorrect": true,
+        "distractorReason": "Correct! Hypotheses use parameter $\\pi$ (not $\\hat{P}$) with two-sided $H_a: \\pi \\neq 0.25$. Using $\\pi_0 = 0.25$ in the denominator, $Z = \\frac{0.30 - 0.25}{\\sqrt{0.25(0.75)/400}} = 2.3094$."
+      }
+    ],
+    "correctLetter": "E",
+    "solutionSteps": [
+      "Formulate the hypotheses about the population proportion $\\pi$ (never $\\hat{P}$); 'differs from $25\\%$' indicates a two-tailed test: $$H_0: \\pi = 0.25 \\quad \\text{vs.} \\quad H_a: \\pi \\neq 0.25$$",
+      "Calculate $\\hat{p} = \\frac{120}{400} = 0.30$ and evaluate the test statistic using $\\pi_0 = 0.25$ under $H_0$: $$Z = \\frac{0.30 - 0.25}{\\sqrt{\\frac{0.25(0.75)}{400}}} = \\frac{0.05}{0.021651} = 2.3094$$"
+    ],
+    "keyFormula": "Z = \\frac{\\hat{P} - \\pi_0}{\\sqrt{\\frac{\\pi_0(1 - \\pi_0)}{n}}}"
+  },
+  {
+    "id": "SYN-CH10-Q03",
+    "sourcePaper": "STTN122 Exam Synthesis (Ch 10)",
+    "year": 2026,
+    "questionNumber": "Q03",
+    "chapter": 10,
+    "subtopic": "Type I Error, Type II Error & Hypothesis Decision Rules",
+    "difficulty": "Medium",
+    "stem": "Consider the following statements regarding statistical hypothesis testing:<br>i. A Type I error occurs when a true null hypothesis $H_0$ is rejected, and its probability is $\\alpha$.<br>ii. A Type II error occurs when a false null hypothesis $H_0$ is not rejected, and its probability is $\\beta$.<br>iii. Decreasing the significance level $\\alpha$ (e.g., from $0.05$ to $0.01$) while keeping $n$ fixed also decreases $\\beta$.<br>iv. If the $p$-value is $0.028$, we reject $H_0$ at $\\alpha = 0.05$ but fail to reject $H_0$ at $\\alpha = 0.01$.<br><br>Which of the statement(s) above is/are <strong>correct</strong>?",
+    "svgDiagram": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "i, ii and iii",
+        "isCorrect": false,
+        "distractorReason": "Trap: Statement iii is false because $\\alpha$ and $\\beta$ trade off inversely when sample size $n$ is held constant."
+      },
+      {
+        "letter": "B",
+        "text": "i and ii",
+        "isCorrect": false,
+        "distractorReason": "Trap: Omits statement iv, which correctly applies the rule 'reject $H_0$ iff $p\\text{-value} \\le \\alpha$'."
+      },
+      {
+        "letter": "C",
+        "text": "i, ii and iv",
+        "isCorrect": true,
+        "distractorReason": "Correct! Statements i and ii accurately define Type I ($\\alpha$) and Type II ($\\beta$) errors, and $0.01 < 0.028 \\le 0.05$ gives opposite decisions at $\\alpha = 0.05$ vs $0.01$ (iv true). For fixed $n$, reducing $\\alpha$ *increases* $\\beta$ (iii false)."
+      },
+      {
+        "letter": "D",
+        "text": "i and iv",
+        "isCorrect": false,
+        "distractorReason": "Trap: Omits statement ii, which correctly defines Type II error."
+      },
+      {
+        "letter": "E",
+        "text": "ii and iv",
+        "isCorrect": false,
+        "distractorReason": "Trap: Omits statement i, which correctly defines Type I error."
+      }
+    ],
+    "correctLetter": "C",
+    "solutionSteps": [
+      "Statement i: Type I error = rejecting $H_0$ when $H_0$ is actually true; $P(\\text{Type I error}) = \\alpha$. True.",
+      "Statement ii: Type II error = failing to reject $H_0$ when $H_0$ is actually false; $P(\\text{Type II error}) = \\beta$. True.",
+      "Statement iii: For a fixed sample size $n$, lowering $\\alpha$ makes it harder to reject $H_0$, which *increases* the risk $\\beta$ of failing to reject a false $H_0$. False.",
+      "Statement iv: Since $0.028 \\le 0.05$ (reject at $5\\%$) and $0.028 > 0.01$ (do not reject at $1\\%$), iv is True.",
+      "Hence statements i, ii and iv are correct."
+    ],
+    "keyFormula": "\\alpha = P(\\text{Reject } H_0 \\mid H_0 \\text{ true}), \\quad \\beta = P(\\text{Fail to reject } H_0 \\mid H_0 \\text{ false})"
+  },
+  {
+    "id": "SYN-CH10-Q04",
+    "sourcePaper": "STTN122 Exam Synthesis (Ch 10)",
+    "year": 2026,
+    "questionNumber": "Q04",
+    "chapter": 10,
+    "subtopic": "Two-Tailed Z-Test p-Value & Decision at 1% Significance",
+    "difficulty": "Medium",
+    "stem": "A battery maker states that the average charging time of its cells is $80$ minutes. An auditor wants to determine whether the true mean differs from $80$ minutes and tests $n = 49$ cells, finding $\\bar{x} = 76.5$ minutes and $s = 10.5$ minutes. Calculate the $p$-value and state the conclusion at $\\alpha = 0.01$.",
+    "svgDiagram": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "$p = 0.0198$. Do not reject $H_0$.",
+        "isCorrect": true,
+        "distractorReason": "Correct! $Z = \\frac{76.5 - 80}{10.5/7} = -2.33$. Since $H_a: \\mu \\neq 80$ is two-tailed, $p = 2\\,P(Z \\le -2.33) = 2(0.0099) = 0.0198 > 0.01$, so do not reject $H_0$."
+      },
+      {
+        "letter": "B",
+        "text": "$p = 0.0099$. Reject $H_0$.",
+        "isCorrect": false,
+        "distractorReason": "Trap: Forgot to double the tail probability for a two-tailed test ('differs from'), wrongly leading to rejection at $\\alpha = 0.01$."
+      },
+      {
+        "letter": "C",
+        "text": "$p = 0.0198$. Reject $H_0$.",
+        "isCorrect": false,
+        "distractorReason": "Trap: Correctly calculated $p = 0.0198$, but wrongly rejected $H_0$ despite $0.0198 > 0.01$ (confused $\\alpha = 0.01$ with $\\alpha = 0.05$)."
+      },
+      {
+        "letter": "D",
+        "text": "$p = 0.9802$. Do not reject $H_0$.",
+        "isCorrect": false,
+        "distractorReason": "Trap: Reported $1 - 0.0198 = 0.9802$ (the central acceptance probability) instead of the two-tailed $p$-value."
+      },
+      {
+        "letter": "E",
+        "text": "$p = 0.9901$. Do not reject $H_0$.",
+        "isCorrect": false,
+        "distractorReason": "Trap: Reported $P(Z \\ge -2.33) = 0.9901$ instead of doubling the lower tail $P(Z \\le -2.33)$."
+      }
+    ],
+    "correctLetter": "A",
+    "solutionSteps": [
+      "Hypotheses: $H_0: \\mu = 80$ vs. $H_a: \\mu \\neq 80$ (two-tailed).",
+      "Test statistic: $$Z = \\frac{76.5 - 80}{10.5 / \\sqrt{49}} = \\frac{-3.5}{1.5} = -2.33$$",
+      "From the Standard Normal table, $P(Z \\le -2.33) = 0.0099$. For a two-tailed test: $$p\\text{-value} = 2 \\times 0.0099 = 0.0198$$",
+      "Since $0.0198 > \\alpha = 0.01$, we do not reject $H_0$ at the $1\\%$ significance level."
+    ],
+    "keyFormula": "p\\text{-value} = 2\\,P(Z \\le -|z|) \\text{ for } H_a: \\mu \\neq \\mu_0"
+  },
+  {
+    "id": "SYN-CH11-Q03",
+    "sourcePaper": "STTN122 Exam Synthesis (Ch 11)",
+    "year": 2026,
+    "questionNumber": "Q03",
+    "chapter": 11,
+    "subtopic": "Two-Sample Proportions Z-Test & Two-Tailed p-Value",
+    "difficulty": "Medium",
+    "stem": "A logistics firm compares the late-delivery rate on two shipping routes to determine whether there is a significant difference between Route $1$ ($\\pi_1$) and Route $2$ ($\\pi_2$):<br>• Route $1$: $x_1 = 48$ late deliveries out of $n_1 = 400$ shipments<br>• Route $2$: $x_2 = 42$ late deliveries out of $n_2 = 600$ shipments<br><br>Calculate the pooled test statistic $Z$ and the corresponding two-tailed $p$-value.",
+    "svgDiagram": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "$Z = -2.7067$ and $p = 0.9966$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Reversed the difference to $\\hat{p}_2 - \\hat{p}_1$ and reported the cumulative probability $P(Z \\le 2.71) = 0.9966$."
+      },
+      {
+        "letter": "B",
+        "text": "$Z = 2.7067$ and $p = 0.0034$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Correctly calculated $Z$, but reported the one-tailed probability $0.0034$ instead of doubling it for a two-tailed test."
+      },
+      {
+        "letter": "C",
+        "text": "$Z = 2.7067$ and $p = 0.9932$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Reported $1 - 0.0068 = 0.9932$ instead of the two-tailed $p$-value."
+      },
+      {
+        "letter": "D",
+        "text": "$Z = 2.7067$ and $p = 0.0068$",
+        "isCorrect": true,
+        "distractorReason": "Correct! $\\hat{P} = \\frac{48+42}{400+600} = 0.09$, $Z = \\frac{0.12 - 0.07}{\\sqrt{0.09(0.91)(1/400 + 1/600)}} = 2.7067 \\approx 2.71$, and $p = 2\\,P(Z \\ge 2.71) = 2(0.0034) = 0.0068$."
+      },
+      {
+        "letter": "E",
+        "text": "$Z = 2.5906$ and $p = 0.0096$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Used the unpooled standard error $\\sqrt{\\frac{\\hat{p}_1(1-\\hat{p}_1)}{n_1} + \\frac{\\hat{p}_2(1-\\hat{p}_2)}{n_2}}$ instead of the pooled $\\hat{P}$ required under $H_0: \\pi_1 = \\pi_2$."
+      }
+    ],
+    "correctLetter": "D",
+    "solutionSteps": [
+      "Compute the sample proportions and pooled proportion: $\\hat{p}_1 = \\frac{48}{400} = 0.12$, $\\hat{p}_2 = \\frac{42}{600} = 0.07$, and $$\\hat{P} = \\frac{48 + 42}{400 + 600} = \\frac{90}{1\\,000} = 0.09$$",
+      "Compute the pooled $Z$ statistic: $$Z = \\frac{0.12 - 0.07}{\\sqrt{0.09(0.91)\\left(\\frac{1}{400} + \\frac{1}{600}\\right)}} = \\frac{0.05}{0.018473} = 2.7067$$",
+      "Round $Z \\approx 2.71$ to look up $P(Z \\ge 2.71) = 1 - 0.9966 = 0.0034$. Because $H_a: \\pi_1 \\neq \\pi_2$ is two-tailed: $$p\\text{-value} = 2 \\times 0.0034 = 0.0068$$"
+    ],
+    "keyFormula": "Z = \\frac{\\hat{P}_1 - \\hat{P}_2}{\\sqrt{\\hat{P}(1-\\hat{P})\\left(\\frac{1}{n_1} + \\frac{1}{n_2}\\right)}}, \\quad \\hat{P} = \\frac{X_1 + X_2}{n_1 + n_2}"
+  },
+  {
+    "id": "SYN-CH11-Q04",
+    "sourcePaper": "STTN122 Exam Synthesis (Ch 11)",
+    "year": 2026,
+    "questionNumber": "Q04",
+    "chapter": 11,
+    "subtopic": "Two-Sample Independent Means Large-Sample Z-Test",
+    "difficulty": "Medium",
+    "stem": "An academic coordinator suspects that students on Campus $1$ achieve lower mean test scores than students on Campus $2$. Independent random samples of $n_1 = 50$ students from Campus $1$ ($\\bar{x}_1 = 74.2,\\; s_1 = 10.0$) and $n_2 = 50$ students from Campus $2$ ($\\bar{x}_2 = 78.4,\\; s_2 = 10.0$) are collected. Calculate the $Z$ test statistic and the $p$-value to test $H_0: \\mu_1 = \\mu_2$ against $H_a: \\mu_1 < \\mu_2$.",
+    "svgDiagram": null,
+    "options": [
+      {
+        "letter": "A",
+        "text": "$Z = -2.97$ and $p = 0.0015$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Computed $SE = \\sqrt{2}$ instead of $2$ (halved the variance term or treated $s_1^2/n_1$ without adding both sample terms properly)."
+      },
+      {
+        "letter": "B",
+        "text": "$Z = -2.10$ and $p = 0.0179$",
+        "isCorrect": true,
+        "distractorReason": "Correct! $SE = \\sqrt{10^2/50 + 10^2/50} = 2.0$, $Z = \\frac{74.2 - 78.4}{2.0} = -2.10$, and for $H_a: \\mu_1 < \\mu_2$, $p = P(Z \\le -2.10) = 0.0179$."
+      },
+      {
+        "letter": "C",
+        "text": "$Z = +2.10$ and $p = 0.9821$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Reversed the subtraction order ($\\bar{x}_2 - \\bar{x}_1$) while computing a right-tail/wrong-tail cumulative probability."
+      },
+      {
+        "letter": "D",
+        "text": "$Z = -2.10$ and $p = 0.0358$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Doubled the one-tailed $p$-value even though the alternative hypothesis $H_a: \\mu_1 < \\mu_2$ is strictly left-tailed."
+      },
+      {
+        "letter": "E",
+        "text": "$Z = -2.10$ and $p = 0.9821$",
+        "isCorrect": false,
+        "distractorReason": "Trap: Read $P(Z \\ge -2.10) = 0.9821$ instead of the left-tail probability $P(Z \\le -2.10) = 0.0179$."
+      }
+    ],
+    "correctLetter": "B",
+    "solutionSteps": [
+      "Compute the standard error of $\\bar{X}_1 - \\bar{X}_2$: $$SE = \\sqrt{\\frac{10.0^2}{50} + \\frac{10.0^2}{50}} = \\sqrt{2 + 2} = 2.0$$",
+      "Compute the test statistic: $$Z = \\frac{74.2 - 78.4}{2.0} = \\frac{-4.2}{2.0} = -2.10$$",
+      "Because $H_a: \\mu_1 < \\mu_2$ is left-tailed, $p\\text{-value} = P(Z \\le -2.10) = 0.0179$ (which rejects $H_0$ at $\\alpha = 0.05$)."
+    ],
+    "keyFormula": "Z = \\frac{\\bar{X}_1 - \\bar{X}_2}{\\sqrt{\\frac{S_1^2}{n_1} + \\frac{S_2^2}{n_2}}}"
   }
 ];
