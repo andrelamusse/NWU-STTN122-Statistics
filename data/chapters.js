@@ -1,4 +1,3 @@
-// STTN122 Canonical Study Summaries (Chapters 2-12)
 window.STTN122_CHAPTERS = [
   {
     "chapter": 2,
@@ -197,7 +196,7 @@ window.STTN122_CHAPTERS = [
       {
         "id": "ch3-sec2",
         "title": "3.2 Constructing Grouped Frequency Distributions (Sturges' Rule)",
-        "content": "To summarize $n$ raw continuous observations into a frequency table, first determine the number of classes $k$ using **Sturges' rule**: $$k \\approx 1 + 3.3\\log_{10}(n) \\approx 1 + 1.44\\ln(n)$$ Next, compute the range $R = x_{\\max} - x_{\\min}$ and determine the minimum class width $c = \\frac{R}{k}$, rounding $c$ up to a convenient unit so that $k \\times c > R$.",
+        "content": "To summarize $n$ raw continuous observations into a frequency table, first determine the number of classes $k$ using **Sturges' rule** (STTN122 2026 Formula Sheet): $$k = 1 + 1.4\\ln(n) \\quad (\\approx 1 + 3.3\\log_{10}(n))$$ Next, compute the range $R = x_{\\max} - x_{\\min}$ and determine the class width $w = \\frac{R}{k}$, rounding up to a convenient unit so that $k \\times w > R$.",
         "keyPoints": [
           "**Class Boundaries ($l_i$ to $u_i$)**: Continuous non-overlapping limits without gaps (e.g., $[10, 20), [20, 30)$ or $9.5\\text{--}19.5$).",
           "**Class Midpoint ($x_i$)**: $x_i = \\frac{l_i + u_i}{2}$, representing all observations in class $i$ for polygon plotting and grouped mean/variance.",
@@ -220,7 +219,7 @@ window.STTN122_CHAPTERS = [
         "title": "Archetype 3.1: Sturges' Rule & Class Width Calculation",
         "problem": "A sample of $n = 80$ battery lifetimes has a minimum value of $x_{\\min} = 142\\text{ hours}$ and a maximum value of $x_{\\max} = 218\\text{ hours}$. Determine the recommended number of classes $k$ using Sturges' rule and the minimum integer class width $c$.",
         "steps": [
-          "Apply Sturges' rule for $n = 80$: $$k = 1 + 3.3\\log_{10}(80) = 1 + 3.3(1.9031) = 1 + 6.280 = 7.28 \\implies k = 7\\text{ classes}$$",
+          "Apply the STTN122 Sturges' rule formula for $n = 80$: $$k = 1 + 1.4\\ln(80) = 1 + 1.4(4.3820) = 7.13 \\implies k = 7\\text{ classes}$$",
           "Compute the range: $R = x_{\\max} - x_{\\min} = 218 - 142 = 76$.",
           "Compute raw class width: $$c = \\frac{R}{k} = \\frac{76}{7} = 10.857 \\implies c = 11\\text{ (or } 12\\text{)} \\text{ hours}$$"
         ],
@@ -272,7 +271,8 @@ window.STTN122_CHAPTERS = [
         "keyPoints": [
           "**Grouped Mean**: $\\bar{x} = \\frac{1}{n}\\sum_{i=1}^k f_i x_i$ where $n = \\sum f_i$.",
           "**Grouped Median**: $M_e = l_{me} + \\frac{c}{f_{me}}\\left(\\frac{n}{2} - F_{me-1}\\right)$, where the median class is the first class with cumulative frequency $F_i \\ge \\frac{n}{2}$.",
-          "**Grouped Mode**: $M_o = l_{mo} + c\\left(\\frac{f_{mo} - f_{mo-1}}{2f_{mo} - f_{mo-1} - f_{mo+1}}\\right)$, where the modal class has the highest frequency $f_{mo}$."
+          "**Grouped Mode**: $M_o = l_{mo} + c\\left(\\frac{f_{mo} - f_{mo-1}}{2f_{mo} - f_{mo-1} - f_{mo+1}}\\right)$, where the modal class has the highest frequency $f_{mo}$.",
+          "**Ogive Linear Interpolation Formula**: $\\frac{P_2 - P_1}{T_2 - T_1} = \\frac{P - P_1}{T_g - T_1}$ (used to interpolate percentiles, quartiles, or cumulative counts between class boundaries $T_1$ and $T_2$)."
         ],
         "comparisonTable": {
           "headers": [
@@ -396,15 +396,15 @@ window.STTN122_CHAPTERS = [
   {
     "chapter": 6,
     "title": "Simple Regression & Correlation Analysis",
-    "subtitle": "Scatter Plots, Pearson's r, Spearman's Rank r_s, Least-Squares Line & R²",
+    "subtitle": "Scatter Plots, Pearson's r, Least-Squares Line, R² & Multiple Regression R_a²",
     "weightBadge": "Major Exam Topic • Chapter 6",
     "svgVisual": "regression-scatter",
-    "overview": "Regression and correlation analyse bivariate paired data $(x_i, y_i)$ where $X$ is the **independent (explanatory/predictor)** variable and $Y$ is the **dependent (response)** variable. **Correlation ($r$ or $r_s$)** measures the strength and direction of association, whereas **Simple Linear Regression ($\\hat{y} = b_0 + b_1 x$)** models the mathematical functional relationship for prediction.",
+    "overview": "Regression and correlation analyse bivariate paired data $(x_i, y_i)$ where $X$ is the **independent (explanatory/predictor)** variable and $Y$ is the **dependent (response)** variable, as well as multiple linear regression $y = \\beta_0 + \\beta_1 x_1 + \\dots + \\beta_k x_k + \\varepsilon$. **Correlation ($r$)** measures linear association, whereas **Regression ($\\hat{y} = a + bx$)** models the functional relationship for prediction.",
     "learningObjectives": [
       "Compute the corrected sums of squares $S_{xx}, S_{yy}$ and cross-product $S_{xy}$ from raw data or summary totals.",
-      "Estimate the Least-Squares Regression Line $\\hat{y} = b_0 + b_1 x$ (where $b_1 = S_{xy}/S_{xx}$ and $b_0 = \\bar{y} - b_1\\bar{x}$) and interpret the slope $b_1$ and intercept $b_0$.",
-      "Calculate Pearson's correlation coefficient $r$, the Coefficient of Determination $R^2 = r^2$, and test $H_0: \\rho = 0$ using $t = r\\sqrt{\\frac{n-2}{1-r^2}}$ with $\\nu = n - 2$.",
-      "Compute Spearman's rank correlation coefficient $r_s = 1 - \\frac{6\\sum d_i^2}{n(n^2-1)}$ and linearize exponential/power/hyperbolic curves."
+      "Estimate the Least-Squares Regression Line $\\hat{y} = a + bx$ (where $b = S_{xy}/S_{xx}$ and $a = \\bar{y} - b\\bar{x}$) and interpret the slope $b$ and intercept $a$.",
+      "Calculate Pearson's correlation coefficient $r$ and the Coefficient of Determination $R^2 = r^2$, and distinguish interpolation from extrapolation.",
+      "Interpret Multiple Regression computer output, compute Adjusted $R_a^2 = 1 - \\frac{n-1}{n-k-1}(1 - R^2)$, and interpret partial slope coefficients (holding other predictors constant)."
     ],
     "sections": [
       {
@@ -419,12 +419,12 @@ window.STTN122_CHAPTERS = [
       },
       {
         "id": "ch6-sec2",
-        "title": "6.2 Pearson's $r$, Coefficient of Determination $R^2$, and Spearman's $r_s$",
-        "content": "Pearson's product-moment correlation coefficient $r = \\frac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}}$ is dimensionless and satisfies $-1 \\le r \\le +1$. Squaring $r$ gives the **Coefficient of Determination**: $$R^2 = r^2 = \\frac{SSR}{SST} = 1 - \\frac{SSE}{SST}$$ which gives the proportion of total variation in $Y$ explained by the linear regression on $X$.",
+        "title": "6.2 Pearson's $r$, Coefficient of Determination $R^2$ & Multiple Regression $R_a^2$",
+        "content": "Pearson's product-moment correlation coefficient $r = \\frac{s_{xy}}{s_x s_y}$ satisfies $-1 \\le r \\le +1$. Squaring $r$ gives the **Coefficient of Determination** $R^2 = r^2$, the proportion of variation in $Y$ explained by the model. For multiple regression with $n$ observations and $k$ predictors, the **Adjusted Coefficient of Determination** penalizes extra predictors: $$R_a^2 = 1 - \\frac{n - 1}{n - k - 1}(1 - R^2)$$",
         "keyPoints": [
-          "Algebraic identity linking $r$ and $b_1$: $b_1 = r\\frac{s_y}{s_x}$, so $r$ and $b_1$ **always share the same algebraic sign**.",
-          "To test $H_0: \\rho = 0$, compute $t = r\\sqrt{\\frac{n-2}{1-r^2}}$ and compare against $t_{\\alpha, n-2}$ (one-tailed) or $t_{\\alpha/2, n-2}$ (two-tailed).",
-          "For ranked or ordinal data, use Spearman's rank correlation $r_s = 1 - \\frac{6\\sum d_i^2}{n(n^2-1)}$ where $d_i = \\text{Rank}(x_i) - \\text{Rank}(y_i)$."
+          "Algebraic identity linking $r$ and $b$: $b = r\\frac{s_y}{s_x}$, so $r$ and $b$ **always share the same algebraic sign**.",
+          "Multiple regression partial slope $b_j$: the average change in $Y$ per $1$-unit increase in $X_j$, **provided all other predictors remain constant**.",
+          "In multiple regression variable-contribution tables, $R^2_i$ gives the $R^2$ of the reduced model when predictor $X_i$ is removed, and $R^2 - R^2_i$ measures $X_i$'s unique contribution."
         ]
       }
     ],
@@ -458,15 +458,15 @@ window.STTN122_CHAPTERS = [
   {
     "chapter": 7,
     "title": "Time-Series Analysis",
-    "subtitle": "Trend, Seasonal, Cyclical & Irregular Components, Moving Averages & Seasonal Indices",
+    "subtitle": "Trend, Seasonal, Cyclical & Irregular Components, Moving Averages & Zero-Sum Trend",
     "weightBadge": "Major Exam Topic • Chapter 7",
     "svgVisual": "timeseries-decomposition",
-    "overview": "A **time series** $Y_1, Y_2, \\dots, Y_n$ is a sequence of observations recorded at regular chronological intervals (monthly, quarterly, annually). Classical time-series decomposition isolates four components: **Secular Trend ($T_t$)**, **Seasonal Variation ($S_t$)**, **Cyclical Fluctuation ($C_t$)**, and **Irregular/Random Shock ($I_t$)**.",
+    "overview": "A **time series** $Y_1, Y_2, \\dots, Y_n$ is a sequence of observations recorded at regular chronological intervals (monthly, quarterly, annually). Classical time-series analysis examines four movement components—**Long-Term Trend ($L$ or $T$)**, **Seasonal Variation ($S$)**, **Cyclical Fluctuation ($C$)**, and **Irregular Shock ($I$)**—and estimates trends via **Moving Averages** and the **Zero-Sum Least-Squares Trend Line**.",
     "learningObjectives": [
-      "Define and distinguish the four time-series components ($T_t, S_t, C_t, I_t$) and compare the Multiplicative ($Y_t = T_t \\times S_t \\times C_t \\times I_t$) and Additive ($Y_t = T_t + S_t + C_t + I_t$) models.",
-      "Estimate linear trend lines $\\hat{T}_t = b_0 + b_1 t$ using Least Squares (both sequential $t = 1, 2, \\dots, n$ and zero-sum coded $t$).",
-      "Compute odd-period and centered even-period Moving Averages ($CMA_t$) and extract normalized Ratio-to-Moving-Average Seasonal Indices ($SI_j$).",
-      "Deseasonalize observed series ($Y_t^{\\text{deseas}} = \\frac{Y_t}{SI_t}\\times 100$) and compute seasonally adjusted forecasts ($\\hat{Y}_t = \\hat{T}_t \\times \\frac{SI_t}{100}$)."
+      "Define and distinguish the four time-series movement components ($L/T, S, C, I$).",
+      "Compute odd-period ($3$-year, $5$-year) Moving Averages to smooth short-term fluctuations.",
+      "Apply zero-sum time coding ($\\sum x_i = 0$) with a chosen origin year to fit $\\hat{y} = a + bx$ using $a = \\bar{y}$ and $b = \\frac{\\sum xy}{\\sum x^2}$.",
+      "Forecast future time-series values by substituting the coded future period $x$ into $\\hat{y} = a + bx$."
     ],
     "sections": [
       {
@@ -506,66 +506,61 @@ window.STTN122_CHAPTERS = [
       },
       {
         "id": "ch7-sec2",
-        "title": "7.2 Centered Moving Averages, Seasonal Indices & Forecasting",
-        "content": "For quarterly data ($k = 4$), a simple 4-quarter moving average falls halfway between quarters (e.g., at $t = 2.5$ and $t = 3.5$). Taking a 2-period average of two adjacent 4-quarter moving averages produces the **Centered Moving Average ($CMA_t$)** at $t = 3$, which represents the combined $T_t \\times C_t$ baseline.",
+        "title": "7.2 Moving Averages & Zero-Sum Coded Least-Squares Trend",
+        "content": "A **$k$-year moving average** replaces each middle period's value with the arithmetic mean of $k$ consecutive observations (e.g., $3$-year MA at $t$ averages $Y_{t-1}, Y_t, Y_{t+1}$, losing $(k-1)/2$ observations at each end). For the **zero-sum least-squares trend line** $\\hat{y} = a + bx$, shifting the origin so $\\sum x = 0$ simplifies the normal equations to: $$a = \\bar{y} = \\frac{\\sum y}{n}, \\qquad b = \\frac{\\sum xy}{\\sum x^2}$$",
         "keyPoints": [
-          "**Ratio-to-Moving-Average**: $R_t = \\frac{Y_t}{CMA_t}\\times 100$ isolates $S_t \\times I_t$.",
-          "**Normalization**: Average $R_t$ within each quarter $j = 1, 2, 3, 4$ and scale so that $\\sum_{j=1}^4 SI_j = 400$ (average $= 100$).",
-          "**Deseasonalizing (Deflating)**: $Y_t^{\\text{deseas}} = \\frac{Y_t}{SI_t}\\times 100$.",
-          "**Forecasting**: $\\hat{Y}_t = \\hat{T}_t \\times \\frac{SI_t}{100}$."
+          "**Odd number of years ($n$ odd)**: Set $x = 0$ at the middle year ($\\dots, -2, -1, 0, 1, 2, \\dots$).",
+          "**Even number of years ($n$ even)**: Use symmetric odd integers ($\\dots, -3, -1, +1, +3, \\dots$) centred between the two middle years.",
+          "**Forecasting**: Always compute $x_{\\text{future}}$ relative to the exact year of origin used to fit $a$ and $b$."
         ]
       }
     ],
     "workedArchetypes": [
       {
-        "title": "Archetype 7.1: Normalizing Seasonal Indices, Deseasonalizing & Forecasting",
-        "problem": "A quarterly retail series has unadjusted average seasonal ratios of $\\overline{R}_1 = 88.0,\\; \\overline{R}_2 = 96.0,\\; \\overline{R}_3 = 104.0,$ and $\\overline{R}_4 = 120.0$. (a) Compute the normalized Seasonal Indices $SI_1 \\dots SI_4$. (b) If the linear trend equation is $\\hat{T}_t = 250 + 10t$ and Quarter 4 of Year 5 corresponds to $t = 20$, forecast the actual seasonal sales $\\hat{Y}_{20}$.",
+        "title": "Archetype 7.1: 3-Year Moving Average & Zero-Sum Coded Trend Forecast",
+        "problem": "Annual sales (in R thousands) from 2018 to 2022 are $1200, 1350, 1500, 1600, 1750$. (a) Compute the 3-year moving average for 2020. (b) Fit the zero-sum trend line with 2020 as origin and forecast 2025.",
         "steps": [
-          "Sum the unadjusted quarterly averages: $\\sum_{j=1}^4 \\overline{R}_j = 88.0 + 96.0 + 104.0 + 120.0 = 408.0$.",
-          "Multiply each by the adjustment factor $\\frac{400}{408.0} = 0.98039$: $SI_1 = 86.27,\\; SI_2 = 94.12,\\; SI_3 = 101.96,\\; SI_4 = 117.65$ (Sum $= 400.00$).",
-          "Compute the baseline trend for $t = 20$: $\\hat{T}_{20} = 250 + 10(20) = 450.0$.",
-          "Apply the Quarter 4 seasonal index ($SI_4 = 117.65$): $$\\hat{Y}_{20} = \\hat{T}_{20} \\times \\frac{SI_4}{100} = 450.0 \\times 1.1765 = 529.41$$"
+          "(a) 3-year MA for 2020 averages 2019, 2020, and 2021: $$\\text{MA}_{2020} = \\frac{1350 + 1500 + 1600}{3} = 1483.33$$",
+          "(b) With origin $2020$, $x = [-2, -1, 0, 1, 2]$ so $\\sum x = 0$ and $\\sum x^2 = 10$.",
+          "Compute $a = \\frac{7400}{5} = 1480$ and $b = \\frac{-2(1200) - 1(1350) + 0 + 1(1600) + 2(1750)}{10} = \\frac{1350}{10} = 135$.",
+          "For 2025, $x = 2025 - 2020 = 5$: $\\hat{y}_{2025} = 1480 + 135(5) = 2155$."
         ],
-        "takeaway": "To **deseasonalize** an observed $Y_t$, divide by $(SI_t / 100)$; to **forecast** a seasonal $\\hat{Y}_t$ from trend $\\hat{T}_t$, multiply by $(SI_t / 100)$!"
+        "takeaway": "Moving averages lose observations at both ends of the series; zero-sum coding makes $\\sum x = 0$ so $b = \\sum xy / \\sum x^2$."
       }
     ],
     "examTraps": [
       {
-        "trap": "Multiplying Instead of Dividing When Deseasonalizing Observed Data",
-        "fix": "Deseasonalizing removes the seasonal factor from $Y_t = T_t \\times S_t$, so you MUST **divide**: $Y_t^{\\text{deseas}} = \\frac{Y_t}{SI_t}\\times 100$."
+        "trap": "Using $x = 2025$ Instead of Coded $x = 2025 - \\text{Origin}$ in Forecasts",
+        "fix": "When the trend line is fitted with zero-sum coding (e.g. origin $= 2020$), you MUST substitute $x = \\text{target year} - \\text{origin} = 5$, not the raw calendar year."
       },
       {
-        "trap": "Forgetting to Center an Even-Period Moving Average ($k = 4$ or $k = 12$)",
-        "fix": "A 4-quarter moving average sits at $t = 2.5, 3.5, \\dots$; you must average two consecutive 4-quarter MAs to align with $t = 3, 4, \\dots$."
-      },
-      {
-        "trap": "Off-by-One Time Index $t$ When Forecasting Future Quarters",
-        "fix": "Always check the starting time code ($t = 1$ or $t = 0$) in Quarter 1 of Year 1 before plugging $t$ into $\\hat{T}_t = b_0 + b_1 t$."
+        "trap": "Confusing Cyclical Movement ($C$) with Irregular Variation ($I$)",
+        "fix": "Natural disasters (floods, droughts) and human shocks (strikes, wars) cause **irregular variation ($I$)**; multi-year business expansions/contractions around the trend are **cyclical ($C$)**."
       }
     ]
   },
   {
     "chapter": 8,
     "title": "Probability & Probability Distributions",
-    "subtitle": "Counting Rules, Conditional Probability, Bayes' Theorem, Binomial, Normal, CLT, t, χ² & F",
+    "subtitle": "Probability Rules, Continuous PDFs, Normal Distribution, CLT & Student's t",
     "weightBadge": "Highest Exam Weight • Chapter 8",
     "svgVisual": "normal-clt",
-    "overview": "Probability theory provides the mathematical foundation for statistical inference. Starting from set rules, conditional probability, and Bayes' Theorem, Chapter 8 develops discrete random variables (**Binomial $B(n,p)$**), continuous **Normal distributions $N(\\mu, \\sigma^2)$**, the **Central Limit Theorem** for $\\bar{X}$, and the exact sampling distributions ($Z, t_{n-1}, \\chi^2_{n-1}, F_{\\nu_1, \\nu_2}$).",
+    "overview": "Probability theory provides the mathematical foundation for statistical inference. Chapter 8 covers classical probability rules, **continuous random variables** (PDF $f(x)$ vs. probabilities as areas, and reading relative frequency histograms), the **Normal distribution $N(\\mu, \\sigma^2)$**, the **Central Limit Theorem** for $\\bar{X}$, and **Student's $t$** sampling distribution.",
     "learningObjectives": [
-      "Apply counting rules ($n!, {}^nP_r, \\binom{n}{r}$), the Addition Rule $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$, Conditional Probability $P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}$, and Bayes' Theorem.",
+      "Apply sample spaces, the Addition Rule $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$, and Conditional Probability $P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}$.",
       "Test for mutual exclusivity ($P(A \\cap B) = 0$) vs. statistical independence ($P(A \\cap B) = P(A)P(B)$).",
-      "Calculate mean $\\mu = E(X)$ and variance $\\sigma^2 = \\text{Var}(X)$ for discrete distributions and compute Binomial probabilities $P(X=x) = \\binom{n}{x}p^x(1-p)^{n-x}$.",
-      "Standardize normal variables ($Z = \\frac{X-\\mu}{\\sigma}$) and sample means ($Z = \\frac{\\bar{X}-\\mu}{\\sigma/\\sqrt{n}}$ via the Central Limit Theorem), and look up critical values in $Z, t, \\chi^2,$ and $F$ tables."
+      "Distinguish PDF values $f(x)$ from interval probabilities $P(a \\le X \\le b) = P(a < X < b)$ for continuous random variables (where $P(X = x) = 0$), and read probabilities from relative frequency histograms.",
+      "Standardize normal variables ($Z = \\frac{X-\\mu}{\\sigma}$) and sample means ($Z = \\frac{\\bar{X}-\\mu}{\\sigma/\\sqrt{n}}$ via the Central Limit Theorem), including inverse normal quantiles."
     ],
     "sections": [
       {
         "id": "ch8-sec1",
-        "title": "8.1 Probability Rules, Independence & Bayes' Theorem",
+        "title": "8.1 Probability Rules, Independence & Continuous Random Variables",
         "content": "For any events $A$ and $B$ in sample space $S$, $0 \\le P(A) \\le 1$, $P(S) = 1$, and $P(\\bar{A}) = 1 - P(A)$. The general addition and multiplication rules govern unions and intersections:",
         "keyPoints": [
           "**Addition Rule**: $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$.",
           "**Conditional Probability**: $P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}$ for $P(B) > 0$.",
-          "**Bayes' Theorem**: Given prior probabilities $P(B_j)$ and conditional likelihoods $P(A \\mid B_j)$, the posterior probability is $P(B_r \\mid A) = \\frac{P(B_r)P(A \\mid B_r)}{\\sum_{j=1}^k P(B_j)P(A \\mid B_j)}$."
+          "**Continuous Random Variable $X$**: $P(X = x) = 0$ for any exact point $x$, so $P(a \\le X \\le b) = P(a < X < b)$. Note $f(x)$ is a *density* height, NOT a probability ($P(a \\le X \\le b) \\neq f(b) - f(a)$)."
         ],
         "comparisonTable": {
           "headers": [
@@ -594,35 +589,16 @@ window.STTN122_CHAPTERS = [
       },
       {
         "id": "ch8-sec2",
-        "title": "8.2 Discrete Random Variables & The Binomial Distribution",
-        "content": "A discrete random variable $X$ with probability mass function $p(x) = P(X=x)$ has expected value $\\mu = E(X) = \\sum x\\,p(x)$ and variance $\\sigma^2 = \\sum (x-\\mu)^2 p(x) = \\sum x^2 p(x) - \\mu^2$. When $X$ counts successes in $n$ independent Bernoulli trials with success probability $p$, $X \\sim B(n, p)$:",
-        "keyPoints": [
-          "**Binomial PMF**: $P(X = x) = \\binom{n}{x} p^x (1-p)^{n-x}$ for $x = 0, 1, \\dots, n$.",
-          "**Binomial Mean & SD**: $\\mu = np$ and $\\sigma = \\sqrt{np(1-p)}$."
-        ]
-      },
-      {
-        "id": "ch8-sec3",
-        "title": "8.3 Normal Distribution, Central Limit Theorem & Sampling Distributions ($t, \\chi^2, F$)",
+        "title": "8.2 Normal Distribution, Central Limit Theorem & Student's $t$",
         "content": "If $X \\sim N(\\mu, \\sigma^2)$, then $Z = \\frac{X - \\mu}{\\sigma} \\sim N(0, 1)$. By the **Central Limit Theorem (CLT)**, for random samples of size $n$ from any population with mean $\\mu$ and variance $\\sigma^2$, the sample mean $\\bar{X}$ is approximately normally distributed with mean $E(\\bar{X}) = \\mu$ and standard error $\\sigma_{\\bar{X}} = \\frac{\\sigma}{\\sqrt{n}}$: $$Z = \\frac{\\bar{X} - \\mu}{\\sigma / \\sqrt{n}} \\sim N(0, 1)$$",
         "keyPoints": [
-          "**Student's $t_{n-1}$**: Replacing unknown $\\sigma$ with sample $S$ gives $t = \\frac{\\bar{X}-\\mu}{S/\\sqrt{n}} \\sim t_{n-1}$ (symmetric, heavier tails than $Z$).",
-          "**Chi-Square $\\chi^2_{n-1}$**: The scaled sample variance $\\chi^2 = \\frac{(n-1)S^2}{\\sigma^2} \\sim \\chi^2_{n-1}$ (non-negative, right-skewed, mean $= \\nu$, variance $= 2\\nu$).",
-          "**$F$-Distribution $F_{\\nu_1, \\nu_2}$**: Ratio of two independent scaled sample variances (non-negative, right-skewed, indexed by numerator $\\nu_1$ and denominator $\\nu_2$)."
+          "**Individual Normal Observation $X$**: $Z = \\frac{X - \\mu}{\\sigma} \\sim N(0, 1)$.",
+          "**Sample Mean $\\bar{X}$ (CLT)**: $Z = \\frac{\\bar{X} - \\mu}{\\sigma / \\sqrt{n}} \\sim N(0, 1)$ with standard error $\\sigma_{\\bar{X}} = \\frac{\\sigma}{\\sqrt{n}}$.",
+          "**Student's $t_{n-1}$**: Replacing unknown $\\sigma$ with sample $S$ gives $t = \\frac{\\bar{X}-\\mu}{S/\\sqrt{n}} \\sim t_{n-1}$ (symmetric, heavier tails than $Z$)."
         ]
       }
     ],
     "workedArchetypes": [
-      {
-        "title": "Archetype 8.1: Bayes' Theorem Diagnostic Audit",
-        "problem": "A factory has two machines: Machine $B_1$ produces $60\\%$ of items with a $3\\%$ defective rate, and Machine $B_2$ produces $40\\%$ of items with a $5\\%$ defective rate. If a randomly selected item is found to be defective ($D$), what is the probability it was produced by Machine $B_2$?",
-        "steps": [
-          "State prior probabilities and conditional likelihoods: $P(B_1) = 0.60, P(D \\mid B_1) = 0.03$, and $P(B_2) = 0.40, P(D \\mid B_2) = 0.05$.",
-          "Apply the Law of Total Probability to find $P(D)$: $$P(D) = (0.60)(0.03) + (0.40)(0.05) = 0.018 + 0.020 = 0.038$$",
-          "Apply Bayes' Theorem for $P(B_2 \\mid D)$: $$P(B_2 \\mid D) = \\frac{P(B_2)P(D \\mid B_2)}{P(D)} = \\frac{0.020}{0.038} = 0.5263$$"
-        ],
-        "takeaway": "Always compute the joint branch products $P(B_j)P(D \\mid B_j)$ first—their sum is $P(D)$!"
-      },
       {
         "title": "Archetype 8.2: Individual Observation $X$ vs. Sample Mean $\\bar{X}$ (CLT)",
         "problem": "Monthly water consumption is normally distributed with $\\mu = 30\\text{ kL}$ and $\\sigma = 6\\text{ kL}$. Find (a) $P(X > 33)$ for a single household, and (b) $P(\\bar{X} > 33)$ for a random sample of $n = 16$ households.",
@@ -745,15 +721,15 @@ window.STTN122_CHAPTERS = [
   {
     "chapter": 10,
     "title": "Hypothesis Testing — One Population",
-    "subtitle": "Null & Alternative Hypotheses, Type I & II Errors, One-Sample z, t, Proportion & χ² Tests",
+    "subtitle": "Null & Alternative Hypotheses, Type I & II Errors, One-Sample z & t Tests",
     "weightBadge": "Highest Exam Weight • Chapter 10",
     "svgVisual": "one-sample-z-t",
     "overview": "A ** statistical hypothesis test** evaluates a claim about a population parameter by weighing sample evidence against a baseline **Null Hypothesis ($H_0$)** in favour of a research **Alternative Hypothesis ($H_1$)**. Decisions are made at significance level $\\alpha$ using either the **Critical Value (Rejection Region)** method or the **$p$-value** method.",
     "learningObjectives": [
-      "Formulate $H_0$ (always containing $=, \\le,$ or $\\ge$) and $H_1$ ($\\neq$ two-tailed, $>$ right-tailed, or $<$ left-tailed).",
+      "Formulate $H_0$ (always containing $=, \\le,$ or $\\ge$) and $H_a$ ($\\neq$ two-tailed, $>$ right-tailed, or $<$ left-tailed).",
       "Define Type I error ($\\alpha = P(\\text{Reject } H_0 \\mid H_0 \\text{ true})$), Type II error ($\\beta = P(\\text{Fail to reject } H_0 \\mid H_0 \\text{ false})$), and Statistical Power ($1 - \\beta$).",
-      "Conduct one-sample $z$-tests ($\\sigma$ known) and $t$-tests ($\\sigma$ unknown, $\\nu = n - 1$) for a population mean $\\mu$.",
-      "Conduct one-sample $z$-tests for a population proportion $\\pi$ and $\\chi^2$-tests for a population variance $\\sigma^2$."
+      "Conduct one-sample $z$-tests ($\\sigma$ known or large $n$) and $t$-tests ($\\sigma$ unknown, $\\nu = n - 1$) for a population mean $\\mu$.",
+      "Conduct one-sample $z$-tests for a population proportion $\\pi$ using $z = \\frac{\\hat{p} - \\pi_0}{\\sqrt{\\pi_0(1-\\pi_0)/n}}$."
     ],
     "sections": [
       {
@@ -788,13 +764,12 @@ window.STTN122_CHAPTERS = [
       },
       {
         "id": "ch10-sec2",
-        "title": "10.2 One-Sample Test Statistics for $\\mu$, $\\pi$, and $\\sigma^2$",
+        "title": "10.2 One-Sample Test Statistics for $\\mu$ and $\\pi$",
         "content": "Every one-sample test statistic measures how many standard errors the sample point estimate lies away from the hypothesized parameter under $H_0$:",
         "keyPoints": [
-          "**Mean $\\mu$ ($\\sigma$ Known)**: $z = \\frac{\\bar{x} - \\mu_0}{\\sigma / \\sqrt{n}} \\sim N(0,1)$.",
-          "**Mean $\\mu$ ($\\sigma$ Unknown)**: $t = \\frac{\\bar{x} - \\mu_0}{s / \\sqrt{n}} \\sim t_{n-1}$.",
-          "**Proportion $\\pi$**: $z = \\frac{\\hat{p} - \\pi_0}{\\sqrt{\\pi_0(1 - \\pi_0)/n}} \\sim N(0,1)$.",
-          "**Variance $\\sigma^2$**: $\\chi^2 = \\frac{(n-1)s^2}{\\sigma_0^2} \\sim \\chi^2_{n-1}$."
+          "**Mean $\\mu$ ($\\sigma$ Known / Large Sample)**: $Z = \\frac{\\bar{X} - \\mu_0}{\\sigma / \\sqrt{n}} \\sim N(0,1)$ (or $S/\\sqrt{n}$ when $n$ is large).",
+          "**Mean $\\mu$ ($\\sigma$ Unknown)**: $T = \\frac{\\bar{X} - \\mu_0}{S / \\sqrt{n}} \\sim t_{n-1}$.",
+          "**Proportion $\\pi$**: $Z = \\frac{\\hat{P} - \\pi_0}{\\sqrt{\\pi_0(1 - \\pi_0)/n}} \\sim N(0,1)$."
         ]
       }
     ],
@@ -825,15 +800,15 @@ window.STTN122_CHAPTERS = [
   {
     "chapter": 11,
     "title": "Hypothesis Testing — Two Populations",
-    "subtitle": "Independent Means (z, Pooled t, Unequal Variance t), Paired t-Test & Two Proportions",
+    "subtitle": "Independent Means (Large-Sample Z & Pooled t) and Two Population Proportions (Z)",
     "weightBadge": "Highest Exam Weight • Chapter 11",
     "svgVisual": "two-sample-comparison",
-    "overview": "Chapter 11 extends hypothesis testing and confidence intervals to compare **two populations**: the difference between two means ($\\mu_1 - \\mu_2$), the mean of paired differences ($\\mu_d$), the difference between two proportions ($\\pi_1 - \\pi_2$), and the ratio of two variances ($\\sigma_1^2 / \\sigma_2^2$). Selecting the right formula depends on whether the samples are **independent** or **paired (dependent)**, and whether population variances are known or assumed equal.",
+    "overview": "Chapter 11 extends hypothesis testing to compare **two independent populations**: the difference between two means ($\\mu_1 - \\mu_2$) using either large-sample $Z$ or the pooled-variance $t$-test ($\\nu = n_1 + n_2 - 2$), and the difference between two proportions ($\\pi_1 - \\pi_2$) using the pooled proportion $\\hat{P} = \\frac{X_1 + X_2}{n_1 + n_2}$.",
     "learningObjectives": [
-      "Distinguish between two independent samples and paired/matched dependent samples.",
-      "Compute the pooled sample variance $s_p^2 = \\frac{(n_1-1)s_1^2 + (n_2-1)s_2^2}{n_1+n_2-2}$ and conduct the pooled $t$-test ($\\nu = n_1 + n_2 - 2$) when $\\sigma_1^2 = \\sigma_2^2$ is unknown.",
-      "Conduct the Paired Samples $t$-test ($t = \\frac{\\bar{d} - \\mu_{d0}}{s_d/\\sqrt{n}}$ with $\\nu = n - 1$) on matched differences $d_i = x_{1i} - x_{2i}$.",
-      "Conduct the two-proportion $z$-test using the pooled proportion $\\hat{p}_c = \\frac{x_1+x_2}{n_1+n_2}$ and the $F$-test for equality of two variances ($F = s_1^2 / s_2^2$)."
+      "Formulate two-sample null and alternative hypotheses for $\\mu_1 - \\mu_2$ and $\\pi_1 - \\pi_2$.",
+      "Conduct large-sample $Z$-tests for two independent means ($Z = \\frac{\\bar{X}_1 - \\bar{X}_2}{\\sqrt{S_1^2/n_1 + S_2^2/n_2}}$), including back-solving for an unknown sample size $n_1$ or $n_2$.",
+      "Compute the pooled sample standard deviation $S_p = \\sqrt{\\frac{(n_1-1)S_1^2 + (n_2-1)S_2^2}{n_1+n_2-2}}$ and conduct the pooled $t$-test ($\\nu = n_1 + n_2 - 2$).",
+      "Conduct the two-proportion $Z$-test using the pooled proportion $\\hat{P} = \\frac{X_1+X_2}{n_1+n_2}$."
     ],
     "sections": [
       {
@@ -841,18 +816,17 @@ window.STTN122_CHAPTERS = [
         "title": "11.1 Comparing Two Independent Population Means ($\\mu_1 - \\mu_2$)",
         "content": "When two random samples of sizes $n_1$ and $n_2$ are drawn **independently** from two populations, choose between three cases based on the population variances $\\sigma_1^2, \\sigma_2^2$:",
         "keyPoints": [
-          "**Case 1 ($\\sigma_1^2, \\sigma_2^2$ Known)**: Use $z = \\frac{(\\bar{x}_1 - \\bar{x}_2) - (\\mu_1 - \\mu_2)_0}{\\sqrt{\\frac{\\sigma_1^2}{n_1} + \\frac{\\sigma_2^2}{n_2}}} \\sim N(0,1)$.",
-          "**Case 2 ($\\sigma_1^2 = \\sigma_2^2$ Unknown but Assumed Equal)**: Pool the sample variances into $s_p^2 = \\frac{(n_1-1)s_1^2 + (n_2-1)s_2^2}{n_1+n_2-2}$ and use $t = \\frac{(\\bar{x}_1 - \\bar{x}_2) - (\\mu_1 - \\mu_2)_0}{\\sqrt{s_p^2\\left(\\frac{1}{n_1} + \\frac{1}{n_2}\\right)}} \\sim t_{n_1+n_2-2}$.",
-          "**Case 3 ($\\sigma_1^2 \\neq \\sigma_2^2$ Unknown and Unequal)**: Do not pool; use $t = \\frac{(\\bar{x}_1 - \\bar{x}_2) - (\\mu_1 - \\mu_2)_0}{\\sqrt{\\frac{s_1^2}{n_1} + \\frac{s_2^2}{n_2}}}$ with Welch-Satterthwaite degrees of freedom."
+          "**Large-Sample Two-Mean $Z$-Test**: $Z = \\frac{\\bar{X}_1 - \\bar{X}_2}{\\sqrt{(S_1^2/n_1) + (S_2^2/n_2)}} \\sim N(0,1)$.",
+          "**Pooled-Variance $t$-Test ($\\sigma_1^2 = \\sigma_2^2$ Unknown, Assumed Equal)**: Compute $S_p = \\sqrt{\\frac{(n_1-1)S_1^2 + (n_2-1)S_2^2}{n_1+n_2-2}}$ and $T = \\frac{\\bar{X}_1 - \\bar{X}_2}{S_p\\sqrt{\\frac{1}{n_1} + \\frac{1}{n_2}}} \\sim t_{n_1+n_2-2}$."
         ]
       },
       {
         "id": "ch11-sec2",
-        "title": "11.2 Paired Samples $t$-Test ($\\mu_d$) & Two Population Proportions ($\\pi_1 - \\pi_2$)",
-        "content": "When observations occur in natural pairs $(x_{1i}, x_{2i})$ (such as Before vs. After measurements on the same $n$ patients), reduce the two-sample problem to a **one-sample $t$-test on the differences $d_i = x_{1i} - x_{2i}$** with $\\nu = n - 1$ degrees of freedom.",
+        "title": "11.2 Two Population Proportions ($\\pi_1 - \\pi_2$)",
+        "content": "To test $H_0: \\pi_1 = \\pi_2$ between two independent populations, pool the total successes across both samples to estimate the common null proportion $\\hat{P} = \\frac{X_1 + X_2}{n_1 + n_2}$.",
         "keyPoints": [
-          "**Paired $t$-Statistic**: $t = \\frac{\\bar{d} - \\mu_{d0}}{s_d / \\sqrt{n}} \\sim t_{n-1}$.",
-          "**Two Proportions $z$-Statistic ($H_0: \\pi_1 = \\pi_2$)**: Pool the counts into $\\hat{p}_c = \\frac{x_1 + x_2}{n_1 + n_2}$ and compute $z = \\frac{\\hat{p}_1 - \\hat{p}_2}{\\sqrt{\\hat{p}_c(1-\\hat{p}_c)\\left(\\frac{1}{n_1} + \\frac{1}{n_2}\\right)}}$."
+          "**Pooled Proportion**: $\\hat{P} = \\frac{X_1 + X_2}{n_1 + n_2}$.",
+          "**Two Proportions $Z$-Statistic**: $Z = \\frac{\\hat{P}_1 - \\hat{P}_2}{\\sqrt{\\hat{P}(1-\\hat{P})\\left(\\frac{1}{n_1} + \\frac{1}{n_2}\\right)}} \\sim N(0,1)$."
         ]
       }
     ],
@@ -872,106 +846,6 @@ window.STTN122_CHAPTERS = [
       {
         "trap": "Subtracting Variances Inside the Standard Error Square Root ($\\frac{\\sigma_1^2}{n_1} - \\frac{\\sigma_2^2}{n_2}$)",
         "fix": "Because $\\text{Var}(\\bar{X}_1 - \\bar{X}_2) = \\text{Var}(\\bar{X}_1) + \\text{Var}(\\bar{X}_2)$, variances ALWAYS **add** under the square root!"
-      },
-      {
-        "trap": "Using $\\nu = 2n - 2$ Instead of $\\nu = n - 1$ for a Paired $t$-Test",
-        "fix": "In a paired test with $n$ pairs of observations, there are only $n$ differences $d_i$, so $\\nu = n - 1$."
-      }
-    ]
-  },
-  {
-    "chapter": 12,
-    "title": "Practical Considerations Regarding Sample Surveying",
-    "subtitle": "Survey Planning Stages, Data Collection Methods, Questionnaire Design & Sample Size Determination",
-    "weightBadge": "Applied Survey Design • Chapter 12",
-    "svgVisual": "sample-size-curve",
-    "overview": "Executing a real-world statistical survey requires careful planning across all stages: defining objectives, constructing a clean sampling frame, choosing a data collection mode (personal interview, telephone, online/mail, direct observation), designing an unbiased questionnaire tested via a **pilot survey**, and determining the **minimum required sample size ($n$)** to achieve a specified margin of error $E$.",
-    "learningObjectives": [
-      "Outline the chronological stages of planning and executing a sample survey and explain the purpose of a **pilot survey**.",
-      "Compare data collection methods (personal interviews, telephone surveys, mail/online questionnaires, direct observation) on response rate, cost, interviewer bias, and speed.",
-      "Apply principles of sound questionnaire design (avoiding leading, double-barrelled, ambiguous, or sensitive questions).",
-      "Calculate the minimum required sample size $n$ for estimating a population mean $\\mu$ ($n = \\left(\\frac{z_{\\alpha/2}\\sigma}{E}\\right)^2$) and a population proportion $\\pi$ ($n = \\frac{z_{\\alpha/2}^2 p(1-p)}{E^2}$), always rounding **UP** to the next integer."
-    ],
-    "sections": [
-      {
-        "id": "ch12-sec1",
-        "title": "12.1 Sample Size Determination for Mean $\\mu$ and Proportion $\\pi$",
-        "content": "Before collecting data, researchers specify the desired confidence level $1 - \\alpha$ (which fixes $z_{\\alpha/2}$) and the maximum allowable **Margin of Error ($E$)**. Solving the margin-of-error equation for $n$ yields:",
-        "keyPoints": [
-          "**For Population Mean $\\mu$**: $n = \\left(\\frac{z_{\\alpha/2}\\,\\sigma}{E}\\right)^2 = \\frac{z_{\\alpha/2}^2\\,\\sigma^2}{E^2}$.",
-          "**For Population Proportion $\\pi$**: $n = \\frac{z_{\\alpha/2}^2\\,p(1-p)}{E^2}$. If no prior or pilot estimate $p$ is available, substitute $p = 0.50$ (since $p(1-p)$ reaches its maximum value of $0.25$ at $p = 0.50$).",
-          "**Ceiling Rounding Rule**: Always round any fractional $n$ **UP** to the next whole integer (e.g., $n = 384.16 \\implies n = 385$) so the margin of error does not exceed $E$."
-        ],
-        "comparisonTable": {
-          "headers": [
-            "Data Collection Mode",
-            "Response Rate",
-            "Cost per Respondent",
-            "Interviewer Bias Risk",
-            "Speed"
-          ],
-          "rows": [
-            [
-              "Personal (Face-to-Face) Interview",
-              "Highest",
-              "Highest (travel & training)",
-              "High (social desirability)",
-              "Slow"
-            ],
-            [
-              "Telephone Interview",
-              "Moderate",
-              "Moderate / Low",
-              "Moderate",
-              "Fast"
-            ],
-            [
-              "Self-Administered Mail / Online",
-              "Lowest (high non-response)",
-              "Lowest",
-              "None (anonymous)",
-              "Fast (Online) / Slow (Mail)"
-            ],
-            [
-              "Direct Observation / Experiment",
-              "High (no recall error)",
-              "Moderate to High",
-              "Observer bias possible",
-              "Depends on event frequency"
-            ]
-          ]
-        }
-      },
-      {
-        "id": "ch12-sec2",
-        "title": "12.2 Questionnaire Design & Pilot Surveys",
-        "content": "A **pilot survey** is a small-scale dress rehearsal conducted prior to the main fieldwork to test questionnaire wording, estimate response rates, uncover logistical bottlenecks, and obtain preliminary estimates of $\\sigma$ or $p$ for sample size formulas.",
-        "keyPoints": [
-          "**Avoid Double-Barrelled Questions**: Never ask two things in one question (e.g., 'Are our lectures clear and well-paced?').",
-          "**Avoid Leading / Loaded Questions**: Never phrase a question to suggest a 'correct' or socially desirable answer.",
-          "**Mutually Exclusive & Exhaustive Options**: Multiple-choice categories (such as age or income brackets) must neither overlap nor omit possible values."
-        ]
-      }
-    ],
-    "workedArchetypes": [
-      {
-        "title": "Archetype 12.1: Sample Size for Mean μ and Proportion π",
-        "problem": "(a) How large a sample is needed to estimate mean household expenditure $\\mu$ within $E = \\text{R}25$ at $95\\%$ confidence if a pilot study indicates $\\sigma = \\text{R}120$? (b) How large a sample is needed to estimate the proportion of voters supporting a policy within $E = 4\\%$ ($0.04$) at $95\\%$ confidence with no prior estimate of $\\pi$?",
-        "steps": [
-          "(a) For $95\\%$ confidence, $z_{0.025} = 1.96$. Substitute $\\sigma = 120$ and $E = 25$: $$n = \\left(\\frac{1.96 \\times 120}{25}\\right)^2 = (9.408)^2 = 88.51 \\implies \\text{Round UP to } n = 89$$",
-          "(b) With no prior estimate of $\\pi$, use $p = 0.50$ and $E = 0.04$: $$n = \\frac{(1.96)^2 (0.50)(0.50)}{(0.04)^2} = \\frac{3.8416 \\times 0.25}{0.0016} = \\frac{0.9604}{0.0016} = 600.25 \\implies \\text{Round UP to } n = 601$$"
-        ],
-        "takeaway": "To cut the margin of error $E$ in **half** ($E/2$), you must **quadruple** ($4\\times$) the sample size $n$!"
-      }
-    ],
-    "examTraps": [
-      {
-        "trap": "Rounding Sample Size $n$ to the Nearest Integer Instead of Always Rounding UP",
-        "fix": "Even if $n = 600.08$, rounding down to $600$ makes the margin of error slightly larger than $E$. Always round UP to $601$!"
-      },
-      {
-        "trap": "Plugging Percentage $E = 4$ Instead of Decimal $E = 0.04$ into the Proportion Sample Size Formula",
-        "fix": "Since $p(1-p)$ is in decimal form ($0.25$), the margin of error $E$ MUST also be written as a decimal ($0.04$, not $4$)."
       }
     ]
   }

@@ -1,5 +1,3 @@
-// STTN122 Canonical Curriculum Definitions (Chapters 2-12)
-// Based on Elementary Statistical Methods (7th Edition) & NWU STTN122 Course Material
 window.STTN122_DEFINITIONS = [
   {
     "id": "def-ch2-01",
@@ -600,19 +598,6 @@ window.STTN122_DEFINITIONS = [
     ]
   },
   {
-    "id": "def-ch6-06",
-    "chapter": 6,
-    "term": "Spearman's Rank Correlation Coefficient",
-    "symbol": "$r_{s} = 1 - \\frac{6\\sum d_{i}^{2}}{n(n^{2}-1)}$",
-    "category": "Regression & Correlation",
-    "definition": "A non-parametric measure of monotonic association calculated from the differences $d_{i} = R(x_{i}) - R(y_{i})$ between the ranks of $x_{i}$ and $y_{i}$ across $n$ paired observations, with $-1 \\leq r_{s} \\leq 1$.",
-    "distinctionNote": "Use Spearman's $r_{s}$ instead of Pearson's $r$ when data are measured on an ordinal scale (ranks), when extreme outliers distort Pearson's $r$, or when the relationship is monotonic but non-linear.",
-    "relatedTerms": [
-      "Pearson's Product-Moment Correlation Coefficient",
-      "Nominal & Ordinal Measurement Scales"
-    ]
-  },
-  {
     "id": "def-ch6-07",
     "chapter": 6,
     "term": "Method of Least Squares Regression Line",
@@ -775,20 +760,6 @@ window.STTN122_DEFINITIONS = [
     ]
   },
   {
-    "id": "def-ch7-09",
-    "chapter": 7,
-    "term": "Ratio-to-Moving-Average Seasonal Index & Deseasonalizing",
-    "symbol": "$SI_{j}, \\quad Y_{t}^{\\text{deseas}} = \\frac{Y_{t}}{SI_{t}} \\times 100$",
-    "category": "Time-Series Analysis",
-    "definition": "A seasonal index $SI_{j}$ expresses each season $j$ as a percentage of the centered moving average ($\\frac{Y_{t}}{CMA_{t}} \\times 100$), averaged by season and normalized so that $\\sum_{j=1}^{k} SI_{j} = k \\times 100$ (e.g., $400$ for $4$ quarters). Dividing observed data $Y_{t}$ by $\\frac{SI_{t}}{100}$ removes seasonal fluctuations (deseasonalizing).",
-    "distinctionNote": "To forecast with both trend and seasonality under the multiplicative model, first evaluate the linear trend $\\hat{T}_{t} = a + bx_{t}$, then multiply by $\\frac{SI_{t}}{100}$: $\\hat{Y}_{t} = \\hat{T}_{t} \\times \\frac{SI_{t}}{100}$.",
-    "relatedTerms": [
-      "Seasonal Variation",
-      "Moving Average (m-Period & Centered)",
-      "Multiplicative vs. Additive Time-Series Models"
-    ]
-  },
-  {
     "id": "def-ch8-01",
     "chapter": 8,
     "term": "Experiment, Sample Space & Event",
@@ -841,19 +812,6 @@ window.STTN122_DEFINITIONS = [
     ]
   },
   {
-    "id": "def-ch8-05",
-    "chapter": 8,
-    "term": "Theorem of Total Probability & Bayes' Theorem",
-    "symbol": "$P(B_{k} \\mid A) = \\frac{P(B_{k})P(A \\mid B_{k})}{\\sum_{j=1}^{m} P(B_{j})P(A \\mid B_{j})}$",
-    "category": "Probability & Distributions",
-    "definition": "If $B_{1}, B_{2}, \\dots, B_{m}$ form a mutually exclusive and exhaustive partition of $\\Omega$, the Law of Total Probability states $P(A) = \\sum_{j=1}^{m} P(B_{j})P(A \\mid B_{j})$, and Bayes' Theorem updates the prior probability $P(B_{k})$ to the posterior probability $P(B_{k} \\mid A)$ after observing $A$.",
-    "distinctionNote": "In Bayes' Theorem problems (e.g., medical screening or factory defectives), the denominator of Bayes' formula is simply the total probability $P(A)$ across all branches leading to $A$.",
-    "relatedTerms": [
-      "Conditional Probability & Statistical Independence",
-      "Experiment, Sample Space & Event"
-    ]
-  },
-  {
     "id": "def-ch8-06",
     "chapter": 8,
     "term": "Discrete Random Variable, Expected Value & Variance",
@@ -864,19 +822,6 @@ window.STTN122_DEFINITIONS = [
     "relatedTerms": [
       "Binomial Distribution",
       "Continuous Random Variable & Probability Density Function"
-    ]
-  },
-  {
-    "id": "def-ch8-07",
-    "chapter": 8,
-    "term": "Binomial, Hypergeometric & Poisson Distributions",
-    "symbol": "$P(X=x) = \\binom{n}{x}p^{x}(1-p)^{n-x}$",
-    "category": "Probability & Distributions",
-    "definition": "Three core discrete distributions: (1) Binomial $B(n, p)$ counts successes in $n$ independent Bernoulli trials with constant success probability $p$ ($\\mu = np, \\sigma^{2} = np(1-p)$); (2) Hypergeometric samples $n$ items WITHOUT replacement from $N$ items containing $K$ successes; (3) Poisson($\\lambda$) counts rare events in a fixed interval ($P(X=x) = \\frac{e^{-\\lambda}\\lambda^{x}}{x!}, \\mu = \\sigma^{2} = \\lambda$).",
-    "distinctionNote": "Use Binomial when sampling WITH replacement (or from an infinite population), and Hypergeometric when sampling WITHOUT replacement from a small finite population $N$.",
-    "relatedTerms": [
-      "Discrete Random Variable, Expected Value & Variance",
-      "Permutations & Combinations"
     ]
   },
   {
@@ -921,14 +866,15 @@ window.STTN122_DEFINITIONS = [
   {
     "id": "def-ch8-11",
     "chapter": 8,
-    "term": "Chi-Square, Student's t, and F Distributions",
-    "symbol": "$\\chi^{2}_{\\nu}, \\quad t_{\\nu}, \\quad F(\\nu_{1}, \\nu_{2})$",
+    "term": "Student's t Sampling Distribution",
+    "symbol": "$t_{\\nu}$",
     "category": "Probability & Distributions",
-    "definition": "Three fundamental sampling distributions derived from a normal population: (1) Student's $t_{n-1} = \\frac{\\bar{X}-\\mu}{S/\\sqrt{n}}$ is symmetric and bell-shaped with heavier tails than $Z$; (2) Chi-square $\\chi^{2}_{n-1} = \\frac{(n-1)S^{2}}{\\sigma^{2}}$ is non-negative and positively skewed; (3) $F(\\nu_{1}, \\nu_{2}) = \\frac{S_{1}^{2}/\\sigma_{1}^{2}}{S_{2}^{2}/\\sigma_{2}^{2}}$ is non-negative and positively skewed, indexed by numerator ($\\nu_{1}$) and denominator ($\\nu_{2}$) degrees of freedom.",
-    "distinctionNote": "As degrees of freedom $\\nu = n - 1 \\to \\infty$, the $t_{\\nu}$ distribution converges to the standard normal $Z \\sim N(0, 1)$, which is why NWU exams often use $Z$ when $n \\geq 30$.",
+    "definition": "A symmetric, bell-shaped continuous sampling distribution with heavier tails than $N(0,1)$, arising when the unknown population standard deviation $\\sigma$ is estimated by sample $S$: $t = \\frac{\\bar{X} - \\mu}{S/\\sqrt{n}} \\sim t_{n-1}$.",
+    "distinctionNote": "As degrees of freedom $\\nu = n - 1$ increase, Student's $t$ converges to the Standard Normal $Z$ distribution.",
     "relatedTerms": [
-      "Sampling Distribution & Central Limit Theorem (CLT)",
-      "Confidence Interval for Population Mean (Sigma Unknown)"
+      "Degrees of Freedom",
+      "Standard Normal Distribution",
+      "Pooled t-Test"
     ]
   },
   {
@@ -1033,19 +979,6 @@ window.STTN122_DEFINITIONS = [
     "relatedTerms": [
       "One-Sample z-Test for Population Proportion",
       "Confidence Interval & Confidence Level"
-    ]
-  },
-  {
-    "id": "def-ch9-09",
-    "chapter": 9,
-    "term": "Confidence Interval for Population Variance",
-    "symbol": "$\\left[\\frac{(n-1)s^{2}}{\\chi^{2}_{\\alpha/2, n-1}}, \\; \\frac{(n-1)s^{2}}{\\chi^{2}_{1-\\alpha/2, n-1}}\\right]$",
-    "category": "Estimation & Confidence Intervals",
-    "definition": "A $(1-\\alpha)100\\%$ confidence interval for the population variance $\\sigma^{2}$ of a normal distribution, based on the pivotal quantity $\\chi^{2} = \\frac{(n-1)S^{2}}{\\sigma^{2}} \\sim \\chi^{2}_{n-1}$. Taking square roots of both endpoints gives the confidence interval for $\\sigma$.",
-    "distinctionNote": "Because the $\\chi^{2}_{n-1}$ distribution is skewed and not centered at zero, this confidence interval is NOT symmetric around $s^{2}$, and the larger critical value $\\chi^{2}_{\\alpha/2, n-1}$ goes in the denominator of the LOWER bound!",
-    "relatedTerms": [
-      "Chi-Square, Student's t, and F Distributions",
-      "One-Sample Chi-Square Test for Variance"
     ]
   },
   {
@@ -1155,27 +1088,29 @@ window.STTN122_DEFINITIONS = [
   {
     "id": "def-ch10-09",
     "chapter": 10,
-    "term": "One-Sample z-Test for Population Proportion & Chi-Square Test for Variance",
-    "symbol": "$z = \\frac{\\hat{p} - \\pi_{0}}{\\sqrt{\\pi_{0}(1-\\pi_{0})/n}}, \\quad \\chi^{2} = \\frac{(n-1)s^{2}}{\\sigma_{0}^{2}}$",
+    "term": "One-Sample z-Test for Population Proportion",
+    "symbol": "$z_{\\text{calc}}$",
     "category": "Hypothesis Testing",
-    "definition": "To test $H_{0}: \\pi = \\pi_{0}$, the large-sample $z$-test uses the hypothesized proportion $\\pi_{0}$ in the standard error $\\sqrt{\\frac{\\pi_{0}(1-\\pi_{0})}{n}}$. To test $H_{0}: \\sigma^{2} = \\sigma_{0}^{2}$ in a normal population, the $\\chi^{2}$-test uses $\\chi^{2} = \\frac{(n-1)s^{2}}{\\sigma_{0}^{2}}$ with $\\nu = n - 1$ degrees of freedom.",
-    "distinctionNote": "Notice that the NWU exam formula sheet occasionally prints $s = \\sqrt{\\frac{\\hat{P}(1-\\hat{P})}{n}}$; in exam MCQ calculations (like Dec 2024 Q30), check whether $\\pi_{0}$ or $\\hat{p}$ matches the given test statistic!",
+    "definition": "A large-sample hypothesis test comparing an observed sample proportion $\\hat{P} = X/n$ against a hypothesized population proportion $\\pi_0$: $Z = \\frac{\\hat{P} - \\pi_0}{\\sqrt{\\pi_0(1-\\pi_0)/n}} \\sim N(0,1)$.",
+    "distinctionNote": "Use the null proportion $\\pi_0$ in the standard error denominator for hypothesis tests, whereas confidence intervals use $\\hat{P}$.",
     "relatedTerms": [
-      "Confidence Interval for Population Proportion",
-      "Confidence Interval for Population Variance"
+      "Null Hypothesis",
+      "Sample Proportion",
+      "p-Value"
     ]
   },
   {
     "id": "def-ch11-01",
     "chapter": 11,
-    "term": "Independent vs. Paired (Dependent) Samples",
-    "symbol": "$\\mu_{1} - \\mu_{2} \\text{ vs. } \\mu_{d}$",
+    "term": "Independent Two-Sample Design",
+    "symbol": "$n_1, n_2$",
     "category": "Hypothesis Testing",
-    "definition": "Two samples are independent if the selection of elements in Sample 1 ($n_{1}$) has no relationship with or influence on the selection of elements in Sample 2 ($n_{2}$). Two samples are paired (dependent) if observations occur in natural matched pairs (e.g., 'before and after' measurements on the same $n$ subjects, or twins).",
-    "distinctionNote": "Independent samples can have different sample sizes ($n_{1} \\neq n_{2}$), whereas paired samples MUST have the exact same number of observations ($n_{1} = n_{2} = n$) because we reduce each pair $(x_{1i}, x_{2i})$ to a single difference $d_{i} = x_{1i} - x_{2i}$.",
+    "definition": "A study design in which two samples are drawn separately and independently from two distinct populations (e.g., Assembly Line 1 vs. Assembly Line 2), with no pairing between observations.",
+    "distinctionNote": "Because the two samples are independent, their sampling variances add: $\\text{Var}(\\bar{X}_1 - \\bar{X}_2) = \\frac{\\sigma_1^2}{n_1} + \\frac{\\sigma_2^2}{n_2}$.",
     "relatedTerms": [
-      "Two-Sample z-Test for Independent Means",
-      "Paired Difference t-Test"
+      "Two-Sample Z-Test",
+      "Pooled Sample Variance",
+      "Two-Proportion Z-Test"
     ]
   },
   {
@@ -1218,32 +1153,6 @@ window.STTN122_DEFINITIONS = [
     ]
   },
   {
-    "id": "def-ch11-05",
-    "chapter": 11,
-    "term": "Welch-Satterthwaite Unequal-Variance t-Test",
-    "symbol": "$t = \\frac{(\\bar{x}_{1} - \\bar{x}_{2}) - (\\mu_{1} - \\mu_{2})_{0}}{\\sqrt{\\frac{s_{1}^{2}}{n_{1}} + \\frac{s_{2}^{2}}{n_{2}}}}$",
-    "category": "Hypothesis Testing",
-    "definition": "Case 3 for comparing two independent normal means when $\\sigma_{1}^{2}$ and $\\sigma_{2}^{2}$ are unknown and NOT assumed equal ($\\sigma_{1}^{2} \\neq \\sigma_{2}^{2}$), using separate sample variances without pooling.",
-    "distinctionNote": "Notice that the formula for the Welch $t$-statistic has the exact same numerical form as the NWU large-sample $Z$-statistic $Z = \\frac{\\bar{X}_{1} - \\bar{X}_{2}}{\\sqrt{\\frac{S_{1}^{2}}{n_{1}} + \\frac{S_{2}^{2}}{n_{2}}}}$.",
-    "relatedTerms": [
-      "Two-Sample z-Test for Independent Means",
-      "Pooled-Variance Two-Sample t-Test"
-    ]
-  },
-  {
-    "id": "def-ch11-06",
-    "chapter": 11,
-    "term": "Paired Difference t-Test",
-    "symbol": "$d_{i} = x_{1i} - x_{2i}, \\quad t = \\frac{\\bar{d} - \\mu_{d0}}{s_{d}/\\sqrt{n}}, \\quad \\nu = n - 1$",
-    "category": "Hypothesis Testing",
-    "definition": "A test for the mean difference $\\mu_{d}$ of $n$ matched pairs, reducing the two-sample problem to a one-sample $t$-test on the differences $d_{i} = x_{1i} - x_{2i}$ with sample mean $\\bar{d} = \\frac{1}{n}\\sum d_{i}$, sample standard deviation $s_{d}$, and $\\nu = n - 1$ degrees of freedom.",
-    "distinctionNote": "Degrees of freedom for a paired test with $n$ pairs ($2n$ measurements) is $\\nu = n - 1$, NOT $2n - 2$! Pairing removes subject-to-subject variation, increasing statistical power.",
-    "relatedTerms": [
-      "Independent vs. Paired (Dependent) Samples",
-      "One-Sample z-Test & t-Test for Population Mean"
-    ]
-  },
-  {
     "id": "def-ch11-07",
     "chapter": 11,
     "term": "Pooled Sample Proportion",
@@ -1267,138 +1176,6 @@ window.STTN122_DEFINITIONS = [
     "relatedTerms": [
       "Pooled Sample Proportion",
       "Confidence Interval for Population Proportion"
-    ]
-  },
-  {
-    "id": "def-ch11-09",
-    "chapter": 11,
-    "term": "F-Test for Equality of Two Population Variances",
-    "symbol": "$F = \\frac{s_{1}^{2}}{s_{2}^{2}}, \\quad \\nu_{1} = n_{1} - 1, \\; \\nu_{2} = n_{2} - 1$",
-    "category": "Hypothesis Testing",
-    "definition": "A parametric test for $H_{0}: \\sigma_{1}^{2} = \\sigma_{2}^{2}$ across two independent normal populations using the ratio of sample variances $F = \\frac{s_{1}^{2}}{s_{2}^{2}}$, following an $F(\\nu_{1}, \\nu_{2})$ distribution with numerator degrees of freedom $\\nu_{1} = n_{1} - 1$ and denominator degrees of freedom $\\nu_{2} = n_{2} - 1$.",
-    "distinctionNote": "This $F$-test is used in practice to decide whether to use Case 2 (pooled $t$-test, when $H_{0}: \\sigma_{1}^{2} = \\sigma_{2}^{2}$ is not rejected) or Case 3 (Welch $t$-test, when $H_{0}$ is rejected). By convention, placing the larger sample variance in the numerator ensures $F \\geq 1$ for upper-tail $F$-tables.",
-    "relatedTerms": [
-      "Chi-Square, Student's t, and F Distributions",
-      "Pooled-Variance Two-Sample t-Test"
-    ]
-  },
-  {
-    "id": "def-ch12-01",
-    "chapter": 12,
-    "term": "Stages of a Sample Survey",
-    "symbol": "—",
-    "category": "Sampling & Surveys",
-    "definition": "The systematic lifecycle of planning and executing a survey: (1) Statement of objectives, (2) Defining the target population, (3) Establishing the sampling frame, (4) Selecting the sampling design & sample size, (5) Choosing the data collection method & designing the questionnaire, (6) Conducting a pilot survey & fieldwork, and (7) Data editing, coding, analysis, and reporting.",
-    "distinctionNote": "Skipping early design stages (such as failing to define the target population or omitting a pilot test) introduces severe non-sampling errors that cannot be corrected by statistical formulas later.",
-    "relatedTerms": [
-      "Pilot Survey",
-      "Sampling Frame",
-      "Questionnaire Design Principles"
-    ]
-  },
-  {
-    "id": "def-ch12-02",
-    "chapter": 12,
-    "term": "Personal (Face-to-Face) vs. Telephone vs. Mail/Online Surveys",
-    "symbol": "—",
-    "category": "Sampling & Surveys",
-    "definition": "The primary modes of survey data collection: Personal interviews achieve the highest response rates and allow complex questions but are the most expensive and risk interviewer bias; Mail/self-administered online questionnaires are the cheapest and eliminate interviewer bias but suffer from the lowest response rates; Telephone interviews offer intermediate cost and speed.",
-    "distinctionNote": "Direct observation (recording behavior without asking questions) avoids respondent memory or prestige bias altogether, but cannot measure internal attitudes, beliefs, or intentions.",
-    "relatedTerms": [
-      "Stages of a Sample Survey",
-      "Response Error vs. Non-Response Error"
-    ]
-  },
-  {
-    "id": "def-ch12-03",
-    "chapter": 12,
-    "term": "Questionnaire Design Principles",
-    "symbol": "—",
-    "category": "Sampling & Surveys",
-    "definition": "Best-practice rules for constructing valid survey instruments: keep questions short, simple, and unambiguous; avoid leading or loaded questions; avoid double-barreled questions (asking two things in one question); arrange questions logically from general/easy to sensitive; and prefer closed-ended (structured) questions for ease of coding.",
-    "distinctionNote": "A question like 'Do you agree that the municipality's efficient water and electricity services are affordable?' is both leading ('efficient') and double-barreled ('water AND electricity').",
-    "relatedTerms": [
-      "Open-Ended vs. Closed-Ended Questions",
-      "Pilot Survey"
-    ]
-  },
-  {
-    "id": "def-ch12-04",
-    "chapter": 12,
-    "term": "Open-Ended vs. Closed-Ended Questions",
-    "symbol": "—",
-    "category": "Sampling & Surveys",
-    "definition": "Open-ended questions allow respondents to answer freely in their own words (rich exploratory detail, but difficult to code and analyze statistically), whereas closed-ended (structured) questions require selecting from a fixed list of mutually exclusive and exhaustive response options.",
-    "distinctionNote": "Every closed-ended question must satisfy two logical criteria: its options must be mutually exclusive (no overlap, e.g., avoid '$10\\text{--}20$' and '$20\\text{--}30$') and collectively exhaustive (include an 'Other' category if needed).",
-    "relatedTerms": [
-      "Questionnaire Design Principles",
-      "Qualitative vs. Quantitative Data"
-    ]
-  },
-  {
-    "id": "def-ch12-05",
-    "chapter": 12,
-    "term": "Pilot Survey (Pre-Test)",
-    "symbol": "—",
-    "category": "Sampling & Surveys",
-    "definition": "A small-scale preliminary rehearsal of the survey conducted on a small subgroup drawn from the target population prior to the main fieldwork, used to test the questionnaire for ambiguous wording, estimate response rates, train fieldworkers, and obtain preliminary estimates of $\\sigma$ or $p$ for sample size formulas.",
-    "distinctionNote": "When population standard deviation $\\sigma$ is unknown in the sample size formula $n = \\left(\\frac{z_{\\alpha/2}\\sigma}{E}\\right)^{2}$, a pilot survey provides the preliminary sample standard deviation $s$ to substitute for $\\sigma$.",
-    "relatedTerms": [
-      "Stages of a Sample Survey",
-      "Sample Size Determination for Mean"
-    ]
-  },
-  {
-    "id": "def-ch12-06",
-    "chapter": 12,
-    "term": "Response Error vs. Non-Response Error",
-    "symbol": "—",
-    "category": "Sampling & Surveys",
-    "definition": "Response error occurs when a respondent provides inaccurate or false information (due to prestige bias, memory lapse, leading questions, or interviewer influence). Non-response error (bias) occurs when selected units cannot be contacted or refuse to participate, and non-respondents differ systematically from respondents.",
-    "distinctionNote": "Simply replacing non-respondents with convenient substitutes does not eliminate non-response bias; proper remedies include callbacks, incentives, and follow-up sub-sampling of non-respondents.",
-    "relatedTerms": [
-      "Sampling Error vs. Non-Sampling Error",
-      "Personal (Face-to-Face) vs. Telephone vs. Mail/Online Surveys"
-    ]
-  },
-  {
-    "id": "def-ch12-07",
-    "chapter": 12,
-    "term": "Sample Size Determination for Population Mean",
-    "symbol": "$n = \\left(\\frac{z_{\\alpha/2}\\sigma}{E}\\right)^{2}$",
-    "category": "Sampling & Surveys",
-    "definition": "The minimum sample size $n$ required to estimate a population mean $\\mu$ within a specified maximum margin of error (bound on error) $E$ at confidence level $1 - \\alpha$, derived by setting $E = z_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}}$ and solving for $n$.",
-    "distinctionNote": "CRITICAL ROUNDING RULE: Always round $n$ UP to the next whole integer (ceiling function $\\lceil n \\rceil$), even if the decimal is $42.08 \\to 43$! Rounding down to $42$ would make the margin of error slightly larger than the maximum allowed $E$.",
-    "relatedTerms": [
-      "Margin of Error (Sampling Precision)",
-      "Sample Size Determination for Population Proportion",
-      "Finite Population Correction (FPC) Factor"
-    ]
-  },
-  {
-    "id": "def-ch12-08",
-    "chapter": 12,
-    "term": "Sample Size Determination for Population Proportion",
-    "symbol": "$n = \\frac{z_{\\alpha/2}^{2}p(1-p)}{E^{2}}$",
-    "category": "Sampling & Surveys",
-    "definition": "The minimum sample size $n$ required to estimate a population proportion $\\pi$ within margin of error $E$ at confidence level $1 - \\alpha$. If a prior or pilot estimate $p$ is available, use it; if NO prior estimate exists, substitute the conservative worst-case value $p = 0.5$.",
-    "distinctionNote": "Why use $p = 0.5$ when no prior information is available? Because the product $p(1-p)$ achieves its absolute mathematical maximum of $0.5 \\times 0.5 = 0.25$ at $p = 0.5$, guaranteeing a large enough sample size regardless of the true $\\pi$. Also remember to convert percentage error (e.g., $3\\%$) to decimal ($E = 0.03$)!",
-    "relatedTerms": [
-      "Sample Size Determination for Population Mean",
-      "Confidence Interval for Population Proportion"
-    ]
-  },
-  {
-    "id": "def-ch12-09",
-    "chapter": 12,
-    "term": "Finite Population Correction (FPC) Factor",
-    "symbol": "$n_{\\text{adj}} = \\frac{n_{0}}{1 + \\frac{n_{0} - 1}{N}}$",
-    "category": "Sampling & Surveys",
-    "definition": "When sampling without replacement from a finite population of known size $N$ (especially when $\\frac{n_{0}}{N} > 0.05$), the initial required sample size $n_{0}$ is adjusted downward via $n_{\\text{adj}} = \\frac{n_{0}}{1 + \\frac{n_{0} - 1}{N}}$ (or $\\frac{N n_{0}}{N + n_{0} - 1}$), reflecting the variance reduction factor $\\frac{N-n}{N-1}$.",
-    "distinctionNote": "The adjusted sample size $n_{\\text{adj}}$ is always smaller than $n_{0}$ because sampling a substantial fraction of a finite population without replacement provides more information per observation than sampling from an infinite population.",
-    "relatedTerms": [
-      "Sample Size Determination for Population Mean",
-      "Sample Size Determination for Population Proportion"
     ]
   }
 ];

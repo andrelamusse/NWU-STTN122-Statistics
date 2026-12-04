@@ -1,4 +1,3 @@
-// STTN122 Canonical Formula Sheet & Decision Trees (Chapters 2-12)
 window.STTN122_FORMULAS = [
   {
     "id": "form-ch2-01",
@@ -120,7 +119,7 @@ window.STTN122_FORMULAS = [
     "chapter": 3,
     "title": "Sturges' Rule for Number of Classes",
     "category": "Frequency Distributions",
-    "latex": "k \\approx 1 + 3.3\\log_{10}(n) \\approx 1 + 1.44\\ln(n)",
+    "latex": "k = 1 + 1.4\\ln(n) \\quad (\\approx 1 + 3.3\\log_{10}(n))",
     "symbols": [
       {
         "sym": "$k$",
@@ -136,7 +135,7 @@ window.STTN122_FORMULAS = [
       }
     ],
     "whenToUse": "Use to determine the recommended number of classes $k$ when grouping raw continuous or large-range discrete data into a frequency distribution.",
-    "examTip": "Both $1 + 3.3\\log_{10}(n)$ and $1 + 1.44\\ln(n)$ give identical values because $1.44 \\approx 3.3 / \\ln(10)$. Usually round $k$ to the nearest integer (or up)."
+    "examTip": "The 2026 STTN122 Formula Sheet explicitly uses $k = 1 + 1.4\\ln n$. Round $k$ to the nearest integer."
   },
   {
     "id": "form-ch3-02",
@@ -195,9 +194,9 @@ window.STTN122_FORMULAS = [
   {
     "id": "form-ch3-04",
     "chapter": 3,
-    "title": "Relative, Percentage & Cumulative Frequencies",
+    "title": "Relative Frequency & Ogive Linear Interpolation Formula",
     "category": "Frequency Distributions",
-    "latex": "rf_i = \\frac{f_i}{n}, \\qquad \\%f_i = \\frac{f_i}{n}\\times 100\\%, \\qquad F_m = \\sum_{i=1}^{m} f_i",
+    "latex": "R_i = \\frac{f_i}{n}, \\qquad \\frac{P_2 - P_1}{T_2 - T_1} = \\frac{P - P_1}{T_g - T_1}",
     "symbols": [
       {
         "sym": "$f_i$",
@@ -212,7 +211,7 @@ window.STTN122_FORMULAS = [
         "desc": "Less-than cumulative frequency up to the upper boundary of class $m$"
       }
     ],
-    "whenToUse": "Use to construct relative frequency tables, percentage distributions, and less-than ogives (`<F` plotted against upper class boundaries $u_m$).",
+    "whenToUse": "Use $\\frac{P_2 - P_1}{T_2 - T_1} = \\frac{P - P_1}{T_g - T_1}$ (2026 Formula Sheet) to interpolate cumulative frequencies/percentages $P$ or quantile thresholds $T_g$ on a less-than ogive between boundaries $T_1$ and $T_2$.",
     "examTip": "In a pie chart, the central sector angle for category $i$ is $\\theta_i = rf_i \\times 360^\\circ = \\frac{f_i}{n} \\times 360^\\circ$."
   },
   {
@@ -274,7 +273,7 @@ window.STTN122_FORMULAS = [
     "chapter": 4,
     "title": "Median & Quantile Positions for Ungrouped Ordered Data",
     "category": "Measures of Location",
-    "latex": "\\text{Pos}(M_e) = \\frac{n+1}{2}, \\qquad \\text{Pos}(Q_j) = \\frac{j(n+1)}{4}, \\qquad \\text{Pos}(P_m) = \\frac{m(n+1)}{100}",
+    "latex": "\\text{Pos}(M_e) = \\frac{n+1}{2}, \\quad \\text{Pos}(q_1) = \\frac{n+1}{4}, \\quad \\text{Pos}(q_3) = \\frac{3(n+1)}{4}, \\quad h^{\\text{th}} + b\\big((h+1)^{\\text{th}} - h^{\\text{th}}\\big)",
     "symbols": [
       {
         "sym": "$M_e = Q_2 = P_{50}$",
@@ -639,50 +638,31 @@ window.STTN122_FORMULAS = [
     "examTip": "Remember the degrees of freedom are $\\nu = n - 2$ (NOT $n - 1$), because two parameters ($b_0, b_1$) are estimated."
   },
   {
-    "id": "form-ch6-06",
+    "id": "form-ch6-08",
     "chapter": 6,
-    "title": "Spearman's Rank Correlation Coefficient ($r_s$)",
-    "category": "Non-Parametric Correlation",
-    "latex": "r_s = 1 - \\frac{6\\sum_{i=1}^{n} d_i^2}{n(n^2 - 1)} \\quad \\text{where } d_i = \\text{Rank}(x_i) - \\text{Rank}(y_i)",
+    "title": "Multiple Regression Adjusted Coefficient of Determination ($R_a^2$)",
+    "category": "Multiple Regression",
+    "latex": "R_a^2 = 1 - \\frac{n - 1}{n - k - 1}(1 - R^2)",
     "symbols": [
       {
-        "sym": "$r_s$",
-        "desc": "Spearman's rank correlation coefficient ($-1 \\le r_s \\le +1$)"
+        "sym": "$R_a^2$",
+        "desc": "Adjusted coefficient of determination penalizing extra predictors"
       },
       {
-        "sym": "$d_i$",
-        "desc": "Difference between the rank of $x_i$ and the rank of $y_i$ for pair $i$"
+        "sym": "$R^2$",
+        "desc": "Unadjusted coefficient of determination of the full model"
       },
       {
         "sym": "$n$",
-        "desc": "Number of paired observations"
-      }
-    ],
-    "whenToUse": "Use when data are ordinal (ranks), when normality is violated, or when the relationship is monotonic but non-linear.",
-    "examTip": "Check: $\\sum d_i$ must always equal $0$. If two values are tied, assign each the average of the ranks they would have occupied."
-  },
-  {
-    "id": "form-ch6-07",
-    "chapter": 6,
-    "title": "Linearization of Exponential, Power & Hyperbolic Curves",
-    "category": "Non-Linear Transformable Regression",
-    "latex": "\\begin{aligned} \\text{Exponential } y = a b^x &\\implies \\ln y = \\ln a + (\\ln b)x \\\\ \\text{Power } y = a x^b &\\implies \\ln y = \\ln a + b\\ln x \\\\ \\text{Hyperbolic } y = a + \\frac{b}{x} &\\implies y = a + b\\left(\\frac{1}{x}\\right) \\end{aligned}",
-    "symbols": [
-      {
-        "sym": "$Y' = \\ln y$",
-        "desc": "Transformed dependent variable for exponential and power models"
+        "desc": "Number of observations"
       },
       {
-        "sym": "$X' = \\ln x \\text{ or } 1/x$",
-        "desc": "Transformed independent variable"
-      },
-      {
-        "sym": "$a = e^{b_0}$",
-        "desc": "Back-transformed multiplicative constant"
+        "sym": "$k$",
+        "desc": "Number of independent predictor variables in the model"
       }
     ],
-    "whenToUse": "Use when a scatter plot shows exponential growth/decay, constant-elasticity power curvature, or reciprocal asymptotes.",
-    "examTip": "After fitting $Y' = b_0 + b_1 x$ for $y = ab^x$, recover $a = e^{b_0}$ (or $10^{b_0}$) and $b = e^{b_1}$ (or $10^{b_1}$)."
+    "whenToUse": "Use to evaluate goodness of fit in multiple linear regression ($y = \\beta_0 + \\beta_1 x_1 + \\dots + \\beta_k x_k + \\varepsilon$) while accounting for model complexity $k$.",
+    "examTip": "Notice the denominator is $n - k - 1$ (NOT $n - k$)! Always verify $R_a^2 \\le R^2$."
   },
   {
     "id": "form-ch7-01",
@@ -716,7 +696,7 @@ window.STTN122_FORMULAS = [
     "chapter": 7,
     "title": "Least-Squares Linear Trend Line ($\\hat{T}_t = b_0 + b_1 t$)",
     "category": "Trend Estimation",
-    "latex": "\\hat{T}_t = b_0 + b_1 t, \\qquad b_1 = \\frac{n\\sum t Y_t - (\\sum t)(\\sum Y_t)}{n\\sum t^2 - (\\sum t)^2}, \\qquad b_0 = \\bar{Y} - b_1\\bar{t}",
+    "latex": "\\hat{y} = a + bx, \\qquad a = \\bar{y}, \\qquad b = \\frac{\\sum xy}{\\sum x^2} \\quad (\\text{when } \\sum x = 0)",
     "symbols": [
       {
         "sym": "$\\hat{T}_t$",
@@ -756,33 +736,6 @@ window.STTN122_FORMULAS = [
     ],
     "whenToUse": "Whenever $k$ is **even** (such as $k=4$ quarters or $k=12$ months), you MUST take a 2-period average of adjacent moving averages to center $CMA_t$ on actual time periods.",
     "examTip": "$CMA_t$ smooths out both Seasonal ($S_t$) and Irregular ($I_t$) variations, leaving an estimate of $T_t \\times C_t$."
-  },
-  {
-    "id": "form-ch7-04",
-    "chapter": 7,
-    "title": "Ratio-to-Moving-Average, Seasonal Index Normalization & Deseasonalizing",
-    "category": "Seasonal Indices & Forecasting",
-    "latex": "R_t = \\frac{Y_t}{CMA_t}\\times 100, \\quad SI_j = \\overline{R}_j \\times \\frac{k \\times 100}{\\sum_{m=1}^{k} \\overline{R}_m}, \\quad Y_t^{\\text{deseas}} = \\frac{Y_t}{SI_t}\\times 100, \\quad \\hat{Y}_t = \\hat{T}_t \\times \\frac{SI_t}{100}",
-    "symbols": [
-      {
-        "sym": "$R_t$",
-        "desc": "Percentage ratio-to-moving-average at period $t$"
-      },
-      {
-        "sym": "$SI_j$",
-        "desc": "Normalized Seasonal Index for season $j$ ($\\sum_{j=1}^k SI_j = k \\times 100$)"
-      },
-      {
-        "sym": "$Y_t^{\\text{deseas}}$",
-        "desc": "Deseasonalized (seasonally adjusted) observation"
-      },
-      {
-        "sym": "$\\hat{Y}_t$",
-        "desc": "Seasonally adjusted forecast combining trend $\\hat{T}_t$ and seasonal index $SI_t$"
-      }
-    ],
-    "whenToUse": "Use $Y_t^{\\text{deseas}}$ to remove seasonal effects and reveal true underlying growth; use $\\hat{Y}_t = \\hat{T}_t \\times \\frac{SI_t}{100}$ to forecast actual seasonal values.",
-    "examTip": "For quarterly data ($k=4$), the 4 seasonal indices MUST sum to $400$; for monthly data ($k=12$), they MUST sum to $1\\,200$."
   },
   {
     "id": "form-ch8-01",
@@ -850,29 +803,6 @@ window.STTN122_FORMULAS = [
     "examTip": "Do NOT confuse **mutually exclusive** ($P(A \\cap B) = 0$) with **independent** ($P(A \\cap B) = P(A)P(B)$). Two events with positive probabilities cannot be both!"
   },
   {
-    "id": "form-ch8-04",
-    "chapter": 8,
-    "title": "Theorem of Total Probability & Bayes' Theorem",
-    "category": "Bayes' Theorem",
-    "latex": "P(A) = \\sum_{j=1}^{k} P(B_j)P(A \\mid B_j), \\qquad P(B_r \\mid A) = \\frac{P(B_r)P(A \\mid B_r)}{\\sum_{j=1}^{k} P(B_j)P(A \\mid B_j)}",
-    "symbols": [
-      {
-        "sym": "$B_1, \\dots, B_k$",
-        "desc": "Mutually exclusive and exhaustive partition of the sample space ($\\sum P(B_j) = 1$)"
-      },
-      {
-        "sym": "$P(B_r)$",
-        "desc": "Prior probability of state $B_r$"
-      },
-      {
-        "sym": "$P(B_r \\mid A)$",
-        "desc": "Posterior probability of $B_r$ given observed event $A$"
-      }
-    ],
-    "whenToUse": "Use Bayes' Theorem when given $P(A \\mid B_j)$ and asked for the reverse conditional probability $P(B_r \\mid A)$.",
-    "examTip": "The numerator of Bayes' Theorem is simply the $r$-th branch product from the denominator's Total Probability sum."
-  },
-  {
     "id": "form-ch8-05",
     "chapter": 8,
     "title": "Discrete Random Variable: Expected Value & Variance",
@@ -896,33 +826,6 @@ window.STTN122_FORMULAS = [
     "examTip": "Linear transformation laws: $E(aX + b) = aE(X) + b$, and $\\text{Var}(aX + b) = a^2\\text{Var}(X)$."
   },
   {
-    "id": "form-ch8-06",
-    "chapter": 8,
-    "title": "Binomial Probability Distribution $X \\sim B(n, p)$",
-    "category": "Discrete Distributions",
-    "latex": "P(X = x) = \\binom{n}{x} p^x (1-p)^{n-x} \\quad (x = 0, 1, \\dots, n), \\qquad \\mu = np, \\qquad \\sigma^2 = np(1-p)",
-    "symbols": [
-      {
-        "sym": "$n$",
-        "desc": "Number of independent Bernoulli trials"
-      },
-      {
-        "sym": "$p$",
-        "desc": "Constant probability of success on each trial"
-      },
-      {
-        "sym": "$1 - p = q$",
-        "desc": "Probability of failure on each trial"
-      },
-      {
-        "sym": "$x$",
-        "desc": "Number of successes in $n$ trials"
-      }
-    ],
-    "whenToUse": "Use when counting successes in $n$ fixed, independent trials with constant success probability $p$.",
-    "examTip": "Watch out for wording: 'at least 1' means $P(X \\ge 1) = 1 - P(X = 0)$; 'at most 2' means $P(X \\le 2) = P(0) + P(1) + P(2)$."
-  },
-  {
     "id": "form-ch8-07",
     "chapter": 8,
     "title": "Standard Normal Transformation & Central Limit Theorem ($Z$)",
@@ -940,29 +843,6 @@ window.STTN122_FORMULAS = [
     ],
     "whenToUse": "Use $Z = \\frac{X-\\mu}{\\sigma}$ for a single observation $X$, and $Z = \\frac{\\bar{X}-\\mu}{\\sigma/\\sqrt{n}}$ when finding probabilities for a **sample mean** $\\bar{X}$ of size $n$.",
     "examTip": "The #1 exam trap in Chapter 8 is forgetting to divide $\\sigma$ by $\\sqrt{n}$ when the question asks for the probability of the sample mean $\\bar{X}$!"
-  },
-  {
-    "id": "form-ch8-08",
-    "chapter": 8,
-    "title": "Student's $t$, Chi-Square ($\\chi^2$) & $F$ Sampling Distributions",
-    "category": "Sampling Distributions",
-    "latex": "t = \\frac{\\bar{X} - \\mu}{S / \\sqrt{n}} \\sim t_{n-1}, \\qquad \\chi^2 = \\frac{(n-1)S^2}{\\sigma^2} \\sim \\chi^2_{n-1}, \\qquad F = \\frac{S_1^2 / \\sigma_1^2}{S_2^2 / \\sigma_2^2} \\sim F_{n_1-1, n_2-1}",
-    "symbols": [
-      {
-        "sym": "$t_{n-1}$",
-        "desc": "Student's $t$-variable with $\\nu = n - 1$ degrees of freedom"
-      },
-      {
-        "sym": "$\\chi^2_{n-1}$",
-        "desc": "Chi-Square variable with $\\nu = n - 1$ degrees of freedom"
-      },
-      {
-        "sym": "$F_{\\nu_1, \\nu_2}$",
-        "desc": "$F$-variable with numerator df $\\nu_1 = n_1 - 1$ and denominator df $\\nu_2 = n_2 - 1$"
-      }
-    ],
-    "whenToUse": "Use $t_{n-1}$ when sampling from a normal population with unknown $\\sigma$; use $\\chi^2_{n-1}$ for inferences on a single variance $\\sigma^2$; use $F$ to compare two variances.",
-    "examTip": "Unlike $Z$ and $t$ (which are symmetric around $0$), $\\chi^2$ and $F$ are strictly non-negative ($\\ge 0$) and positively skewed."
   },
   {
     "id": "form-ch9-01",
@@ -1030,29 +910,6 @@ window.STTN122_FORMULAS = [
     "examTip": " proportions ALWAYS use the $Z$-distribution ($z_{\\alpha/2}$), never the $t$-distribution!"
   },
   {
-    "id": "form-ch9-04",
-    "chapter": 9,
-    "title": "Confidence Interval for Population Variance $\\sigma^2$",
-    "category": "Confidence Intervals",
-    "latex": "\\frac{(n-1)s^2}{\\chi^2_{\\alpha/2,\\, n-1}} \\;\\le\\; \\sigma^2 \\;\\le\\; \\frac{(n-1)s^2}{\\chi^2_{1 - \\alpha/2,\\, n-1}}",
-    "symbols": [
-      {
-        "sym": "$s^2$",
-        "desc": "Sample variance"
-      },
-      {
-        "sym": "$\\chi^2_{\\alpha/2,\\, n-1}$",
-        "desc": "Upper-tail Chi-Square critical value (larger number goes in the **lower** bound denominator)"
-      },
-      {
-        "sym": "$\\chi^2_{1-\\alpha/2,\\, n-1}$",
-        "desc": "Lower-tail Chi-Square critical value (smaller number goes in the **upper** bound denominator)"
-      }
-    ],
-    "whenToUse": "Use to construct a $100(1-\\alpha)\\%$ confidence interval for a normal population variance $\\sigma^2$ (take square roots of both endpoints for $\\sigma$).",
-    "examTip": "Because $\\chi^2$ is in the denominator, the larger critical value $\\chi^2_{\\alpha/2}$ gives the lower limit!"
-  },
-  {
     "id": "form-ch10-01",
     "chapter": 10,
     "title": "One-Sample $z$-Test for Population Mean $\\mu$ ($\\sigma$ Known)",
@@ -1114,29 +971,6 @@ window.STTN122_FORMULAS = [
     "examTip": "Crucial distinction: In a hypothesis test, the denominator uses the hypothesized $\\pi_0$, whereas in a confidence interval (Ch 9) it uses $\\hat{p}$!"
   },
   {
-    "id": "form-ch10-04",
-    "chapter": 10,
-    "title": "One-Sample Chi-Square Test for Population Variance $\\sigma^2$",
-    "category": "One-Sample Hypothesis Tests",
-    "latex": "\\chi^2 = \\frac{(n - 1)s^2}{\\sigma_0^2} \\sim \\chi^2_{n-1} \\quad \\text{under } H_0: \\sigma^2 = \\sigma_0^2",
-    "symbols": [
-      {
-        "sym": "$s^2$",
-        "desc": "Observed sample variance"
-      },
-      {
-        "sym": "$\\sigma_0^2$",
-        "desc": "Hypothesized population variance under $H_0$"
-      },
-      {
-        "sym": "$\\nu = n - 1$",
-        "desc": "Degrees of freedom"
-      }
-    ],
-    "whenToUse": "Use to test whether a normal population variance $\\sigma^2$ (or standard deviation $\\sigma$) equals a specified target value $\\sigma_0^2$.",
-    "examTip": "If the question gives $\\sigma_0$ and $s$ as standard deviations, remember to **square** both of them in $\\chi^2 = \\frac{(n-1)s^2}{\\sigma_0^2}$!"
-  },
-  {
     "id": "form-ch11-01",
     "chapter": 11,
     "title": "Two Independent Means $z$-Test ($\\sigma_1^2, \\sigma_2^2$ Known)",
@@ -1179,48 +1013,6 @@ window.STTN122_FORMULAS = [
     "examTip": "$s_p^2$ must always lie strictly between $s_1^2$ and $s_2^2$. If your calculated $s_p^2$ is outside $[\\min(s_1^2, s_2^2), \\max(s_1^2, s_2^2)]$, re-check your arithmetic!"
   },
   {
-    "id": "form-ch11-03",
-    "chapter": 11,
-    "title": "Two Independent Means Unequal-Variance $t$-Test ($\\sigma_1^2 \\neq \\sigma_2^2$ Unknown)",
-    "category": "Two-Sample Hypothesis Tests",
-    "latex": "t = \\frac{(\\bar{x}_1 - \\bar{x}_2) - (\\mu_1 - \\mu_2)_0}{\\sqrt{\\frac{s_1^2}{n_1} + \\frac{s_2^2}{n_2}}}, \\qquad \\nu = \\frac{\\left(\\frac{s_1^2}{n_1} + \\frac{s_2^2}{n_2}\\right)^2}{\\frac{(s_1^2/n_1)^2}{n_1 - 1} + \\frac{(s_2^2/n_2)^2}{n_2 - 1}}",
-    "symbols": [
-      {
-        "sym": "$s_1^2, s_2^2$",
-        "desc": "Sample variances (not pooled)"
-      },
-      {
-        "sym": "$\\nu$",
-        "desc": "Welch-Satterthwaite effective degrees of freedom"
-      }
-    ],
-    "whenToUse": "Use when comparing two independent means with unknown and unequal population variances ($\\sigma_1^2 \\neq \\sigma_2^2$).",
-    "examTip": "Do NOT pool the variances when the question explicitly states 'population variances cannot be assumed equal'."
-  },
-  {
-    "id": "form-ch11-04",
-    "chapter": 11,
-    "title": "Paired / Dependent Samples $t$-Test ($\\mu_d$)",
-    "category": "Paired Samples Inference",
-    "latex": "d_i = x_{1i} - x_{2i}, \\qquad \\bar{d} = \\frac{1}{n}\\sum_{i=1}^{n} d_i, \\qquad s_d = \\sqrt{\\frac{\\sum d_i^2 - (\\sum d_i)^2/n}{n - 1}}, \\qquad t = \\frac{\\bar{d} - \\mu_{d0}}{s_d / \\sqrt{n}} \\sim t_{n-1}",
-    "symbols": [
-      {
-        "sym": "$d_i$",
-        "desc": "Difference for matched pair $i$ (e.g., Before minus After)"
-      },
-      {
-        "sym": "$\\bar{d}, s_d$",
-        "desc": "Mean and standard deviation of the $n$ paired differences"
-      },
-      {
-        "sym": "$\\nu = n - 1$",
-        "desc": "Degrees of freedom (where $n$ is the number of **pairs**)"
-      }
-    ],
-    "whenToUse": "Use when measurements are taken on the **same subjects** (Before/After) or naturally matched pairs.",
-    "examTip": "In a paired test with $n$ pairs ($2n$ raw numbers), the degrees of freedom are $\\nu = n - 1$, NOT $2n - 2$!"
-  },
-  {
     "id": "form-ch11-05",
     "chapter": 11,
     "title": "Two Population Proportions $z$-Test ($H_0: \\pi_1 = \\pi_2$)",
@@ -1238,94 +1030,6 @@ window.STTN122_FORMULAS = [
     ],
     "whenToUse": "Use to test $H_0: \\pi_1 - \\pi_2 = 0$ between two independent binomial proportions.",
     "examTip": "For a **Confidence Interval** for $\\pi_1 - \\pi_2$, do NOT pool: use $\\sqrt{\\frac{\\hat{p}_1(1-\\hat{p}_1)}{n_1} + \\frac{\\hat{p}_2(1-\\hat{p}_2)}{n_2}}$."
-  },
-  {
-    "id": "form-ch11-06",
-    "chapter": 11,
-    "title": "$F$-Test for Equality of Two Population Variances ($H_0: \\sigma_1^2 = \\sigma_2^2$)",
-    "category": "Variance Comparison",
-    "latex": "F = \\frac{s_1^2}{s_2^2} \\sim F_{n_1 - 1,\\, n_2 - 1} \\quad \\text{under } H_0: \\sigma_1^2 = \\sigma_2^2",
-    "symbols": [
-      {
-        "sym": "$s_1^2, s_2^2$",
-        "desc": "Sample variances of populations 1 and 2"
-      },
-      {
-        "sym": "$\\nu_1 = n_1 - 1,\\; \\nu_2 = n_2 - 1$",
-        "desc": "Numerator and denominator degrees of freedom"
-      }
-    ],
-    "whenToUse": "Use to test whether two normal populations have equal variances before deciding between the pooled $t$-test and unequal-variance $t$-test.",
-    "examTip": "By placing the larger sample variance in the numerator ($s_{\\max}^2 / s_{\\min}^2$), $F \\ge 1$ and you only need the upper-tail $F$-table!"
-  },
-  {
-    "id": "form-ch12-01",
-    "chapter": 12,
-    "title": "Sample Size Determination for Estimating Population Mean $\\mu$",
-    "category": "Sample Size Determination",
-    "latex": "n = \\left(\\frac{z_{\\alpha/2}\\,\\sigma}{E}\\right)^2 = \\frac{z_{\\alpha/2}^2\\,\\sigma^2}{E^2}",
-    "symbols": [
-      {
-        "sym": "$n$",
-        "desc": "Required minimum sample size (always round **UP** to the next integer)"
-      },
-      {
-        "sym": "$z_{\\alpha/2}$",
-        "desc": "Standard Normal critical value for desired confidence level $1 - \\alpha$"
-      },
-      {
-        "sym": "$\\sigma$",
-        "desc": "Known or pilot-estimated population standard deviation"
-      },
-      {
-        "sym": "$E$",
-        "desc": "Maximum permissible margin of error ($|\\bar{x} - \\mu| \\le E$)"
-      }
-    ],
-    "whenToUse": "Use during survey planning to find the minimum sample size $n$ needed to estimate $\\mu$ within $\\pm E$ at confidence level $1 - \\alpha$.",
-    "examTip": "Even if $n = 61.04$, you MUST round **UP** to $n = 62$ (rounding down to $61$ would make the margin of error slightly exceed $E$)."
-  },
-  {
-    "id": "form-ch12-02",
-    "chapter": 12,
-    "title": "Sample Size Determination for Estimating Population Proportion $\\pi$",
-    "category": "Sample Size Determination",
-    "latex": "n = \\frac{z_{\\alpha/2}^2\\, p(1 - p)}{E^2} \\qquad \\left(\\text{use } p = 0.5 \\implies n = \\frac{0.25\\, z_{\\alpha/2}^2}{E^2} \\text{ if } p \\text{ unknown}\\right)",
-    "symbols": [
-      {
-        "sym": "$p$",
-        "desc": "Preliminary estimate of population proportion $\\pi$ (or $p = 0.5$ if unknown)"
-      },
-      {
-        "sym": "$E$",
-        "desc": "Maximum permissible margin of error expressed as a decimal (e.g., $3\\% \\implies E = 0.03$)"
-      }
-    ],
-    "whenToUse": "Use to determine the minimum sample size required to estimate a population proportion $\\pi$ within $\\pm E$.",
-    "examTip": "When no prior estimate of $p$ is given, set $p = 0.5$ because $p(1-p)$ achieves its maximum value of $0.25$ at $p = 0.5$, guaranteeing a conservative sample size."
-  },
-  {
-    "id": "form-ch12-03",
-    "chapter": 12,
-    "title": "Finite Population Correction (FPC) for Sample Size & Standard Error",
-    "category": "Sample Size Determination",
-    "latex": "\\text{FPC} = \\sqrt{\\frac{N - n}{N - 1}}, \\qquad n_{\\text{adj}} = \\frac{n_0}{1 + \\frac{n_0 - 1}{N}} \\approx \\frac{n_0 N}{N + n_0}",
-    "symbols": [
-      {
-        "sym": "$N$",
-        "desc": "Known finite population size"
-      },
-      {
-        "sym": "$n_0$",
-        "desc": "Unadjusted sample size computed assuming an infinite population"
-      },
-      {
-        "sym": "$n_{\\text{adj}}$",
-        "desc": "Finite-population adjusted sample size"
-      }
-    ],
-    "whenToUse": "Use when sampling without replacement from a finite population of size $N$ where $n/N > 0.05$.",
-    "examTip": "Because $\\frac{N-n}{N-1} < 1$, the FPC reduces the standard error and lowers the required sample size $n_{\\text{adj}} < n_0$."
   }
 ];
 
@@ -1334,7 +1038,7 @@ window.STTN122_DECISION_TREES = [
     "id": "tree-one-sample",
     "chapters": "Chapters 9 & 10 • One-Population Inference",
     "title": "Decision Tree 1: Selecting the Correct One-Sample Confidence Interval or Test Statistic",
-    "description": "Follow the parameter of interest ($\\mu$, $\\pi$, or $\\sigma^2$) and whether the population variance $\\sigma^2$ is known or unknown.",
+    "description": "Follow the parameter of interest ($\\mu$ or $\\pi$) and whether the population variance $\\sigma^2$ is known or unknown.",
     "headers": [
       "Target Parameter & Condition",
       "Distribution",
@@ -1359,12 +1063,6 @@ window.STTN122_DECISION_TREES = [
         "Standard Normal $Z \\sim N(0,1)$",
         "$\\hat{p} \\pm z_{\\alpha/2}\\sqrt{\\frac{\\hat{p}(1-\\hat{p})}{n}}$",
         "$z = \\frac{\\hat{p} - \\pi_0}{\\sqrt{\\pi_0(1-\\pi_0)/n}}$"
-      ],
-      [
-        "Population Variance $\\sigma^2$ (Normal population)",
-        "Chi-Square $\\chi^2$ with $\\nu = n - 1$",
-        "$\\left[\\frac{(n-1)s^2}{\\chi^2_{\\alpha/2, n-1}},\\; \\frac{(n-1)s^2}{\\chi^2_{1-\\alpha/2, n-1}}\\right]$",
-        "$\\chi^2 = \\frac{(n-1)s^2}{\\sigma_0^2}$"
       ]
     ]
   },
@@ -1372,7 +1070,7 @@ window.STTN122_DECISION_TREES = [
     "id": "tree-two-sample",
     "chapters": "Chapter 11 • Two-Population Inference",
     "title": "Decision Tree 2: Selecting the Correct Two-Sample Test Statistic",
-    "description": "Distinguish first between Independent Samples vs. Paired (Dependent) Samples, then check variance assumptions.",
+    "description": "Distinguish between large-sample independent means ($Z$), pooled-variance independent means ($t_{n_1+n_2-2}$), and two independent proportions ($Z$).",
     "headers": [
       "Sampling Design & Variance Assumption",
       "Test Statistic Formula",
@@ -1393,28 +1091,10 @@ window.STTN122_DECISION_TREES = [
         "Student's $t_{\\alpha, n_1+n_2-2}$"
       ],
       [
-        "Two Independent Means ($\\mu_1 - \\mu_2$): **$\\sigma_1^2 \\neq \\sigma_2^2$ Unknown & Unequal**",
-        "$t = \\frac{(\\bar{x}_1 - \\bar{x}_2) - (\\mu_1 - \\mu_2)_0}{\\sqrt{\\frac{s_1^2}{n_1} + \\frac{s_2^2}{n_2}}}$",
-        "Welch-Satterthwaite $\\nu$",
-        "Student's $t_{\\alpha, \\nu}$"
-      ],
-      [
-        "Paired / Matched Samples ($\\mu_d$, where $d_i = x_{1i} - x_{2i}$)",
-        "$t = \\frac{\\bar{d} - \\mu_{d0}}{s_d / \\sqrt{n}}$",
-        "$\\nu = n - 1$ ($n =$ number of pairs)",
-        "Student's $t_{\\alpha, n-1}$"
-      ],
-      [
         "Two Independent Proportions ($\\pi_1 - \\pi_2$, testing $H_0: \\pi_1 = \\pi_2$)",
         "$z = \\frac{\\hat{p}_1 - \\hat{p}_2}{\\sqrt{\\hat{p}_c(1-\\hat{p}_c)\\left(\\frac{1}{n_1} + \\frac{1}{n_2}\\right)}}, \\quad \\hat{p}_c = \\frac{x_1+x_2}{n_1+n_2}$",
         "N/A ($\\infty$)",
         "Standard Normal $z_{\\alpha}$ or $z_{\\alpha/2}$"
-      ],
-      [
-        "Ratio of Two Population Variances ($H_0: \\sigma_1^2 = \\sigma_2^2$)",
-        "$F = \\frac{s_1^2}{s_2^2}$",
-        "$\\nu_1 = n_1 - 1,\\; \\nu_2 = n_2 - 1$",
-        "$F$-Distribution $F_{\\alpha, \\nu_1, \\nu_2}$"
       ]
     ]
   },

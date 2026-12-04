@@ -54,8 +54,8 @@
               <path d="M7 3v14M10.5 7.5h3.5M10.5 11h2.5"/>
             </svg>
           </span>
-          <span class="nav-label">Study Summaries (Ch 2–12)</span>
-          <span class="nav-count" id="badge-count-chapters">11</span>
+          <span class="nav-label">Study Summaries (Ch 2–11)</span>
+          <span class="nav-count" id="badge-count-chapters">10</span>
         </button>
 
         <button class="nav-btn" data-view="definitions" id="nav-definitions">
@@ -80,12 +80,12 @@
         </button>
       </nav>
 
-      <!-- Canonical Chapter Filter Quick-Jump (Ch 2 - 12) -->
-      <div class="nav-section-label">CANONICAL CURRICULUM (CH 2–12)</div>
+      <!-- Canonical Chapter Filter Quick-Jump (Ch 2 - 11) -->
+      <div class="nav-section-label">CANONICAL CURRICULUM (CH 2–11)</div>
       <div class="chapter-sidebar-list" id="sidebar-chapter-list">
         <button class="ch-side-item active" data-chapter="all">
           <span class="ch-side-num">ALL</span>
-          <span class="ch-side-name">All Chapters (Ch 2–12)</span>
+          <span class="ch-side-name">All Chapters (Ch 2–11)</span>
         </button>
         <button class="ch-side-item" data-chapter="2">
           <span class="ch-side-num">Ch 2</span>
@@ -126,10 +126,6 @@
         <button class="ch-side-item" data-chapter="11">
           <span class="ch-side-num">Ch 11</span>
           <span class="ch-side-name">Hypothesis Testing (2 Pop)</span>
-        </button>
-        <button class="ch-side-item" data-chapter="12">
-          <span class="ch-side-num">Ch 12</span>
-          <span class="ch-side-name">Practical Sample Surveying</span>
         </button>
       </div>
 
@@ -221,7 +217,7 @@
 
       <!-- Canonical Chapter Filter Pill Strip -->
       <div class="chapter-pill-bar" id="top-chapter-pills" role="tablist" aria-label="Chapter Filter Pills">
-        <button class="ch-pill active" data-chapter="all">All (Ch 2–12)</button>
+        <button class="ch-pill active" data-chapter="all">All (Ch 2–11)</button>
         <button class="ch-pill" data-chapter="2">Ch 2: Sampling</button>
         <button class="ch-pill" data-chapter="3">Ch 3: Freq &amp; Graphs</button>
         <button class="ch-pill" data-chapter="4">Ch 4: Location</button>
@@ -232,7 +228,6 @@
         <button class="ch-pill" data-chapter="9">Ch 9: Estimation</button>
         <button class="ch-pill" data-chapter="10">Ch 10: Hyp Test (1 Pop)</button>
         <button class="ch-pill" data-chapter="11">Ch 11: Hyp Test (2 Pop)</button>
-        <button class="ch-pill" data-chapter="12">Ch 12: Survey Design</button>
       </div>
 
       <!-- Content Viewport -->
@@ -245,7 +240,7 @@
             <div class="toolbar-title-group">
               <h2 id="heading-questions" class="view-title">Past Paper &amp; Exam Question Bank</h2>
               <p class="view-subtitle" id="question-filter-summary">
-                Verified questions from NWU Exam Papers (2015–2024), Semester Tests (2022–2025), Oct 2026 Class Test 4, and Chapters 2–12 Synthesis.
+                Verified 6× exam-proportional bank (210 questions) from the 2026 1st Opp Exam, Dec 2024 Exam, Nov 2015–2018 Exams, 2024–2025 Semester/Class Tests, Oct 2026 Class Test 4, and Chapters 2–11 Synthesis.
               </p>
             </div>
 
@@ -305,6 +300,9 @@
                 </div>
 
                 <div class="q-nav-right">
+                  <button type="button" class="btn-secondary btn-sm" id="btn-shuffle-options" title="Randomize A–E option order dynamically (keeps All/None of the above fixed at end)">
+                    ⇄ Shuffle Options: Off
+                  </button>
                   <button class="btn-secondary btn-sm" id="btn-bookmark-question" title="Bookmark Question">
                     ☆ Bookmark
                   </button>
@@ -345,9 +343,9 @@
         <section class="view-section" id="view-chapters" aria-labelledby="heading-chapters">
           <div class="view-toolbar">
             <div class="toolbar-title-group">
-              <h2 id="heading-chapters" class="view-title">Canonical Study Summaries (Chapters 2–12)</h2>
+              <h2 id="heading-chapters" class="view-title">Canonical Study Summaries (Chapters 2–11)</h2>
               <p class="view-subtitle">
-                Structured revision cards, native SVG conceptual diagrams, worked archetypes, comparison tables, and exam traps (*Elementary Statistical Methods*, 7th Edition).
+                Structured revision cards, native SVG conceptual diagrams, worked archetypes, comparison tables, and exam traps (*Elementary Statistical Methods*, Chapters 2–11).
               </p>
             </div>
           </div>
@@ -362,7 +360,7 @@
             <div class="toolbar-title-group">
               <h2 id="heading-definitions" class="view-title">Master Definitions Glossary</h2>
               <p class="view-subtitle">
-                Exact canonical definitions, mathematical symbols, key distinction notes, and related concepts across Chapters 2–12.
+                Exact canonical definitions, mathematical symbols, key distinction notes, and related concepts across Chapters 2–11.
               </p>
             </div>
             <div class="toolbar-controls">
@@ -385,14 +383,14 @@
             <div class="toolbar-title-group">
               <h2 id="heading-formulas" class="view-title">Master Formula Sheet &amp; Statistical Tables</h2>
               <p class="view-subtitle">
-                Publication-grade KaTeX formulas, variable legends, "When to Use" decision trees, and interactive $Z, t, \chi^2, F$ critical-value lookup tables with live SVG rejection curves.
+                Publication-grade KaTeX formulas, variable legends, "When to Use" decision trees, and interactive $Z$ (positive &amp; negative) and $t$ critical-value lookup tables with live SVG rejection curves.
               </p>
             </div>
             <div class="toolbar-controls">
               <div class="mode-switch-group" role="tablist">
-                <button class="mode-btn active" data-ftab="sheet" id="btn-ftab-sheet">Formula Sheet (Ch 2–12)</button>
+                <button class="mode-btn active" data-ftab="sheet" id="btn-ftab-sheet">Formula Sheet (Ch 2–11)</button>
                 <button class="mode-btn" data-ftab="trees" id="btn-ftab-trees">Decision Trees</button>
-                <button class="mode-btn" data-ftab="tables" id="btn-ftab-tables">Statistical Tables ($Z, t, \chi^2, F$)</button>
+                <button class="mode-btn" data-ftab="tables" id="btn-ftab-tables">Statistical Tables ($Z, t$)</button>
               </div>
             </div>
           </div>
@@ -420,8 +418,6 @@
                     <select id="calc-dist-type" class="filter-select">
                       <option value="z">Standard Normal ($Z \sim N(0,1)$)</option>
                       <option value="t">Student's $t$-Distribution ($t_\nu$)</option>
-                      <option value="chi2">Chi-Square Distribution ($\chi^2_\nu$)</option>
-                      <option value="f">$F$-Distribution ($F_{\nu_1, \nu_2}$)</option>
                     </select>
                   </label>
 
@@ -469,10 +465,8 @@
               <!-- Standard Reference Lookup Tables Selector -->
               <div class="lookup-tables-card">
                 <div class="lookup-tabs">
-                  <button class="lookup-tab active" data-table="z">Table A: Standard Normal ($Z$)</button>
+                  <button class="lookup-tab active" data-table="z">Table A: Standard Normal ($Z \ge 0$ &amp; $Z \le 0$)</button>
                   <button class="lookup-tab" data-table="t">Table B: Student's $t$ Critical Values</button>
-                  <button class="lookup-tab" data-table="chi2">Table C: Chi-Square ($\chi^2$) Critical Values</button>
-                  <button class="lookup-tab" data-table="f">Table D: $F$-Distribution ($\alpha = 0.05$ &amp; $0.01$)</button>
                 </div>
                 <div class="lookup-table-Body" id="lookup-table-container"></div>
               </div>

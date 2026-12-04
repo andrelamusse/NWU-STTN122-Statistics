@@ -13,7 +13,7 @@
   // --------------------------------------------------------------------------
   const state = {
     activeView: "questions", // "questions" | "chapters" | "definitions" | "formulas"
-    selectedChapter: "all",  // "all" | "2".."12"
+    selectedChapter: "all",  // "all" | "2".."11"
     searchQuery: "",
 
     // Question Bank Filters & Fast-Key State
@@ -21,18 +21,20 @@
     difficultyFilter: "all",
     statusFilter: "all",
     questionMode: "focus",   // "focus" | "list"
+    shuffleOptions: false,
+    shuffledOrders: {},      // { [questionId]: number[] (permutation of original option indices) }
     filteredQuestions: [],
     currentIndex: 0,
 
     // Per-question user interaction state:
-    // { [questionId]: { selectedLetter: "A"|null, submitted: boolean, isCorrect: boolean, bookmarked: boolean } }
+    // { [questionId]: { selectedLetter: "A"|null, selectedOrigIndex: number|null, submitted: boolean, isCorrect: boolean, bookmarked: boolean } }
     progress: {},
     streak: 0,
 
     // Definitions & Formulas Filters
     defCategoryFilter: "all",
     formulaSubTab: "sheet",  // "sheet" | "trees" | "tables"
-    activeLookupTable: "z",  // "z" | "t" | "chi2" | "f"
+    activeLookupTable: "z",  // "z" | "t"
   };
 
   const STORAGE_KEY = "STTN122_MASTERY_PROGRESS_V1";
@@ -692,15 +694,101 @@
     updateTelemetryHUD();
   }
 
+  function isFixedTailOption(text) {
+    const t = String(text || "").trim();
+    return /^(?:\(\d+\)\s*)?(?:all|none)\s+of\s+the\s+above\b/i.test(t) || /^(?:all|none)\s+of\s+these\b/i.test(t);
+  }
+
+  function remapLetterRefsInText(str, oldToNewLetter) {
+    if (!str || !oldToNewLetter) return str;
+    let out = String(str);
+    // Use placeholders so swaps like A->B and B->A never collide
+    Object.keys(oldToNewLetter).forEach((oldL) => {
+      const re = new RegExp(`\\b(Option\\s+)${oldL}\\b`, "g");
+      out = out.replace(re, `$1@@OPT_${oldL}@@`);
+    });
+    Object.keys(oldToNewLetter).forEach((oldL) => {
+      out = out.split(`@@OPT_${oldL}@@`).join(oldToNewLetter[oldL]);
+    });
+    return out;
+  }
+
+  function getEffectiveQuestionData(q) {
+    const origOpts = q.options || [];
+    if (!state.shuffleOptions || origOpts.length <= 1) {
+      return {
+        options: origOpts.map((o, i) => ({
+          ...o,
+          origIndex: i,
+          letter: o.letter || String.fromCharCode(65 + i)
+        })),
+        correctLetter: q.correctLetter,
+        solutionSteps: q.solutionSteps || []
+      };
+    }
+
+    let order = state.shuffledOrders[q.id];
+    if (!Array.isArray(order) || order.length !== origOpts.length) {
+      const movable = [];
+      const fixedTail = [];
+      origOpts.forEach((o, i) => {
+        if (isFixedTailOption(o.text)) fixedTail.push(i);
+        else movable.push(i);
+      });
+      for (let i = movable.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = movable[i];
+        movable[i] = movable[j];
+        movable[j] = tmp;
+      }
+      order = movable.concat(fixedTail);
+      state.shuffledOrders[q.id] = order;
+    }
+
+    const oldToNew = {};
+    const mappedOpts = order.map((origIdx, newIdx) => {
+      const orig = origOpts[origIdx];
+      const oldLetter = (orig.letter || String.fromCharCode(65 + origIdx)).toUpperCase();
+      const newLetter = String.fromCharCode(65 + newIdx);
+      oldToNew[oldLetter] = newLetter;
+      return {
+        ...orig,
+        origIndex: origIdx,
+        letter: newLetter
+      };
+    });
+
+    const mappedFinal = mappedOpts.map((o) => ({
+      ...o,
+      distractorReason: remapLetterRefsInText(o.distractorReason, oldToNew)
+    }));
+
+    const correctOpt = mappedFinal.find((o) => o.isCorrect) || mappedFinal.find((o) => o.letter === oldToNew[String(q.correctLetter).toUpperCase()]);
+    const effectiveCorrectLetter = correctOpt ? correctOpt.letter : q.correctLetter;
+
+    return {
+      options: mappedFinal,
+      correctLetter: effectiveCorrectLetter,
+      solutionSteps: (q.solutionSteps || []).map((st) => remapLetterRefsInText(st, oldToNew))
+    };
+  }
+
   function buildQuestionCardHTML(q, isFocusMode) {
     const qState = getQuestionState(q.id);
-    const options = q.options || [];
+    const eff = getEffectiveQuestionData(q);
+    const options = eff.options;
+    const effectiveCorrectLetter = eff.correctLetter;
+
+    const displayedSelectedLetter =
+      qState.selectedOrigIndex !== undefined && qState.selectedOrigIndex !== null
+        ? (options.find((o) => o.origIndex === qState.selectedOrigIndex)?.letter || qState.selectedLetter)
+        : qState.selectedLetter;
 
     const optionsHTML = options
       .map((opt, idx) => {
         const letter = opt.letter || String.fromCharCode(65 + idx);
         const numKey = idx + 1;
-        const isSelected = qState.selectedLetter === letter;
+        const isSelected = displayedSelectedLetter === letter;
         let stateClass = "";
         let statusPill = "";
 
@@ -711,7 +799,7 @@
           }
         } else {
           stateClass = "submitted-lock ";
-          if (opt.isCorrect || letter === q.correctLetter) {
+          if (opt.isCorrect || letter === effectiveCorrectLetter) {
             stateClass += "state-correct";
             statusPill = `<span class="opt-status-pill opt-status-correct">✓ Correct Answer</span>`;
           } else if (isSelected) {
@@ -725,7 +813,7 @@
 
         const distractorExplanation =
           opt.distractorReason ||
-          (opt.isCorrect || letter === q.correctLetter
+          (opt.isCorrect || letter === effectiveCorrectLetter
             ? "This option matches the exact first-principles derivation."
             : "This distractor arises from a common algebraic or statistical formula substitution error.");
 
@@ -735,7 +823,8 @@
             class="q-option-btn ${stateClass}"
             data-qid="${q.id}"
             data-letter="${letter}"
-            data-is-correct="${Boolean(opt.isCorrect || letter === q.correctLetter)}"
+            data-orig-index="${opt.origIndex}"
+            data-is-correct="${Boolean(opt.isCorrect || letter === effectiveCorrectLetter)}"
             data-distractor-reason="${encodeURIComponent(distractorExplanation)}"
           >
             <div class="opt-key-badges">
@@ -745,7 +834,7 @@
             <div class="opt-content-wrap">
               <div class="opt-text">${renderMathText(opt.text)}</div>
               ${
-                qState.submitted && !(opt.isCorrect || letter === q.correctLetter)
+                qState.submitted && !(opt.isCorrect || letter === effectiveCorrectLetter)
                   ? `<div class="opt-distractor-drawer">
                        <strong>Why Option ${letter} is Wrong:</strong> ${renderMathText(distractorExplanation)}
                      </div>`
@@ -766,7 +855,7 @@
               <span>${
                 qState.isCorrect
                   ? "✓ Correct! Step-by-Step First-Principles Breakdown"
-                  : `✗ Incorrect (Correct Answer: Option ${q.correctLetter}) — Full Step-by-Step Breakdown`
+                  : `✗ Incorrect (Correct Answer: Option ${effectiveCorrectLetter}) — Full Step-by-Step Breakdown`
               }</span>
             </div>
             <span class="q-badge q-badge-chapter">Ch ${q.chapter} • ${q.subtopic}</span>
@@ -779,7 +868,7 @@
               : ""
           }
           <ol class="sol-steps-list">
-            ${(q.solutionSteps || [])
+            ${eff.solutionSteps
               .map(
                 (step, sIdx) => `
                   <li class="sol-step-item">
@@ -801,6 +890,7 @@
           <span class="q-badge q-badge-chapter">Chapter ${q.chapter}</span>
           <span class="q-badge q-badge-topic">${q.subtopic}</span>
           <span class="q-badge q-badge-diff-${q.difficulty || "Medium"}">${q.difficulty || "Medium"}</span>
+          ${state.shuffleOptions ? `<span class="q-badge q-badge-topic">⇄ Shuffled</span>` : ""}
         </div>
         <span class="text-muted" style="font-size:0.78rem;font-family:var(--font-mono)">ID: ${q.id}</span>
       </div>
@@ -825,7 +915,7 @@
           ${
             !qState.submitted
               ? `<button type="button" class="btn-primary btn-submit-answer" data-qid="${q.id}" ${
-                  !qState.selectedLetter ? "disabled" : ""
+                  !displayedSelectedLetter ? "disabled" : ""
                 }>Submit Answer (Enter)</button>`
               : `<button type="button" class="btn-secondary btn-retry-question" data-qid="${q.id}">Retry Question</button>
                  ${
@@ -855,7 +945,7 @@
       activeCard.innerHTML = `
         <div style="text-align:center;padding:40px 20px;">
           <h3>No questions match your current filter criteria</h3>
-          <p class="text-muted" style="margin-top:8px;">Try selecting "All (Ch 2–12)" or clearing the search box.</p>
+          <p class="text-muted" style="margin-top:8px;">Try selecting "All (Ch 2–11)" or clearing the search box.</p>
         </div>
       `;
       if (minimapGrid) minimapGrid.innerHTML = "";
@@ -906,10 +996,13 @@
     bindQuestionCardEvents();
   }
 
-  function selectOptionOnly(qId, letter) {
+  function selectOptionOnly(qId, letter, origIndex) {
     const qState = getQuestionState(qId);
     if (qState.submitted) return;
     qState.selectedLetter = letter;
+    if (origIndex !== undefined && origIndex !== null) {
+      qState.selectedOrigIndex = Number(origIndex);
+    }
     saveProgress();
     renderActiveQuestionView();
   }
@@ -920,12 +1013,22 @@
     const qState = getQuestionState(qId);
     if (qState.submitted) return;
 
-    const chosen = explicitLetter || qState.selectedLetter;
+    const eff = getEffectiveQuestionData(q);
+    const chosen =
+      explicitLetter ||
+      (qState.selectedOrigIndex !== undefined && qState.selectedOrigIndex !== null
+        ? (eff.options.find((o) => o.origIndex === qState.selectedOrigIndex)?.letter || qState.selectedLetter)
+        : qState.selectedLetter);
     if (!chosen) return;
 
-    qState.selectedLetter = chosen;
+    const chosenOpt = eff.options.find((o) => o.letter.toUpperCase() === chosen.toUpperCase());
+    qState.selectedLetter = chosen.toUpperCase();
+    qState.selectedOrigIndex = chosenOpt ? chosenOpt.origIndex : null;
     qState.submitted = true;
-    qState.isCorrect = chosen.toUpperCase() === String(q.correctLetter).toUpperCase();
+    qState.isCorrect = Boolean(
+      (chosenOpt && chosenOpt.isCorrect) ||
+      chosen.toUpperCase() === String(eff.correctLetter).toUpperCase()
+    );
 
     if (qState.isCorrect) {
       state.streak += 1;
@@ -941,6 +1044,7 @@
   function retryQuestion(qId) {
     const qState = getQuestionState(qId);
     qState.selectedLetter = null;
+    qState.selectedOrigIndex = null;
     qState.submitted = false;
     qState.isCorrect = false;
     saveProgress();
@@ -1014,9 +1118,10 @@
       btn.addEventListener("click", () => {
         const qId = btn.getAttribute("data-qid");
         const letter = btn.getAttribute("data-letter");
+        const origIdx = btn.getAttribute("data-orig-index");
         const qState = getQuestionState(qId);
         if (!qState.submitted) {
-          selectOptionOnly(qId, letter);
+          selectOptionOnly(qId, letter, origIdx);
         }
       });
 
@@ -1106,7 +1211,8 @@
     const activeQ = state.filteredQuestions[state.currentIndex];
     if (!activeQ) return;
     const qState = getQuestionState(activeQ.id);
-    const options = activeQ.options || [];
+    const eff = getEffectiveQuestionData(activeQ);
+    const options = eff.options || [];
 
     // 1. Number keys 1..6: Select option A..F without submitting
     if (/^[1-6]$/.test(evt.key)) {
@@ -1114,7 +1220,7 @@
       if (idx < options.length && !qState.submitted) {
         evt.preventDefault();
         const letter = options[idx].letter || String.fromCharCode(65 + idx);
-        selectOptionOnly(activeQ.id, letter);
+        selectOptionOnly(activeQ.id, letter, options[idx].origIndex);
       }
       return;
     }
@@ -1135,7 +1241,7 @@
     // 3. Enter key: Submit if option selected & not submitted; otherwise Advance to Next Question
     if (evt.key === "Enter") {
       evt.preventDefault();
-      if (!qState.submitted && qState.selectedLetter) {
+      if (!qState.submitted && (qState.selectedLetter || qState.selectedOrigIndex !== null)) {
         submitSelectedOption(activeQ.id);
       } else if (qState.submitted) {
         advanceToNextQuestion();
@@ -1512,7 +1618,7 @@
     const obsVal = obsEl && obsEl.value !== "" ? parseFloat(obsEl.value) : null;
 
     if (df1Wrap) df1Wrap.classList.toggle("hidden", dist === "z");
-    if (df2Wrap) df2Wrap.classList.toggle("hidden", dist !== "f");
+    if (df2Wrap) df2Wrap.classList.add("hidden");
 
     let critTextLatex = "";
     let ruleLatex = "";
@@ -1537,7 +1643,7 @@
         critTextLatex = `-z_{\\alpha} = -z_{${alpha.toFixed(2)}} = ${c.toFixed(3)}`;
         ruleLatex = `\\text{Reject } H_0 \\text{ if } z_{\\text{calc}} < ${c.toFixed(3)}`;
       }
-    } else if (dist === "t") {
+    } else {
       if (tail === "two") {
         const c = tInvUpper(alpha / 2, df1);
         leftCrit = -c;
@@ -1555,30 +1661,6 @@
         critTextLatex = `-t_{\\alpha, \\nu} = -t_{${alpha.toFixed(2)}, ${df1}} = ${c.toFixed(3)}`;
         ruleLatex = `\\text{Reject } H_0 \\text{ if } t_{\\text{calc}} < ${c.toFixed(3)}`;
       }
-    } else if (dist === "chi2") {
-      if (tail === "two") {
-        const cLow = chi2InvUpper(1 - alpha / 2, df1);
-        const cHigh = chi2InvUpper(alpha / 2, df1);
-        leftCrit = cLow;
-        rightCrit = cHigh;
-        critTextLatex = `\\chi^2_{1-\\alpha/2, ${df1}} = ${cLow.toFixed(3)}, \\quad \\chi^2_{\\alpha/2, ${df1}} = ${cHigh.toFixed(3)}`;
-        ruleLatex = `\\text{Reject } H_0 \\text{ if } \\chi^2 < ${cLow.toFixed(3)} \\text{ or } \\chi^2 > ${cHigh.toFixed(3)}`;
-      } else if (tail === "right") {
-        const cHigh = chi2InvUpper(alpha, df1);
-        rightCrit = cHigh;
-        critTextLatex = `\\chi^2_{${alpha.toFixed(2)}, ${df1}} = ${cHigh.toFixed(3)}`;
-        ruleLatex = `\\text{Reject } H_0 \\text{ if } \\chi^2_{\\text{calc}} > ${cHigh.toFixed(3)}`;
-      } else {
-        const cLow = chi2InvUpper(1 - alpha, df1);
-        leftCrit = cLow;
-        critTextLatex = `\\chi^2_{${(1 - alpha).toFixed(2)}, ${df1}} = ${cLow.toFixed(3)}`;
-        ruleLatex = `\\text{Reject } H_0 \\text{ if } \\chi^2_{\\text{calc}} < ${cLow.toFixed(3)}`;
-      }
-    } else if (dist === "f") {
-      const cHigh = fInvUpper(tail === "two" ? alpha / 2 : alpha, df1, df2);
-      rightCrit = cHigh;
-      critTextLatex = `F_{${(tail === "two" ? alpha / 2 : alpha).toFixed(3)}, ${df1}, ${df2}} = ${cHigh.toFixed(3)}`;
-      ruleLatex = `\\text{Reject } H_0 \\text{ if } F_{\\text{calc}} > ${cHigh.toFixed(3)}`;
     }
 
     if (obsVal !== null && !Number.isNaN(obsVal)) {
@@ -1611,13 +1693,6 @@
     const peakHeight = 118;
 
     let xMin = -3.8, xMax = 3.8;
-    if (dist === "chi2") {
-      xMin = 0;
-      xMax = Math.max(df1 * 2.4, (rightCrit || df1) * 1.35, 12);
-    } else if (dist === "f") {
-      xMin = 0;
-      xMax = Math.max((rightCrit || 3.0) * 1.45, 5.0);
-    }
 
     function toSvgX(val) {
       const clamped = Math.max(xMin, Math.min(xMax, val));
@@ -1627,20 +1702,8 @@
     function rawDensity(x) {
       if (dist === "z") {
         return Math.exp(-0.5 * x * x);
-      } else if (dist === "t") {
-        return Math.pow(1 + (x * x) / df1, -0.5 * (df1 + 1));
-      } else if (dist === "chi2") {
-        if (x <= 0) return 0;
-        const k = Math.max(2.2, df1);
-        const mode = k - 2;
-        return Math.pow(x / mode, 0.5 * k - 1) * Math.exp(-0.5 * (x - mode));
-      } else {
-        if (x <= 0) return 0;
-        const d1 = Math.max(3, df1), d2 = Math.max(3, df2);
-        const mode = ((d1 - 2) / d1) * (d2 / (d2 + 2));
-        const ratio = x / Math.max(0.2, mode);
-        return Math.pow(ratio, 0.5 * d1 - 1) * Math.pow((d2 + d1 * mode) / (d2 + d1 * x), 0.5 * (d1 + d2));
       }
+      return Math.pow(1 + (x * x) / df1, -0.5 * (df1 + 1));
     }
 
     const steps = 90;
@@ -1701,7 +1764,7 @@
       `;
     }
 
-    const centerVal = dist === "z" || dist === "t" ? 0 : dist === "chi2" ? df1 : 1;
+    const centerVal = 0;
     const centerX = toSvgX(centerVal);
 
     svgBox.innerHTML = `
@@ -1722,43 +1785,68 @@
     const container = document.getElementById("lookup-table-container");
     if (!container) return;
 
-    if (state.activeLookupTable === "z") {
-      const rows = [];
-      for (let r = 0; r <= 34; r++) {
+    if (state.activeLookupTable !== "t") {
+      const posRows = [];
+      for (let r = 0; r <= 30; r++) {
         const base = r / 10;
         const cells = [];
         for (let c = 0; c <= 9; c++) {
           const z = base + c / 100;
-          // Standard NWU/Elementary Statistical Methods Z table gives P(0 < Z < z) or P(Z <= z); let's display P(Z <= z) and note P(0 < Z < z) = P(Z <= z) - 0.5000
           cells.push(`<td>${normCDF(z).toFixed(4)}</td>`);
         }
-        rows.push(`<tr><td>${base.toFixed(1)}</td>${cells.join("")}</tr>`);
+        posRows.push(`<tr><td>${base.toFixed(1)}</td>${cells.join("")}</tr>`);
       }
+
+      const negRows = [];
+      for (let r = 30; r >= 0; r--) {
+        const baseLabel = r === 0 ? "-0.0" : `-${(r / 10).toFixed(1)}`;
+        const base = -(r / 10);
+        const cells = [];
+        for (let c = 0; c <= 9; c++) {
+          const z = base - c / 100;
+          cells.push(`<td>${normCDF(z).toFixed(4)}</td>`);
+        }
+        negRows.push(`<tr><td>${baseLabel}</td>${cells.join("")}</tr>`);
+      }
+
       container.innerHTML = `
         <p class="text-muted" style="margin-bottom:10px;font-size:0.84rem;">
-          <strong>Table A — Standard Normal Cumulative Probability $\\Phi(z) = P(Z \\le z)$:</strong>
-          Note: For half-table area $P(0 < Z < z)$, subtract $0.5000$ from the table entry. Common critical values: $z_{0.10} = 1.282$, $z_{0.05} = 1.645$, $z_{0.025} = 1.960$, $z_{0.01} = 2.326$, $z_{0.005} = 2.576$.
+          <strong>Table A — Standard Normal Cumulative Probabilities $P(Z \\le z)$ (Positive &amp; Negative $Z$ Tables, STTN122 2026 Format):</strong>
+          Common critical values: $z_{0.10} = 1.282$, $z_{0.05} = 1.645$, $z_{0.025} = 1.960$, $z_{0.01} = 2.326$, $z_{0.005} = 2.576$.
         </p>
+        <h4 style="margin:8px 0 6px;font-size:0.92rem;color:var(--accent-primary);">Cumulative Probabilities for Positive $z$ Values ($z \\ge 0$)</h4>
+        <div class="lookup-table-scroll" style="margin-bottom:18px;">
+          <table class="stat-lookup-table">
+            <thead>
+              <tr>
+                <th>z</th>
+                <th>0.00</th><th>0.01</th><th>0.02</th><th>0.03</th><th>0.04</th>
+                <th>0.05</th><th>0.06</th><th>0.07</th><th>0.08</th><th>0.09</th>
+              </tr>
+            </thead>
+            <tbody>${posRows.join("")}</tbody>
+          </table>
+        </div>
+        <h4 style="margin:8px 0 6px;font-size:0.92rem;color:var(--accent-primary);">Cumulative Probabilities for Negative $z$ Values ($z \\le 0$)</h4>
         <div class="lookup-table-scroll">
           <table class="stat-lookup-table">
             <thead>
               <tr>
                 <th>z</th>
-                <th>.00</th><th>.01</th><th>.02</th><th>.03</th><th>.04</th>
-                <th>.05</th><th>.06</th><th>.07</th><th>.08</th><th>.09</th>
+                <th>0.00</th><th>0.01</th><th>0.02</th><th>0.03</th><th>0.04</th>
+                <th>0.05</th><th>0.06</th><th>0.07</th><th>0.08</th><th>0.09</th>
               </tr>
             </thead>
-            <tbody>${rows.join("")}</tbody>
+            <tbody>${negRows.join("")}</tbody>
           </table>
         </div>
       `;
-    } else if (state.activeLookupTable === "t") {
+    } else {
       const dfs = [
         1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
         21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 35, 40, 50, 60, 80, 100, 120
       ];
       const alphas = [0.10, 0.05, 0.025, 0.01, 0.005];
-      // Exact benchmark overrides for very small df (1..5)
       const exactSmallT = {
         1: [3.078, 6.314, 12.706, 31.821, 63.657],
         2: [1.886, 2.920, 4.303, 6.965, 9.925],
@@ -1793,61 +1881,9 @@
           </table>
         </div>
       `;
-    } else if (state.activeLookupTable === "chi2") {
-      const dfs = [
-        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
-        22, 24, 25, 26, 28, 30, 40, 50, 60, 80, 100
-      ];
-      const alphas = [0.995, 0.99, 0.975, 0.95, 0.90, 0.10, 0.05, 0.025, 0.01, 0.005];
-      const rows = dfs.map((df) => {
-        return `<tr><td>${df}</td>${alphas
-          .map((a) => `<td>${chi2InvUpper(a, df).toFixed(3)}</td>`)
-          .join("")}</tr>`;
-      });
-      container.innerHTML = `
-        <p class="text-muted" style="margin-bottom:10px;font-size:0.84rem;">
-          <strong>Table C — Chi-Square ($\\chi^2_{\\alpha, \\nu}$) Critical Values</strong> such that upper-tail area $P(\\chi^2_\\nu > \\chi^2_{\\alpha,\\nu}) = \\alpha$.
-        </p>
-        <div class="lookup-table-scroll">
-          <table class="stat-lookup-table">
-            <thead>
-              <tr>
-                <th>df (ν)</th>
-                <th>0.995</th><th>0.990</th><th>0.975</th><th>0.950</th><th>0.900</th>
-                <th>0.100</th><th>0.050</th><th>0.025</th><th>0.010</th><th>0.005</th>
-              </tr>
-            </thead>
-            <tbody>${rows.join("")}</tbody>
-          </table>
-        </div>
-      `;
-    } else if (state.activeLookupTable === "f") {
-      const df1List = [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 24, 30];
-      const df2List = [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 18, 20, 24, 30, 40, 60, 120];
-      const rows = df2List.map((d2) => {
-        return `<tr><td>${d2}</td>${df1List
-          .map((d1) => `<td>${fInvUpper(0.05, d1, d2).toFixed(2)}</td>`)
-          .join("")}</tr>`;
-      });
-      container.innerHTML = `
-        <p class="text-muted" style="margin-bottom:10px;font-size:0.84rem;">
-          <strong>Table D — $F$-Distribution Upper $5\\%$ Critical Values ($F_{0.05, \\nu_1, \\nu_2}$):</strong> Columns = Numerator $\\nu_1$, Rows = Denominator $\\nu_2$. (Use the interactive calculator above for $\\alpha = 0.01$ or any custom $\\nu_1, \\nu_2$.)
-        </p>
-        <div class="lookup-table-scroll">
-          <table class="stat-lookup-table">
-            <thead>
-              <tr>
-                <th>ν₂ \\ ν₁</th>
-                ${df1List.map((d1) => `<th>${d1}</th>`).join("")}
-              </tr>
-            </thead>
-            <tbody>${rows.join("")}</tbody>
-          </table>
-        </div>
-      `;
     }
-    container.querySelectorAll("p").forEach((p) => {
-      p.innerHTML = renderMathText(p.innerHTML);
+    container.querySelectorAll("p, h4").forEach((el) => {
+      el.innerHTML = renderMathText(el.innerHTML);
     });
   }
 
@@ -1976,6 +2012,19 @@
       randBtn.addEventListener("click", () => {
         if (state.filteredQuestions.length <= 1) return;
         state.currentIndex = Math.floor(Math.random() * state.filteredQuestions.length);
+        renderActiveQuestionView();
+      });
+    }
+
+    const shufOptBtn = document.getElementById("btn-shuffle-options");
+    if (shufOptBtn) {
+      shufOptBtn.addEventListener("click", () => {
+        state.shuffleOptions = !state.shuffleOptions;
+        if (state.shuffleOptions) {
+          state.shuffledOrders = {};
+        }
+        shufOptBtn.textContent = state.shuffleOptions ? "⇄ Shuffle Options: On" : "⇄ Shuffle Options: Off";
+        shufOptBtn.classList.toggle("active", state.shuffleOptions);
         renderActiveQuestionView();
       });
     }
