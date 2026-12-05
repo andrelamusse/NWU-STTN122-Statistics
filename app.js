@@ -17,14 +17,30 @@
     searchQuery: "",
 
     // Question Bank Filters & Fast-Key State
+    sessionMode: "practice", // "practice" | "exam"
     sourcePaperFilter: "all",
     difficultyFilter: "all",
     statusFilter: "all",
     questionMode: "focus",   // "focus" | "list"
+    showGrid: false,
     shuffleOptions: false,
     shuffledOrders: {},      // { [questionId]: number[] (permutation of original option indices) }
     filteredQuestions: [],
     currentIndex: 0,
+
+    // Exam Simulation Mode State (Grades at End)
+    examPreset: "blueprint35",
+    examQuestions: [],
+    examAnswers: {},         // { [questionId]: { selectedLetter, selectedOrigIndex, flagged } }
+    examSubmitted: false,
+    examElapsedSec: 0,
+    examTimerId: null,
+    examReviewFilter: "all", // "all" | "wrong"
+
+    // Side Reference Drawer State (Formulae Sheet & Z/t Tables)
+    refDrawerOpen: false,
+    refDrawerTab: "formulae", // "formulae" | "zpos" | "zneg" | "t"
+    refDrawerWide: false,
 
     // Per-question user interaction state:
     // { [questionId]: { selectedLetter: "A"|null, selectedOrigIndex: number|null, submitted: boolean, isCorrect: boolean, bookmarked: boolean } }
@@ -239,19 +255,7 @@
     if (!svgHTML) return "";
     return `
       <div class="svg-showcase-panel">
-        <div class="svg-toolbar">
-          <span class="svg-toolbar-label">
-            <span>📐 Mathematical Vector Graph</span>
-            <span class="text-muted">• Click graph or use controls to scale</span>
-          </span>
-          <div class="svg-toolbar-actions">
-            <button type="button" class="svg-zoom-btn active" data-svg-scale="100">100%</button>
-            <button type="button" class="svg-zoom-btn" data-svg-scale="130">130%</button>
-            <button type="button" class="svg-zoom-btn" data-svg-scale="165">165%</button>
-            <button type="button" class="svg-zoom-btn" data-svg-scale="200">200%</button>
-            <button type="button" class="svg-expand-btn" title="Open Fullscreen Vector Graph Inspector">🔍 Fullscreen</button>
-          </div>
-        </div>
+        <button type="button" class="svg-expand-corner-btn svg-expand-btn" title="Open Fullscreen Vector Inspector (Up to 300% Zoom)">🔍 Zoom</button>
         <div class="svg-viewport">
           <div class="svg-stage">${svgHTML}</div>
         </div>
@@ -774,16 +778,115 @@
     };
   }
 
+  const EXAM_BLUEPRINT_COUNTS = { 2: 4, 3: 4, 4: 1, 5: 4, 6: 6, 7: 3, 8: 4, 9: 3, 10: 3, 11: 3 };
+
+  function buildExamQuestions(preset) {
+    const allQ = window.STTN122_QUESTIONS || [];
+    if (preset === "paper2026") {
+      return allQ
+        .filter((q) => q.id.startsWith("2026-1ST-"))
+        .sort((a, b) => a.id.localeCompare(b.id));
+    }
+    if (preset === "paper2024") {
+      return allQ
+        .filter((q) => q.id.startsWith("DEC2024-"))
+        .sort((a, b) => a.id.localeCompare(b.id));
+    }
+    if (preset === "filtered" && state.filteredQuestions.length > 0) {
+      return state.filteredQuestions.slice();
+    }
+    // Full 35-Q proportional sample matching exact 2026 1st Opp chapter split
+    const picked = [];
+    Object.keys(EXAM_BLUEPRINT_COUNTS)
+      .map(Number)
+      .sort((a, b) => a - b)
+      .forEach((ch) => {
+        const need = EXAM_BLUEPRINT_COUNTS[ch];
+        const pool = allQ.filter((q) => q.chapter === ch).slice();
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = pool[i];
+          pool[i] = pool[j];
+          pool[j] = tmp;
+        }
+        picked.push(...pool.slice(0, need));
+      });
+    return picked;
+  }
+
+  function formatDurationMMSS(totalSec) {
+    const mins = Math.floor(totalSec / 60);
+    const secs = totalSec % 60;
+    return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+  }
+
+  function stopExamTimer() {
+    if (state.examTimerId) {
+      clearInterval(state.examTimerId);
+      state.examTimerId = null;
+    }
+  }
+
+  function startExamTimer() {
+    stopExamTimer();
+    state.examTimerId = setInterval(() => {
+      if (state.sessionMode === "exam" && !state.examSubmitted) {
+        state.examElapsedSec += 1;
+        const tChip = document.getElementById("exam-timer-chip");
+        if (tChip) tChip.textContent = `⏱ ${formatDurationMMSS(state.examElapsedSec)}`;
+      }
+    }, 1000);
+  }
+
+  function startNewExam(presetOverride) {
+    if (presetOverride) state.examPreset = presetOverride;
+    state.examQuestions = buildExamQuestions(state.examPreset);
+    state.examAnswers = {};
+    state.examSubmitted = false;
+    state.examElapsedSec = 0;
+    state.examReviewFilter = "all";
+    state.currentIndex = 0;
+    startExamTimer();
+    renderActiveQuestionView();
+  }
+
+  function getActiveQuestionList() {
+    if (state.sessionMode === "exam") {
+      if (!state.examQuestions.length) {
+        state.examQuestions = buildExamQuestions(state.examPreset);
+      }
+      if (state.examSubmitted && state.examReviewFilter === "wrong") {
+        return state.examQuestions.filter((q) => {
+          const ans = state.examAnswers[q.id];
+          const eff = getEffectiveQuestionData(q);
+          return !ans || !ans.selectedLetter || ans.selectedLetter !== eff.correctLetter;
+        });
+      }
+      return state.examQuestions;
+    }
+    return state.filteredQuestions;
+  }
+
   function buildQuestionCardHTML(q, isFocusMode) {
-    const qState = getQuestionState(q.id);
+    const isExam = state.sessionMode === "exam";
     const eff = getEffectiveQuestionData(q);
     const options = eff.options;
     const effectiveCorrectLetter = eff.correctLetter;
 
+    const rawState = isExam
+      ? (state.examAnswers[q.id] || { selectedLetter: null, selectedOrigIndex: null, flagged: false })
+      : getQuestionState(q.id);
+    const isSubmitted = isExam ? state.examSubmitted : Boolean(rawState.submitted);
+
     const displayedSelectedLetter =
-      qState.selectedOrigIndex !== undefined && qState.selectedOrigIndex !== null
-        ? (options.find((o) => o.origIndex === qState.selectedOrigIndex)?.letter || qState.selectedLetter)
-        : qState.selectedLetter;
+      rawState.selectedOrigIndex !== undefined && rawState.selectedOrigIndex !== null
+        ? (options.find((o) => o.origIndex === rawState.selectedOrigIndex)?.letter || rawState.selectedLetter)
+        : rawState.selectedLetter;
+
+    const isAnswerCorrect = Boolean(
+      displayedSelectedLetter &&
+      displayedSelectedLetter.toUpperCase() === String(effectiveCorrectLetter).toUpperCase()
+    );
 
     const optionsHTML = options
       .map((opt, idx) => {
@@ -793,10 +896,10 @@
         let stateClass = "";
         let statusPill = "";
 
-        if (!qState.submitted) {
+        if (!isSubmitted) {
           if (isSelected) {
             stateClass = "selected-pending";
-            statusPill = `<span class="opt-status-pill">Selected • Press Enter</span>`;
+            statusPill = `<span class="opt-status-pill">${isExam ? "Selected" : "Selected • Press Enter"}</span>`;
           }
         } else {
           stateClass = "submitted-lock ";
@@ -805,10 +908,10 @@
             statusPill = `<span class="opt-status-pill opt-status-correct">✓ Correct Answer</span>`;
           } else if (isSelected) {
             stateClass += "state-wrong-picked";
-            statusPill = `<span class="opt-status-pill opt-status-your-wrong">✗ Your Pick (Hover/See Trap)</span>`;
+            statusPill = `<span class="opt-status-pill opt-status-your-wrong">✗ Your Pick</span>`;
           } else {
             stateClass += "state-distractor-post";
-            statusPill = `<span class="opt-status-pill opt-status-hover-hint">Why Wrong? (Hover)</span>`;
+            statusPill = `<span class="opt-status-pill opt-status-hover-hint">Why Wrong?</span>`;
           }
         }
 
@@ -835,7 +938,7 @@
             <div class="opt-content-wrap">
               <div class="opt-text">${renderMathText(opt.text)}</div>
               ${
-                qState.submitted && !(opt.isCorrect || letter === effectiveCorrectLetter)
+                isSubmitted && !(opt.isCorrect || letter === effectiveCorrectLetter)
                   ? `<div class="opt-distractor-drawer">
                        <strong>Why Option ${letter} is Wrong:</strong> ${renderMathText(distractorExplanation)}
                      </div>`
@@ -848,15 +951,17 @@
       })
       .join("");
 
-    const solutionHTML = qState.submitted
+    const solutionHTML = isSubmitted
       ? `
         <div class="solution-breakdown-panel" id="solution-breakdown-${q.id}">
           <div class="sol-header">
             <div class="sol-title">
               <span>${
-                qState.isCorrect
+                isAnswerCorrect
                   ? "✓ Correct! Step-by-Step First-Principles Breakdown"
-                  : `✗ Incorrect (Correct Answer: Option ${effectiveCorrectLetter}) — Full Step-by-Step Breakdown`
+                  : isExam && !displayedSelectedLetter
+                  ? `○ Unanswered (Correct Answer: Option ${effectiveCorrectLetter}) — Step-by-Step Breakdown`
+                  : `✗ Incorrect (Correct Answer: Option ${effectiveCorrectLetter}) — Step-by-Step Breakdown`
               }</span>
             </div>
             <span class="q-badge q-badge-chapter">Ch ${q.chapter} • ${q.subtopic}</span>
@@ -884,17 +989,73 @@
       `
       : "";
 
-    return `
-      <div class="q-meta-bar">
+    const metaBadgesHTML = isExam && !state.examSubmitted
+      ? `
+        <div class="q-badges">
+          <span class="q-badge q-badge-source">Exam Question ${state.currentIndex + 1}</span>
+          ${rawState.flagged ? `<span class="q-badge q-badge-diff-Medium">⚑ Flagged for Review</span>` : ""}
+        </div>
+        <span class="text-muted" style="font-size:0.78rem;font-family:var(--font-mono)">[2 marks]</span>
+      `
+      : `
         <div class="q-badges">
           <span class="q-badge q-badge-source">${q.sourcePaper} • ${q.questionNumber || q.id}</span>
           <span class="q-badge q-badge-chapter">Chapter ${q.chapter}</span>
           <span class="q-badge q-badge-topic">${q.subtopic}</span>
           <span class="q-badge q-badge-diff-${q.difficulty || "Medium"}">${q.difficulty || "Medium"}</span>
-          ${state.shuffleOptions ? `<span class="q-badge q-badge-topic">⇄ Shuffled</span>` : ""}
         </div>
         <span class="text-muted" style="font-size:0.78rem;font-family:var(--font-mono)">ID: ${q.id}</span>
-      </div>
+      `;
+
+    let actionBarHTML = "";
+    if (isExam) {
+      if (!state.examSubmitted) {
+        actionBarHTML = `
+          <div class="q-fastkey-prompt">
+            Press <kbd>1</kbd>–<kbd>${options.length}</kbd> or <kbd>A</kbd>–<kbd>${String.fromCharCode(64 + options.length)}</kbd> to mark your answer, then <kbd>Enter</kbd> / <kbd>→</kbd> for next. Feedback is revealed when you finish.
+          </div>
+          <div style="display:flex;gap:10px;">
+            <button type="button" class="btn-secondary btn-next-after-submit">Next Question →</button>
+          </div>
+        `;
+      } else {
+        actionBarHTML = `
+          <div class="q-fastkey-prompt">
+            Exam graded! Hover over any wrong option to inspect its calculation trap, or press <kbd>Enter</kbd> to review next.
+          </div>
+          <div style="display:flex;gap:10px;">
+            <button type="button" class="btn-primary btn-next-after-submit">Next Review Question →</button>
+          </div>
+        `;
+      }
+    } else {
+      actionBarHTML = `
+        <div class="q-fastkey-prompt">
+          ${
+            !isSubmitted
+              ? `Press <kbd>1</kbd>–<kbd>${options.length}</kbd> + <kbd>Enter</kbd>, or <kbd>A</kbd>–<kbd>${String.fromCharCode(64 + options.length)}</kbd> for instant feedback.`
+              : `Hover over any wrong option to inspect its trap, or press <kbd>Enter</kbd> for Next Question.`
+          }
+        </div>
+        <div style="display:flex;gap:10px;">
+          ${
+            !isSubmitted
+              ? `<button type="button" class="btn-primary btn-submit-answer" data-qid="${q.id}" ${
+                  !displayedSelectedLetter ? "disabled" : ""
+                }>Submit Answer (Enter)</button>`
+              : `<button type="button" class="btn-secondary btn-retry-question" data-qid="${q.id}">Retry</button>
+                 ${
+                   isFocusMode
+                     ? `<button type="button" class="btn-primary btn-next-after-submit">Next →</button>`
+                     : ""
+                 }`
+          }
+        </div>
+      `;
+    }
+
+    return `
+      <div class="q-meta-bar">${metaBadgesHTML}</div>
 
       <div class="q-stem">${renderMathText(q.stem)}</div>
 
@@ -904,32 +1065,77 @@
         ${optionsHTML}
       </div>
 
-      <div class="q-action-bar">
-        <div class="q-fastkey-prompt">
-          ${
-            !qState.submitted
-              ? `Press <kbd>1</kbd>–<kbd>${options.length}</kbd> to select then <kbd>Enter</kbd> to submit, or press <kbd>A</kbd>–<kbd>${String.fromCharCode(64 + options.length)}</kbd> for instant submit.`
-              : `Submitted! Hover over any wrong option to inspect its calculation trap, or press <kbd>Enter</kbd> for Next Question.`
-          }
-        </div>
-        <div style="display:flex;gap:10px;">
-          ${
-            !qState.submitted
-              ? `<button type="button" class="btn-primary btn-submit-answer" data-qid="${q.id}" ${
-                  !displayedSelectedLetter ? "disabled" : ""
-                }>Submit Answer (Enter)</button>`
-              : `<button type="button" class="btn-secondary btn-retry-question" data-qid="${q.id}">Retry Question</button>
-                 ${
-                   isFocusMode
-                     ? `<button type="button" class="btn-primary btn-next-after-submit">Next Question (Enter) →</button>`
-                     : ""
-                 }`
-          }
-        </div>
-      </div>
+      <div class="q-action-bar">${actionBarHTML}</div>
 
       ${solutionHTML}
     `;
+  }
+
+  function renderExamResultsBanner() {
+    const banner = document.getElementById("exam-results-banner");
+    if (!banner) return;
+    if (state.sessionMode !== "exam" || !state.examSubmitted) {
+      banner.classList.add("hidden");
+      banner.innerHTML = "";
+      return;
+    }
+
+    const total = state.examQuestions.length;
+    let correctCount = 0;
+    const byChapter = {};
+    state.examQuestions.forEach((q) => {
+      if (!byChapter[q.chapter]) byChapter[q.chapter] = { right: 0, total: 0 };
+      byChapter[q.chapter].total += 1;
+      const ans = state.examAnswers[q.id];
+      const eff = getEffectiveQuestionData(q);
+      if (ans && ans.selectedLetter && ans.selectedLetter === eff.correctLetter) {
+        correctCount += 1;
+        byChapter[q.chapter].right += 1;
+      }
+    });
+
+    const pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+    const wrongCount = total - correctCount;
+    const chChips = Object.keys(byChapter)
+      .map(Number)
+      .sort((a, b) => a - b)
+      .map((ch) => {
+        const d = byChapter[ch];
+        const ok = d.right === d.total;
+        return `<span class="exam-ch-chip" style="border-color:${ok ? "var(--success)" : "var(--border-strong)"};color:${ok ? "var(--success)" : "var(--text-primary)"};">Ch ${ch}: ${d.right}/${d.total}</span>`;
+      })
+      .join("");
+
+    banner.classList.remove("hidden");
+    banner.innerHTML = `
+      <div class="exam-results-top">
+        <div>
+          <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent-primary);">Exam Complete — Detailed Feedback Unlocked</div>
+          <div class="exam-score-big">${correctCount} / ${total} Correct (${pct}%) • ${correctCount * 2} / ${total * 2} Marks</div>
+          <div class="text-muted" style="font-size:0.84rem;">Time elapsed: ${formatDurationMMSS(state.examElapsedSec)} • Select any question below to inspect its step-by-step solution and distractor traps.</div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" class="btn-secondary btn-sm ${state.examReviewFilter === "all" ? "active" : ""}" id="btn-exam-review-all">All Questions (${total})</button>
+          <button type="button" class="btn-secondary btn-sm ${state.examReviewFilter === "wrong" ? "active" : ""}" id="btn-exam-review-wrong">Missed Only (${wrongCount})</button>
+          <button type="button" class="btn-primary btn-sm" id="btn-exam-restart-banner">Start New Exam</button>
+        </div>
+      </div>
+      <div class="exam-chapter-chips">${chChips}</div>
+    `;
+
+    document.getElementById("btn-exam-review-all")?.addEventListener("click", () => {
+      state.examReviewFilter = "all";
+      state.currentIndex = 0;
+      renderActiveQuestionView();
+    });
+    document.getElementById("btn-exam-review-wrong")?.addEventListener("click", () => {
+      state.examReviewFilter = "wrong";
+      state.currentIndex = 0;
+      renderActiveQuestionView();
+    });
+    document.getElementById("btn-exam-restart-banner")?.addEventListener("click", () => {
+      startNewExam();
+    });
   }
 
   function renderActiveQuestionView() {
@@ -937,16 +1143,43 @@
     const listContainer = document.getElementById("question-list-container");
     const activeCard = document.getElementById("active-question-card");
     const posIndicator = document.getElementById("q-position-indicator");
+    const minimapCard = document.getElementById("q-minimap-card");
     const minimapGrid = document.getElementById("q-minimap-grid");
+    const minimapLegend = document.getElementById("q-minimap-legend");
     const bookmarkBtn = document.getElementById("btn-bookmark-question");
+    const toggleGridBtn = document.getElementById("btn-toggle-grid");
+    const practiceBar = document.getElementById("practice-controls-bar");
+    const examBar = document.getElementById("exam-hud-bar");
+    const examAnsChip = document.getElementById("exam-answered-chip");
+    const submitExamBtn = document.getElementById("btn-submit-exam");
 
     if (!focusContainer || !listContainer || !activeCard) return;
 
-    if (state.filteredQuestions.length === 0) {
+    const isExam = state.sessionMode === "exam";
+    practiceBar?.classList.toggle("hidden", isExam);
+    examBar?.classList.toggle("hidden", !isExam);
+    document.getElementById("top-chapter-pills")?.classList.toggle("hidden", isExam && state.activeView === "questions");
+
+    if (isExam) {
+      const answeredCount = state.examQuestions.filter((q) => state.examAnswers[q.id]?.selectedLetter).length;
+      if (examAnsChip) examAnsChip.textContent = `${answeredCount} / ${state.examQuestions.length} Answered`;
+      if (submitExamBtn) {
+        submitExamBtn.textContent = state.examSubmitted ? "Exam Graded ✓" : "Finish & Grade Exam";
+        submitExamBtn.disabled = state.examSubmitted;
+      }
+      renderExamResultsBanner();
+    } else {
+      document.getElementById("exam-results-banner")?.classList.add("hidden");
+    }
+
+    const activeList = getActiveQuestionList();
+    if (state.currentIndex >= activeList.length) state.currentIndex = 0;
+
+    if (activeList.length === 0) {
       activeCard.innerHTML = `
         <div style="text-align:center;padding:40px 20px;">
-          <h3>No questions match your current filter criteria</h3>
-          <p class="text-muted" style="margin-top:8px;">Try selecting "All (Ch 2–11)" or clearing the search box.</p>
+          <h3>${isExam && state.examSubmitted && state.examReviewFilter === "wrong" ? "Perfect Score — No Missed Questions!" : "No questions match your current filter criteria"}</h3>
+          <p class="text-muted" style="margin-top:8px;">${isExam ? "Switch back to All Questions or start a new exam." : "Try selecting All (Ch 2–11) or clearing the search box."}</p>
         </div>
       `;
       if (minimapGrid) minimapGrid.innerHTML = "";
@@ -955,42 +1188,84 @@
       return;
     }
 
-    if (state.questionMode === "focus") {
+    const effectiveDisplayMode = isExam ? "focus" : state.questionMode;
+
+    if (effectiveDisplayMode === "focus") {
       focusContainer.classList.remove("hidden");
       listContainer.classList.add("hidden");
 
-      const q = state.filteredQuestions[state.currentIndex];
-      const qState = getQuestionState(q.id);
+      const q = activeList[state.currentIndex];
+      const rawSt = isExam ? (state.examAnswers[q.id] || {}) : getQuestionState(q.id);
 
       if (posIndicator) {
-        posIndicator.textContent = `Question ${state.currentIndex + 1} of ${state.filteredQuestions.length}`;
+        posIndicator.textContent = `Question ${state.currentIndex + 1} of ${activeList.length}`;
       }
       if (bookmarkBtn) {
-        bookmarkBtn.textContent = qState.bookmarked ? "★ Bookmarked" : "☆ Bookmark";
+        if (isExam) {
+          bookmarkBtn.textContent = rawSt.flagged ? "⚑ Flagged" : "⚐ Flag";
+        } else {
+          bookmarkBtn.textContent = rawSt.bookmarked ? "★ Saved" : "☆ Save";
+        }
       }
 
       activeCard.innerHTML = buildQuestionCardHTML(q, true);
 
-      // Render Minimap Grid
-      if (minimapGrid) {
-        minimapGrid.innerHTML = state.filteredQuestions
+      const showGridNow = isExam || state.showGrid;
+      minimapCard?.classList.toggle("hidden", !showGridNow);
+      if (toggleGridBtn) {
+        toggleGridBtn.classList.toggle("hidden", isExam);
+        toggleGridBtn.textContent = state.showGrid ? "Hide Grid ▴" : "Grid ▾";
+      }
+
+      if (minimapLegend) {
+        if (isExam && !state.examSubmitted) {
+          minimapLegend.innerHTML = `
+            <span class="legend-item"><i class="dot dot-current"></i> Current</span>
+            <span class="legend-item"><i class="dot dot-saved"></i> Marked</span>
+            <span class="legend-item"><i class="dot dot-unanswered"></i> Blank</span>
+          `;
+        } else {
+          minimapLegend.innerHTML = `
+            <span class="legend-item"><i class="dot dot-current"></i> Current</span>
+            <span class="legend-item"><i class="dot dot-correct"></i> Correct</span>
+            <span class="legend-item"><i class="dot dot-wrong"></i> Incorrect</span>
+            <span class="legend-item"><i class="dot dot-unanswered"></i> Blank</span>
+          `;
+        }
+      }
+
+      if (minimapGrid && showGridNow) {
+        minimapGrid.innerHTML = activeList
           .map((item, idx) => {
-            const st = getQuestionState(item.id);
             let cls = "minimap-btn";
             if (idx === state.currentIndex) cls += " current";
-            else if (st.submitted && st.isCorrect) cls += " answered-correct";
-            else if (st.submitted && !st.isCorrect) cls += " answered-wrong";
-            return `<button type="button" class="${cls}" data-qindex="${idx}" title="${item.sourcePaper} ${item.questionNumber}">${idx + 1}</button>`;
+            if (isExam) {
+              const ans = state.examAnswers[item.id];
+              const eff = getEffectiveQuestionData(item);
+              if (state.examSubmitted) {
+                if (idx !== state.currentIndex) {
+                  cls += ans && ans.selectedLetter === eff.correctLetter ? " answered-correct" : " answered-wrong";
+                }
+              } else if (ans && ans.selectedLetter && idx !== state.currentIndex) {
+                cls += " answered-saved";
+              }
+              if (ans && ans.flagged) cls += " flagged";
+            } else {
+              const st = getQuestionState(item.id);
+              if (idx !== state.currentIndex) {
+                if (st.submitted && st.isCorrect) cls += " answered-correct";
+                else if (st.submitted && !st.isCorrect) cls += " answered-wrong";
+              }
+            }
+            return `<button type="button" class="${cls}" data-qindex="${idx}">${idx + 1}</button>`;
           })
           .join("");
       }
     } else {
       focusContainer.classList.add("hidden");
       listContainer.classList.remove("hidden");
-      listContainer.innerHTML = state.filteredQuestions
-        .map(
-          (q) => `<article class="question-card">${buildQuestionCardHTML(q, false)}</article>`
-        )
+      listContainer.innerHTML = activeList
+        .map((q) => `<article class="question-card">${buildQuestionCardHTML(q, false)}</article>`)
         .join("");
     }
 
@@ -998,6 +1273,14 @@
   }
 
   function selectOptionOnly(qId, letter, origIndex) {
+    if (state.sessionMode === "exam") {
+      if (state.examSubmitted) return;
+      if (!state.examAnswers[qId]) state.examAnswers[qId] = { flagged: false };
+      state.examAnswers[qId].selectedLetter = letter;
+      state.examAnswers[qId].selectedOrigIndex = origIndex !== undefined && origIndex !== null ? Number(origIndex) : null;
+      renderActiveQuestionView();
+      return;
+    }
     const qState = getQuestionState(qId);
     if (qState.submitted) return;
     qState.selectedLetter = letter;
@@ -1006,6 +1289,16 @@
     }
     saveProgress();
     renderActiveQuestionView();
+  }
+
+  function submitFullExam() {
+    if (state.sessionMode !== "exam" || state.examSubmitted) return;
+    state.examSubmitted = true;
+    stopExamTimer();
+    hideDistractorTooltip();
+    state.currentIndex = 0;
+    renderActiveQuestionView();
+    document.getElementById("exam-results-banner")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
   function submitSelectedOption(qId, explicitLetter) {
@@ -1055,18 +1348,20 @@
   }
 
   function advanceToNextQuestion() {
-    if (state.filteredQuestions.length === 0) return;
+    const activeList = getActiveQuestionList();
+    if (activeList.length === 0) return;
     hideDistractorTooltip();
-    state.currentIndex = (state.currentIndex + 1) % state.filteredQuestions.length;
+    state.currentIndex = (state.currentIndex + 1) % activeList.length;
     renderActiveQuestionView();
   }
 
   function goToPrevQuestion() {
-    if (state.filteredQuestions.length === 0) return;
+    const activeList = getActiveQuestionList();
+    if (activeList.length === 0) return;
     hideDistractorTooltip();
     state.currentIndex =
-      (state.currentIndex - 1 + state.filteredQuestions.length) %
-      state.filteredQuestions.length;
+      (state.currentIndex - 1 + activeList.length) %
+      activeList.length;
     renderActiveQuestionView();
   }
 
@@ -1078,9 +1373,11 @@
     const qId = btn.getAttribute("data-qid");
     const letter = btn.getAttribute("data-letter");
     const isCorrect = btn.getAttribute("data-is-correct") === "true";
-    const qState = getQuestionState(qId);
+    const isSubmitted = state.sessionMode === "exam"
+      ? state.examSubmitted
+      : Boolean(getQuestionState(qId).submitted);
 
-    if (!qState.submitted || isCorrect) {
+    if (!isSubmitted || isCorrect) {
       hideDistractorTooltip();
       return;
     }
@@ -1120,8 +1417,10 @@
         const qId = btn.getAttribute("data-qid");
         const letter = btn.getAttribute("data-letter");
         const origIdx = btn.getAttribute("data-orig-index");
-        const qState = getQuestionState(qId);
-        if (!qState.submitted) {
+        const isLocked = state.sessionMode === "exam"
+          ? state.examSubmitted
+          : Boolean(getQuestionState(qId).submitted);
+        if (!isLocked) {
           selectOptionOnly(qId, letter, origIdx);
         }
       });
@@ -1206,15 +1505,60 @@
     if (isInputFocused) return;
     if (evt.ctrlKey || evt.altKey || evt.metaKey) return;
 
-    // Fast-Key Engine applies when in Question Bank Focus Mode
-    if (state.activeView !== "questions" || state.questionMode !== "focus") return;
-    if (state.filteredQuestions.length === 0) return;
+    // Shortcut F: Toggle Slide-Out Formulae & Z-Tables Side Panel anywhere
+    if ((evt.key === "f" || evt.key === "F")) {
+      evt.preventDefault();
+      toggleRefDrawer(state.refDrawerTab || "formulae");
+      return;
+    }
 
-    const activeQ = state.filteredQuestions[state.currentIndex];
+    // Fast-Key Engine applies when in Question Bank Focus Mode
+    if (state.activeView !== "questions") return;
+    const isExam = state.sessionMode === "exam";
+    if (!isExam && state.questionMode !== "focus") return;
+    const activeList = getActiveQuestionList();
+    if (activeList.length === 0) return;
+
+    const activeQ = activeList[state.currentIndex];
     if (!activeQ) return;
-    const qState = getQuestionState(activeQ.id);
     const eff = getEffectiveQuestionData(activeQ);
     const options = eff.options || [];
+
+    if (isExam) {
+      if (!state.examSubmitted && /^[1-6]$/.test(evt.key)) {
+        const idx = Number(evt.key) - 1;
+        if (idx < options.length) {
+          evt.preventDefault();
+          const letter = options[idx].letter || String.fromCharCode(65 + idx);
+          selectOptionOnly(activeQ.id, letter, options[idx].origIndex);
+        }
+        return;
+      }
+      if (!state.examSubmitted && /^[a-fA-F]$/.test(evt.key)) {
+        const targetLetter = evt.key.toUpperCase();
+        const matchingOpt = options.find(
+          (o, idx) => (o.letter || String.fromCharCode(65 + idx)).toUpperCase() === targetLetter
+        );
+        if (matchingOpt) {
+          evt.preventDefault();
+          selectOptionOnly(activeQ.id, targetLetter, matchingOpt.origIndex);
+        }
+        return;
+      }
+      if (evt.key === "Enter" || evt.key === "ArrowRight") {
+        evt.preventDefault();
+        advanceToNextQuestion();
+        return;
+      }
+      if (evt.key === "ArrowLeft") {
+        evt.preventDefault();
+        goToPrevQuestion();
+        return;
+      }
+      return;
+    }
+
+    const qState = getQuestionState(activeQ.id);
 
     // 1. Number keys 1..6: Select option A..F without submitting
     if (/^[1-6]$/.test(evt.key)) {
@@ -1886,6 +2230,165 @@
   }
 
   // --------------------------------------------------------------------------
+  // 8B. ALWAYS-ACCESSIBLE SIDE REFERENCE PANEL (FORMULAE SHEET & Z/t TABLES)
+  // --------------------------------------------------------------------------
+  const OFFICIAL_EXAM_FORMULAE = [
+    { group: "Descriptive Location (Ch 4)", tex: "\\bar{x} = \\frac{1}{n}\\sum_{i=1}^n x_i, \\quad \\bar{x} = \\frac{1}{n}\\sum_{i=1}^k f_i x_i, \\quad \\bar{x} = \\frac{1}{n}\\sum_{i=1}^k f_i m_i" },
+    { group: "Sturges & Class Width (Ch 3)", tex: "k = 1 + 1.4\\ln(n), \\qquad w = \\frac{R}{k}, \\qquad R = x_{\\max} - x_{\\min}" },
+    { group: "Ungrouped Quantiles (Ch 4)", tex: "\\tilde{x}: \\frac{n+1}{2}\\text{ or }\\frac{n}{2}; \\quad q_1: \\frac{n+1}{4}\\text{ or }\\frac{n}{4}; \\quad q_3: \\frac{3(n+1)}{4}\\text{ or }\\frac{3n}{4}" },
+    { group: "Grouped / Ogive Interpolation", tex: "h^{\\text{th}} + b\\times\\big((h+1)^{\\text{th}} - h^{\\text{th}}\\big), \\qquad \\frac{P_2 - P_1}{T_2 - T_1} = \\frac{P - P_1}{T_g - T_1}" },
+    { group: "Spread, QD, Outliers & CV (Ch 5)", tex: "q_R = q_3 - q_1, \\quad q_d = \\frac{q_3 - q_1}{2}, \\quad V = \\frac{s}{\\bar{x}}\\times 100, \\quad q_1 - 1.5q_R, \\; q_3 + 1.5q_R" },
+    { group: "Sample Variance (Ungrouped & Grouped)", tex: "s^2 = \\frac{1}{n-1}\\left(\\sum_{i=1}^n x_i^2 - n\\bar{x}^2\\right), \\quad s^2 = \\frac{1}{n-1}\\left[\\sum_{i=1}^k f_i m_i^2 - n\\bar{x}^2\\right]" },
+    { group: "Correlation & Covariance (Ch 6)", tex: "r = \\frac{s_{xy}}{s_x s_y}, \\quad s_{xy} = \\frac{\\sum xy - \\frac{1}{n}\\sum x\\sum y}{n-1}, \\quad R^2 = r^2" },
+    { group: "Simple Regression (Ch 6)", tex: "b = \\frac{\\sum xy - \\frac{1}{n}\\sum x\\sum y}{\\sum x^2 - \\frac{1}{n}(\\sum x)^2}, \\quad a = \\bar{y} - b\\bar{x}, \\quad \\hat{y} = a + bx" },
+    { group: "Multiple Regression Adj R² (Ch 6)", tex: "R_a^2 = 1 - \\frac{n-1}{n-k-1}(1 - R^2)" },
+    { group: "Time-Series Zero-Sum (Ch 7)", tex: "a = \\bar{y}, \\qquad b = \\frac{\\sum xy}{\\sum x^2}, \\qquad \\hat{y} = a + bx" },
+    { group: "Sampling & Standardisation (Ch 2, 8)", tex: "n_\\ell = \\frac{N_\\ell}{N}\\times n, \\quad Z = \\frac{X - \\mu}{\\sigma}, \\quad Z = \\frac{\\bar{X} - \\mu}{\\sigma/\\sqrt{n}}, \\quad t = \\frac{\\bar{X} - \\mu}{S/\\sqrt{n}}" },
+    { group: "Confidence Intervals (Ch 9)", tex: "\\left[\\bar{X} \\pm Z(\\alpha/2)\\frac{S}{\\sqrt{n}}\\right], \\quad \\left[\\bar{X} \\pm t_{n-1}(\\alpha/2)\\frac{S}{\\sqrt{n}}\\right], \\quad \\left[\\hat{P} \\pm Z(\\alpha/2)\\sqrt{\\frac{\\hat{P}(1-\\hat{P})}{n}}\\right]" },
+    { group: "1-Pop Hypothesis Tests (Ch 10)", tex: "Z = \\frac{\\bar{X} - \\mu_0}{S/\\sqrt{n}} \\sim N(0,1), \\quad T = \\frac{\\bar{X} - \\mu_0}{S/\\sqrt{n}} \\sim t_{n-1}, \\quad Z = \\frac{\\hat{P} - \\pi_0}{\\sqrt{\\frac{\\pi_0(1-\\pi_0)}{n}}}" },
+    { group: "2-Pop Means & Pooled t (Ch 11)", tex: "Z = \\frac{\\bar{X}_1 - \\bar{X}_2}{\\sqrt{\\frac{S_1^2}{n_1} + \\frac{S_2^2}{n_2}}}, \\quad T = \\frac{\\bar{X}_1 - \\bar{X}_2}{S_p\\sqrt{\\frac{1}{n_1}+\\frac{1}{n_2}}} \\sim t_{n_1+n_2-2}, \\quad S_p = \\sqrt{\\frac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2}}" },
+    { group: "2-Pop Proportions Test (Ch 11)", tex: "Z = \\frac{\\hat{P}_1 - \\hat{P}_2}{\\sqrt{\\hat{P}(1-\\hat{P})\\left(\\frac{1}{n_1} + \\frac{1}{n_2}\\right)}} \\sim N(0,1), \\quad \\text{where } \\hat{P} = \\frac{X_1 + X_2}{n_1 + n_2}" }
+  ];
+
+  function buildZTableHTML(isPositive) {
+    const rows = [];
+    if (isPositive) {
+      for (let r = 0; r <= 30; r++) {
+        const base = r / 10;
+        const cells = [];
+        for (let c = 0; c <= 9; c++) {
+          const z = base + c / 100;
+          cells.push(`<td data-col="${c}" data-z="${z.toFixed(2)}">${normCDF(z).toFixed(4)}</td>`);
+        }
+        rows.push(`<tr><th>${base.toFixed(1)}</th>${cells.join("")}</tr>`);
+      }
+    } else {
+      for (let r = 30; r >= 0; r--) {
+        const baseLabel = r === 0 ? "-0.0" : `-${(r / 10).toFixed(1)}`;
+        const base = -(r / 10);
+        const cells = [];
+        for (let c = 0; c <= 9; c++) {
+          const z = base - c / 100;
+          const lbl = z === 0 ? "-0.00" : z.toFixed(2);
+          cells.push(`<td data-col="${c}" data-z="${lbl}">${normCDF(z).toFixed(4)}</td>`);
+        }
+        rows.push(`<tr><th>${baseLabel}</th>${cells.join("")}</tr>`);
+      }
+    }
+    return `
+      <div class="ref-z-readout" id="ref-z-readout">
+        Hover any table cell to read exact $P(Z \\le z)$ &amp; complement $P(Z > z)$.
+      </div>
+      <div class="lookup-table-scroll" style="max-height:none;">
+        <table class="stat-lookup-table ref-interactive-ztable">
+          <thead>
+            <tr>
+              <th>z</th>
+              <th>0.00</th><th>0.01</th><th>0.02</th><th>0.03</th><th>0.04</th>
+              <th>0.05</th><th>0.06</th><th>0.07</th><th>0.08</th><th>0.09</th>
+            </tr>
+          </thead>
+          <tbody>${rows.join("")}</tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function renderReferenceDrawerContent() {
+    const body = document.getElementById("ref-drawer-body");
+    if (!body) return;
+
+    document.querySelectorAll(".ref-drawer-tab, .ref-dock-tab").forEach((el) => {
+      el.classList.toggle("active", state.refDrawerOpen && el.getAttribute("data-ref-tab") === state.refDrawerTab);
+    });
+
+    if (state.refDrawerTab === "formulae") {
+      body.innerHTML = `
+        <div style="margin-bottom:10px;">
+          <div style="font-size:0.95rem;font-weight:800;color:var(--text-primary);">Official STTN122 Exam Formulae Sheet (2026 Format)</div>
+          <div class="text-muted" style="font-size:0.78rem;">Matches page 17/17 of Paper 1. Keep open alongside Practice or Exam questions.</div>
+        </div>
+        <div class="ref-formula-grid">
+          ${OFFICIAL_EXAM_FORMULAE.map(
+            (item) => `
+              <div class="ref-formula-cell">
+                <div class="ref-formula-label">${item.group}</div>
+                <div>${renderSingleTex(item.tex, true)}</div>
+              </div>
+            `
+          ).join("")}
+        </div>
+      `;
+    } else if (state.refDrawerTab === "zpos") {
+      body.innerHTML = `
+        <div style="margin-bottom:8px;font-size:0.92rem;font-weight:800;">Standard Normal Table — Positive z (0.00 to 3.09)</div>
+        ${buildZTableHTML(true)}
+      `;
+    } else if (state.refDrawerTab === "zneg") {
+      body.innerHTML = `
+        <div style="margin-bottom:8px;font-size:0.92rem;font-weight:800;">Standard Normal Table — Negative z (−3.09 to −0.00)</div>
+        ${buildZTableHTML(false)}
+      `;
+    } else {
+      const dfs = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,40,60,100,120];
+      const alphas = [0.10, 0.05, 0.025, 0.01, 0.005];
+      const rows = dfs.map((df) => {
+        const vals = alphas.map((a) => `<td>${tInvUpper(a, df).toFixed(3)}</td>`).join("");
+        return `<tr><th>${df}</th>${vals}</tr>`;
+      });
+      rows.push(`<tr><th>∞ (Z)</th>${alphas.map((a) => `<td>${normInv(1 - a).toFixed(3)}</td>`).join("")}</tr>`);
+      body.innerHTML = `
+        <div style="margin-bottom:8px;font-size:0.92rem;font-weight:800;">Student's t-Distribution Critical Values (Upper Tail α)</div>
+        <div class="lookup-table-scroll" style="max-height:none;">
+          <table class="stat-lookup-table">
+            <thead><tr><th>df (ν)</th><th>t<sub>0.10</sub></th><th>t<sub>0.05</sub></th><th>t<sub>0.025</sub></th><th>t<sub>0.01</sub></th><th>t<sub>0.005</sub></th></tr></thead>
+            <tbody>${rows.join("")}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    const readout = document.getElementById("ref-z-readout");
+    if (readout) {
+      readout.innerHTML = renderMathText(readout.innerHTML);
+      const zTbl = body.querySelector(".ref-interactive-ztable");
+      if (zTbl) {
+        zTbl.addEventListener("mouseover", (e) => {
+          const td = e.target.closest("td[data-z]");
+          if (!td) return;
+          zTbl.querySelectorAll(".ref-z-cell-cross").forEach((c) => c.classList.remove("ref-z-cell-cross"));
+          const col = td.getAttribute("data-col");
+          zTbl.querySelectorAll(`td[data-col="${col}"]`).forEach((c) => c.classList.add("ref-z-cell-cross"));
+          const pLeft = parseFloat(td.textContent);
+          const pRight = (1 - pLeft).toFixed(4);
+          readout.innerHTML = `<strong>z = ${td.getAttribute("data-z")}</strong> &nbsp;•&nbsp; P(Z ≤ z) = <strong>${td.textContent}</strong> &nbsp;•&nbsp; P(Z > z) = <strong>${pRight}</strong>`;
+        });
+      }
+    }
+  }
+
+  function toggleRefDrawer(tabName) {
+    const drawer = document.getElementById("ref-drawer");
+    if (!drawer) return;
+    if (state.refDrawerOpen && tabName && state.refDrawerTab === tabName) {
+      closeRefDrawer();
+      return;
+    }
+    if (tabName) state.refDrawerTab = tabName;
+    state.refDrawerOpen = true;
+    drawer.classList.remove("hidden");
+    drawer.classList.toggle("wide", state.refDrawerWide);
+    renderReferenceDrawerContent();
+  }
+
+  function closeRefDrawer() {
+    const drawer = document.getElementById("ref-drawer");
+    state.refDrawerOpen = false;
+    drawer?.classList.add("hidden");
+    document.querySelectorAll(".ref-dock-tab").forEach((el) => el.classList.remove("active"));
+  }
+
+  // --------------------------------------------------------------------------
   // 9. NAVIGATION, CHAPTER FILTERING & INITIALIZATION
   // --------------------------------------------------------------------------
   function switchMainView(viewName) {
@@ -1899,6 +2402,7 @@
     document.querySelectorAll(".view-section").forEach((sec) => {
       sec.classList.toggle("active", sec.id === `view-${viewName}`);
     });
+    document.getElementById("top-chapter-pills")?.classList.toggle("hidden", viewName === "questions" && state.sessionMode === "exam");
 
     refreshAllViews();
   }
@@ -2000,8 +2504,15 @@
     const bmBtn = document.getElementById("btn-bookmark-question");
     if (bmBtn) {
       bmBtn.addEventListener("click", () => {
-        if (state.filteredQuestions.length === 0) return;
-        const q = state.filteredQuestions[state.currentIndex];
+        const activeList = getActiveQuestionList();
+        if (activeList.length === 0) return;
+        const q = activeList[state.currentIndex];
+        if (state.sessionMode === "exam") {
+          if (!state.examAnswers[q.id]) state.examAnswers[q.id] = { selectedLetter: null, selectedOrigIndex: null, flagged: false };
+          state.examAnswers[q.id].flagged = !state.examAnswers[q.id].flagged;
+          renderActiveQuestionView();
+          return;
+        }
         const st = getQuestionState(q.id);
         st.bookmarked = !st.bookmarked;
         saveProgress();
@@ -2009,27 +2520,88 @@
       });
     }
 
-    const randBtn = document.getElementById("btn-random-question");
-    if (randBtn) {
-      randBtn.addEventListener("click", () => {
-        if (state.filteredQuestions.length <= 1) return;
-        state.currentIndex = Math.floor(Math.random() * state.filteredQuestions.length);
+    const toggleGridBtn = document.getElementById("btn-toggle-grid");
+    if (toggleGridBtn) {
+      toggleGridBtn.addEventListener("click", () => {
+        state.showGrid = !state.showGrid;
         renderActiveQuestionView();
       });
     }
 
-    const shufOptBtn = document.getElementById("btn-shuffle-options");
-    if (shufOptBtn) {
-      shufOptBtn.addEventListener("click", () => {
-        state.shuffleOptions = !state.shuffleOptions;
+    // Practice (Live Feedback) vs Exam Simulation Mode Switch
+    document.querySelectorAll("[data-session-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.getAttribute("data-session-mode");
+        if (state.sessionMode === mode) return;
+        state.sessionMode = mode;
+        document.querySelectorAll("[data-session-mode]").forEach((b) =>
+          b.classList.toggle("active", b === btn)
+        );
+        state.currentIndex = 0;
+        hideDistractorTooltip();
+        if (mode === "exam") {
+          if (!state.examQuestions.length) {
+            startNewExam();
+          } else {
+            if (!state.examSubmitted) startExamTimer();
+            renderActiveQuestionView();
+          }
+        } else {
+          stopExamTimer();
+          renderActiveQuestionView();
+        }
+      });
+    });
+
+    const examPresetSel = document.getElementById("select-exam-preset");
+    if (examPresetSel) {
+      examPresetSel.addEventListener("change", () => {
+        startNewExam(examPresetSel.value);
+      });
+    }
+
+    document.getElementById("btn-start-new-exam")?.addEventListener("click", () => {
+      startNewExam(examPresetSel ? examPresetSel.value : state.examPreset);
+    });
+
+    document.getElementById("btn-submit-exam")?.addEventListener("click", () => {
+      submitFullExam();
+    });
+
+    const shufChk = document.getElementById("chk-shuffle-options");
+    if (shufChk) {
+      shufChk.addEventListener("change", () => {
+        state.shuffleOptions = shufChk.checked;
         if (state.shuffleOptions) {
           state.shuffledOrders = {};
         }
-        shufOptBtn.textContent = state.shuffleOptions ? "⇄ Shuffle Options: On" : "⇄ Shuffle Options: Off";
-        shufOptBtn.classList.toggle("active", state.shuffleOptions);
         renderActiveQuestionView();
       });
     }
+
+    // Always-Accessible Side Reference Panel Bars & Drawer Events
+    document.getElementById("btn-toggle-ref-drawer")?.addEventListener("click", () => {
+      toggleRefDrawer(state.refDrawerTab || "formulae");
+    });
+
+    document.querySelectorAll(".ref-dock-tab, .ref-drawer-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tab = btn.getAttribute("data-ref-tab");
+        if (btn.classList.contains("ref-drawer-tab")) {
+          state.refDrawerTab = tab;
+          state.refDrawerOpen = true;
+          renderReferenceDrawerContent();
+        } else {
+          toggleRefDrawer(tab);
+        }
+      });
+    });
+
+    document.getElementById("btn-close-ref-drawer")?.addEventListener("click", closeRefDrawer);
+    document.getElementById("btn-ref-drawer-wide")?.addEventListener("click", () => {
+      state.refDrawerWide = !state.refDrawerWide;
+      document.getElementById("ref-drawer")?.classList.toggle("wide", state.refDrawerWide);
+    });
 
     // Definitions Category Filter
     const defCatSel = document.getElementById("filter-def-category");
@@ -2112,6 +2684,11 @@
       if (evt.key === "Escape" && modal && !modal.classList.contains("hidden")) {
         evt.preventDefault();
         modal.classList.add("hidden");
+        return;
+      }
+      if (evt.key === "Escape" && state.refDrawerOpen) {
+        evt.preventDefault();
+        closeRefDrawer();
         return;
       }
       handleGlobalKeyDown(evt);

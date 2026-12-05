@@ -132,6 +132,10 @@
       <!-- Mastery Telemetry & Fast-Key Legend -->
       <div class="sidebar-footer">
         <div class="telemetry-card">
+          <div class="telemetry-head">
+            <span class="telemetry-title">SESSION PROGRESS</span>
+            <button type="button" class="telemetry-reset-link" id="btn-reset-progress" title="Reset Question Bank Progress">Reset</button>
+          </div>
           <div class="telemetry-row">
             <span>Answered</span>
             <strong id="stat-answered">0 / 0</strong>
@@ -188,10 +192,13 @@
         </div>
 
         <div class="topbar-right">
-          <div class="fastkey-status-pill" id="fastkey-hud-pill">
-            <span class="pulse-dot"></span>
-            <span>Fast-Keys: <kbd>1-6</kbd> Select • <kbd>A-F</kbd> Direct Submit • <kbd>Enter</kbd> Action</span>
-          </div>
+          <button type="button" class="icon-action-btn ref-trigger-btn" id="btn-toggle-ref-drawer" title="Open Formulae Sheet &amp; Z-Tables Side Panel (Shortcut: F)">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 4h12v12H4z"/>
+              <path d="M8 4v12M11 8h3M11 11.5h3"/>
+            </svg>
+            <span>Formulae &amp; Z-Tables</span>
+          </button>
 
           <div class="readability-scale-group" role="group" aria-label="Text and Number Readability Scale" title="Scale UI Text, Numbers &amp; Mathematical Formulas">
             <button type="button" class="scale-step-btn" id="btn-font-dec" aria-label="Decrease Text Size">A−</button>
@@ -199,14 +206,7 @@
             <button type="button" class="scale-step-btn" id="btn-font-inc" aria-label="Increase Text Size">A+</button>
           </div>
 
-          <button class="icon-action-btn" id="btn-reset-progress" title="Reset Question Bank Progress">
-            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M3.5 10a6.5 6.5 0 111.9 4.6M3.5 14.5V10h4.5"/>
-            </svg>
-            <span>Reset Stats</span>
-          </button>
-
-          <button class="icon-action-btn" id="btn-theme-toggle" title="Toggle Dark/Light Academic Theme">
+          <button class="icon-action-btn" id="btn-theme-toggle" title="Toggle Dark/Light Academic Theme" aria-label="Toggle Theme">
             <svg id="theme-icon-dark" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
               <path d="M17.3 13.2A7.5 7.5 0 016.8 2.7a7.5 7.5 0 1010.5 10.5z"/>
             </svg>
@@ -238,13 +238,27 @@
         <section class="view-section active" id="view-questions" aria-labelledby="heading-questions">
           <div class="view-toolbar">
             <div class="toolbar-title-group">
-              <h2 id="heading-questions" class="view-title">Past Paper &amp; Exam Question Bank</h2>
+              <h2 id="heading-questions" class="view-title">Past Paper &amp; Exam Workspace</h2>
               <p class="view-subtitle" id="question-filter-summary">
-                Verified 6× exam-proportional bank (210 questions) from the 2026 1st Opp Exam, Dec 2024 Exam, Nov 2015–2018 Exams, 2024–2025 Semester/Class Tests, Oct 2026 Class Test 4, and Chapters 2–11 Synthesis.
+                Switch cleanly between Live Practice (instant step-by-step feedback) and Exam Simulation (authentic Paper 1 experience graded at the end).
               </p>
             </div>
 
             <div class="toolbar-controls">
+              <div class="session-mode-switch" role="group" aria-label="Study or Exam Mode">
+                <button type="button" class="session-mode-btn active" id="btn-session-practice" data-session-mode="practice" title="Live Feedback immediately after each question">
+                  Live Feedback
+                </button>
+                <button type="button" class="session-mode-btn" id="btn-session-exam" data-session-mode="exam" title="Authentic Exam Mode with full review after finishing">
+                  Exam Mode
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact Filter Row (Practice Mode Only) -->
+          <div class="practice-controls-bar" id="practice-controls-bar">
+            <div class="practice-filters-left">
               <label class="filter-select-wrap">
                 <span class="filter-label">Source Paper</span>
                 <select id="filter-source-paper" class="filter-select">
@@ -272,42 +286,67 @@
                   <option value="bookmarked">Bookmarked ★</option>
                 </select>
               </label>
+            </div>
+
+            <div class="practice-actions-right">
+              <label class="compact-toggle-check" title="Randomize A–E option order dynamically (keeps All/None of the above fixed at end)">
+                <input type="checkbox" id="chk-shuffle-options" />
+                <span>Shuffle Options</span>
+              </label>
 
               <div class="mode-switch-group" role="group" aria-label="Question Display Mode">
-                <button class="mode-btn active" id="btn-mode-focus" data-qmode="focus" title="Single-Question Fast-Key Focus Mode">
-                  Focus Mode
-                </button>
-                <button class="mode-btn" id="btn-mode-list" data-qmode="list" title="Scrollable Full-Paper List Mode">
-                  List Mode
-                </button>
+                <button type="button" class="mode-btn active" id="btn-mode-focus" data-qmode="focus">Focus</button>
+                <button type="button" class="mode-btn" id="btn-mode-list" data-qmode="list">List</button>
               </div>
             </div>
           </div>
 
+          <!-- Clean Exam Simulation Header Bar (Exam Mode Only) -->
+          <div class="exam-hud-bar hidden" id="exam-hud-bar">
+            <div class="exam-hud-left">
+              <label class="filter-select-wrap">
+                <span class="filter-label">Exam Paper Blueprint</span>
+                <select id="select-exam-preset" class="filter-select">
+                  <option value="blueprint35">Full 35-Q Mock Exam (2026 Proportions)</option>
+                  <option value="paper2026">2026 Exam Paper 1 (1st Opp • 35 Q)</option>
+                  <option value="paper2024">Dec 2024 Exam Paper 1 (35 Q)</option>
+                  <option value="filtered">Current Filtered Set</option>
+                </select>
+              </label>
+              <button type="button" class="btn-secondary btn-sm" id="btn-start-new-exam">New Exam</button>
+            </div>
+
+            <div class="exam-hud-status">
+              <span class="exam-stat-chip" id="exam-timer-chip">⏱ 00:00</span>
+              <span class="exam-stat-chip" id="exam-answered-chip">0 / 35 Answered</span>
+              <button type="button" class="btn-primary" id="btn-submit-exam">Finish &amp; Grade Exam</button>
+            </div>
+          </div>
+
+          <!-- Exam Results Summary Banner (Shown After Submitting Exam) -->
+          <div class="exam-results-banner hidden" id="exam-results-banner"></div>
+
           <!-- Interactive Question Navigator Strip (Focus Mode) -->
           <div class="question-focus-layout" id="question-focus-container">
             <div class="question-main-column">
-              <!-- Question Index & Navigation Strip -->
+              <!-- Clean Question Index & Minimal Navigation Strip -->
               <div class="q-nav-header">
                 <div class="q-nav-left">
-                  <button class="btn-secondary btn-sm" id="btn-prev-question" title="Previous Question (Left Arrow)">
+                  <button type="button" class="btn-secondary btn-sm" id="btn-prev-question" title="Previous Question (Left Arrow)">
                     ← Prev
                   </button>
                   <span class="q-position-indicator" id="q-position-indicator">Question 1 of 1</span>
-                  <button class="btn-secondary btn-sm" id="btn-next-question" title="Next Question (Right Arrow or Enter after Submit)">
+                  <button type="button" class="btn-secondary btn-sm" id="btn-next-question" title="Next Question (Right Arrow)">
                     Next →
                   </button>
                 </div>
 
                 <div class="q-nav-right">
-                  <button type="button" class="btn-secondary btn-sm" id="btn-shuffle-options" title="Randomize A–E option order dynamically (keeps All/None of the above fixed at end)">
-                    ⇄ Shuffle Options: Off
-                  </button>
-                  <button class="btn-secondary btn-sm" id="btn-bookmark-question" title="Bookmark Question">
+                  <button type="button" class="btn-secondary btn-sm" id="btn-bookmark-question" title="Bookmark or Flag Question">
                     ☆ Bookmark
                   </button>
-                  <button class="btn-secondary btn-sm" id="btn-random-question" title="Jump to Random Question in Current Filter">
-                    Shuffle ⚄
+                  <button type="button" class="btn-secondary btn-sm" id="btn-toggle-grid" title="Toggle Question Navigator Grid">
+                    Grid ▾
                   </button>
                 </div>
               </div>
@@ -317,11 +356,11 @@
                 <!-- Populated dynamically by app.js -->
               </article>
 
-              <!-- Question Number Minimap Grid -->
-              <div class="q-minimap-card">
+              <!-- Question Number Minimap Grid (Always shown in Exam Mode, Toggleable in Practice Mode) -->
+              <div class="q-minimap-card hidden" id="q-minimap-card">
                 <div class="q-minimap-header">
-                  <span>Question Navigator Grid</span>
-                  <div class="q-minimap-legend">
+                  <span id="q-minimap-title">Question Navigator</span>
+                  <div class="q-minimap-legend" id="q-minimap-legend">
                     <span class="legend-item"><i class="dot dot-current"></i> Current</span>
                     <span class="legend-item"><i class="dot dot-correct"></i> Correct</span>
                     <span class="legend-item"><i class="dot dot-wrong"></i> Incorrect</span>
@@ -471,6 +510,43 @@
       </main>
     </div>
   </div>
+
+  <!-- Floating Right-Edge Quick Reference Panel Bar (Always Accessible Anytime) -->
+  <div class="ref-side-dock" id="ref-side-dock" aria-label="Quick Reference Panel Bars">
+    <button type="button" class="ref-dock-tab" data-ref-tab="formulae" title="Open Official NWU Formulae Sheet (Shortcut: F)">
+      <span class="ref-dock-icon">📐</span>
+      <span class="ref-dock-text">Formulae</span>
+    </button>
+    <button type="button" class="ref-dock-tab" data-ref-tab="zpos" title="Open Positive Standard Normal Z ≥ 0 Table">
+      <span class="ref-dock-icon">📊</span>
+      <span class="ref-dock-text">Z ≥ 0</span>
+    </button>
+    <button type="button" class="ref-dock-tab" data-ref-tab="zneg" title="Open Negative Standard Normal Z ≤ 0 Table">
+      <span class="ref-dock-icon">📉</span>
+      <span class="ref-dock-text">Z ≤ 0</span>
+    </button>
+    <button type="button" class="ref-dock-tab" data-ref-tab="t" title="Open Student's t Critical Values Table">
+      <span class="ref-dock-icon">📋</span>
+      <span class="ref-dock-text">t-Table</span>
+    </button>
+  </div>
+
+  <!-- Slide-Out Formula & Statistical Tables Side Drawer -->
+  <aside class="ref-drawer hidden" id="ref-drawer" role="dialog" aria-modal="false" aria-label="Exam Reference Formulae and Tables">
+    <div class="ref-drawer-header">
+      <div class="ref-drawer-tabs" role="tablist">
+        <button type="button" class="ref-drawer-tab active" data-ref-tab="formulae">Formulae Sheet</button>
+        <button type="button" class="ref-drawer-tab" data-ref-tab="zpos">Z ≥ 0</button>
+        <button type="button" class="ref-drawer-tab" data-ref-tab="zneg">Z ≤ 0</button>
+        <button type="button" class="ref-drawer-tab" data-ref-tab="t">t-Table</button>
+      </div>
+      <div class="ref-drawer-actions">
+        <button type="button" class="ref-drawer-width-btn" id="btn-ref-drawer-wide" title="Toggle Wide Reference View">⇔</button>
+        <button type="button" class="ref-drawer-close" id="btn-close-ref-drawer" title="Close Reference Panel (Esc or F)">✕</button>
+      </div>
+    </div>
+    <div class="ref-drawer-body" id="ref-drawer-body"></div>
+  </aside>
 
   <!-- Floating Distractor Hover Tooltip Portal -->
   <div id="distractor-hover-tooltip" class="distractor-floating-tooltip hidden" role="tooltip"></div>
